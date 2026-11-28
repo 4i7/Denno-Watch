@@ -109,3 +109,7 @@ Denno-Watchの国内事例は**収録基準による選抜**であり、国内�
 [^onamae-primary]: GMOインターネットグループ「お名前.comデスクトップクラウド第2報」2026-10-22. https://group.gmo/info/alert/20261022/
 [^source-primary]: ソースネクスト「当社サイトへの不正アクセスによるお客様情報流出」2026-10-15. https://www.sourcenext.com/support/i/2026/1015_info/
 [^monogatari-primary]: 物語コーポレーション「11アプリの個人情報保護強化策」2026-10-20. https://www.monogatari.co.jp/news/261020_news/
+
+## 2026年11月28日追補：取得終了と検知の分離
+
+[ソースネクストの第二報](../incidents/2026/sourcenext-membership-api-exfiltration.md)では、最終情報返却記録から検知まで約55時間の隔たりが判明した。取得期間、検知遅延、封じ込め所要時間を独立計測する必要性を補強する。単一事例の訂正から国内全体の攻撃頻度やAI利用率の変化は認定できない。

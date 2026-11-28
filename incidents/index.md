@@ -55,7 +55,7 @@
 | --- | --- | --- | --- |
 | [Studio — クラウド・暗号鍵・フォーム・デジタル庁下流](2026/studio-multitenant-credentials-form-breach.md) | 2026-10-16 | クラウドと暗号鍵・API秘密、政府フォーム最大13,323件可能性 | 調査・鍵切替中 |
 | [GMOお名前.comデスクトップクラウド — 26,739環境と取引口座の不正操作報告](2026/gmo-onamae-desktopcloud-transaction-breach.md) | 2026-10-21 | 不正プログラム・全プラン停止、金融取引口座悪用の顧客報告 | サービス停止・調査中 |
-| [ソースネクスト — 会員取得APIから最大22,519,960件](2026/sourcenext-membership-api-exfiltration.md) | 2026-10-15 | 会員情報取得API不正利用、パスワード関連情報 | 封じ込め・通知中 |
+| [ソースネクスト — 会員取得APIから最大22,519,960件](2026/sourcenext-membership-api-exfiltration.md) | 2026-10-15 | 会員情報取得API不正利用、パスワード関連情報、11月13日取得期間訂正 | 封じ込め・中間報告・通知中 |
 | [大阪大学・NEC — 契約外クラウド共有の77,851人](2026/osaka-university-nec-subcontractor-storage-breach.md) | 2026-10-21 | 未承認協力会社・未削除の委託ファイル外部取得 | 外部取得確認・通知中 |
 | [PingCAP・TiDB — 日本約5万件の社内情報流出](2026/pingcap-tidb-internal-credential-breach.md) | 2026-10-21 | 盗難資格情報、SQL履歴・顧客情報・APIキー公開部分 | 封じ込め・調査中 |
 | [Commune — 約30.7万人会員流出と144人の仮パスワード改ざん](2026/commune-community-platform-data-exposure.md) | 2026-10-09 | SaaS情報取得と非本人によるアカウント変更 | 顧客通知・調査中 |
