@@ -478,3 +478,21 @@ footer p { max-width: 520px; margin: 6px 0 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Reader routes and automatically generated disclosure digest. */
+.reader-section { margin: 28px 0; padding: clamp(16px, 3vw, 28px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.reader-section h2 { margin: 0 0 8px; }
+.reader-intro { color: var(--muted); max-width: 78ch; }
+.reader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px; margin: 18px 0 24px; }
+.reader-grid article { padding: 16px; background: var(--surface-solid); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.reader-grid h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.reader-grid p { margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+.reader-section a { color: var(--accent-strong); text-underline-offset: 3px; }
+.life-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+.life-grid button { background: var(--surface-solid); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px; cursor: pointer; text-align: left; }
+.life-grid button:hover, .life-grid button:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.recent-list { list-style: none; padding: 0; margin: 16px 0; }
+.recent-list li { padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.recent-list time { display: block; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.recent-list a { font-weight: 650; }
+.recent-list p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }

@@ -2,6 +2,8 @@
 
 ## 全体像
 
+* [国民生活における累積的な情報曝露と防御の意思決定](citizen-exposure-and-defensive-decisions.md) - 生活圏、本人の行動、組織の責任、社会的な対策を接続する入口。
+
 * [2026年10月23日 国内侵害の認証・API・暗号鍵・バックアップ・委託先比較](credential-recoverability-and-supply-chain-cyber-cases-2026-10-23.md) - Studio、GMO、ソースネクスト、大阪大学、PingCAP、Commune、H2O、カーセンサー、IDC、焼肉きんぐの具体例を機密性・完全性・可用性・復元・鍵失効で横断照合。
 
 * [2026年10月8日 新規6件・既存2件の証拠状態差分](incident-status-and-integrity-delta-2026-10-08.md) - 情報流出、閲覧、改ざん、二次悪用、物流停止と復旧予定を区別する比較。

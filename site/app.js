@@ -222,7 +222,11 @@
       appendFact(facts, "類型", doc.incident.attackType);
       appendFact(facts, "公開状態", statusLabel(doc.incident.incidentStatus));
       appendFact(facts, "データ影響", doc.incident.dataExposure);
-      appendFact(facts, "最終更新", dateLabel(doc.incident.latestPublicUpdate));
+      appendFact(facts, "情報の種類", doc.incident.dataSensitivity);
+      appendFact(facts, "復旧状態", doc.incident.restorationState);
+      appendFact(facts, "二次悪用", doc.incident.secondaryAbuse);
+      appendFact(facts, "最新公表日", dateLabel(doc.incident.latestPublicUpdate));
+      appendFact(facts, "一次資料の最終確認", doc.incident.publicRecordCheckedAt ? dateLabel(doc.incident.publicRecordCheckedAt) : "記録なし");
     }
 
     for (const tag of (doc.tags || []).slice(0, 7)) {
@@ -367,6 +371,33 @@
     });
   }
 
+  function renderRecent(data) {
+    const domestic = data.documents.filter(doc =>
+      doc.category === "incident" && /^incidents\/20\d{2}\//.test(doc.path));
+    document.querySelector("#domestic-count").textContent = domestic.length;
+    const recent = domestic.filter(doc => /^\d{4}-\d{2}-\d{2}/.test(doc.incident?.latestPublicUpdate || ""))
+      .sort((a, b) => b.incident.latestPublicUpdate.localeCompare(a.incident.latestPublicUpdate))
+      .slice(0, 6);
+    const list = document.querySelector("#recent-disclosures");
+    list.replaceChildren(...recent.map(doc => {
+      const li = document.createElement("li");
+      const time = document.createElement("time");
+      time.textContent = dateLabel(doc.incident.latestPublicUpdate);
+      const link = document.createElement("a");
+      link.href = sourceUrl(doc.path);
+      link.textContent = doc.title;
+      const summary = document.createElement("p");
+      summary.textContent = doc.summary || "";
+      li.append(time, link, summary);
+      return li;
+    }));
+    if (!recent.length) {
+      const li = document.createElement("li");
+      li.textContent = "最新公表日が確認できる収録事例はありません。";
+      list.append(li);
+    }
+  }
+
   function setMetrics(data) {
     els.metricIncidents.textContent = data.counts?.incidents ?? 0;
     els.metricAnalysis.textContent = data.counts?.analysis ?? 0;
@@ -403,6 +434,7 @@
       populateFilters(catalog);
       loadStateFromUrl();
       setMetrics(catalog);
+      renderRecent(catalog);
       wireEvents();
       applyState();
     } catch (error) {
@@ -411,6 +443,7 @@
       els.empty.hidden = true;
       els.error.hidden = false;
       els.generatedAt.textContent = "読み込み失敗";
+      document.querySelector("#recent-disclosures").textContent = "カタログを読み込めませんでした。GitHubの原文を確認してください。";
       els.results.setAttribute("aria-busy", "false");
     }
   }

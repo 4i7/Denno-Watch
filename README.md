@@ -17,6 +17,8 @@
 - 公開根拠のない攻撃者帰属、侵入経路、被害規模、欠落統制、AI/LLM利用は推測しません。
 - 海外ケースは国内事例集の統計・件数へ混ぜず、比較知見として明確に分離します。
 
+**読者別の入口:** [国民生活における累積的な情報曝露と防御の意思決定](analysis/citizen-exposure-and-defensive-decisions.md) — 情報種別ごとの行動・相談先、組織の判断、社会的な論点。
+
 **入口:** [国内インシデント索引](incidents/index.md) · [ローカルLLM実用化以降の重大インシデント比較](analysis/local-llm-era-incident-retrospective-2023-2025-2026-10-05.md) · [事故前統制と実侵害のギャップ](analysis/pre-incident-control-gap-comparison-2023-2025-2026-10-05.md) · [事故前セキュリティ・株主／規制向け資料台帳](analysis/pre-incident-security-and-ir-pdf-ledger-2023-2025.md) · [横断分析](analysis/index.md) · [知識基盤マップ](analysis/knowledge-base-map-2026-10-04.md) · [記録基準](methodology/reporting-standard.md) · [鮮度・再確認基準](methodology/source-monitoring-and-freshness-standard.md)
 
 > Denno Watch は公的なインシデント対応機関ではありません。公式発表と本リポジトリの記載が矛盾する場合は、一次情報を優先して記録を再評価します。
