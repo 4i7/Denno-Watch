@@ -1,5 +1,11 @@
 # 2026年
 
+* [JERA — 428件の情報流出・電力供給影響なし](jera-information-exfiltration.md)
+* [ZOZO — 開発・本番・検証環境の横断侵害](zozo-cross-environment-breach.md)
+* [楽天証券 — テスト環境の顧客情報漏えい](rakuten-securities-test-environment-breach.md)
+* [プレイド／KARTE — 連携資格情報・顧客データの波及](plaid-karte-supply-chain-breach.md)
+* [アララメッセージ — 最大約380社・81,329,467アドレス](arara-message-supply-chain-breach.md)
+
 * [Studio — クラウド・暗号鍵・フォーム・デジタル庁下流](studio-multitenant-credentials-form-breach.md)
 * [GMOお名前.comデスクトップクラウド — 26,739環境と取引口座の不正操作報告](gmo-onamae-desktopcloud-transaction-breach.md)
 * [ソースネクスト — 会員取得APIから最大22,519,960件](sourcenext-membership-api-exfiltration.md)

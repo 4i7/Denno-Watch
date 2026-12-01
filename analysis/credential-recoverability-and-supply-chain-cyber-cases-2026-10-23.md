@@ -113,3 +113,12 @@ Denno-Watchの国内事例は**収録基準による選抜**であり、国内�
 ## 2026年11月28日追補：取得終了と検知の分離
 
 [ソースネクストの第二報](../incidents/2026/sourcenext-membership-api-exfiltration.md)では、最終情報返却記録から検知まで約55時間の隔たりが判明した。取得期間、検知遅延、封じ込め所要時間を独立計測する必要性を補強する。単一事例の訂正から国内全体の攻撃頻度やAI利用率の変化は認定できない。
+
+
+## 2026年12月1日追補：非本番環境・終了契約・配信基盤
+
+- [楽天証券](../incidents/2026/rakuten-securities-test-environment-breach.md)と[ZOZO](../incidents/2026/zozo-cross-environment-breach.md)は非本番環境の実データ保持を独立した防御対象にする根拠。後者は資格情報を介した本番への波及も確認した。取得確認と最大可能性を分離する。
+- [KARTE](../incidents/2026/plaid-karte-supply-chain-breach.md)は終了契約の残存データと連携資格情報、[アララ](../incidents/2026/arara-message-supply-chain-breach.md)は配信機能悪用と複数環境にまたがるアドレス影響。上流と下流の単純合計は不可。契約終了時削除、秘密失効、キャッシュ監査、送信制限を検証する。
+- [JERA](../incidents/2026/jera-information-exfiltration.md)では機密性被害と電力供給・設備運転への影響を分離する。
+
+今回の追加は選択された5事案であり、国内全件の発生率、AI利用率、前週・前月との統計的変化は判定不能。新しい防御上の観測を追加したが、同一犯や共通CVEは認定しない。
