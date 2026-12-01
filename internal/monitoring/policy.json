@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "priorities": {
+    "P0": {
+      "days": 3,
+      "label": "活動中・停止・重大調査",
+      "watch": "範囲・原因・停止解除・通知・二次悪用"
+    },
+    "P1": {
+      "days": 7,
+      "label": "収束中・復旧後の未確定事項",
+      "watch": "復旧実績・最終調査・通知・是正"
+    },
+    "P2": {
+      "days": 30,
+      "label": "経過観察・規制対応",
+      "watch": "規制・通知・再発防止・財務"
+    },
+    "P3": {
+      "days": 180,
+      "label": "長期予後・公表上収束",
+      "watch": "決算・訴訟・補償・再発・統制実効性"
+    },
+    "TRIAGE": {
+      "days": 0,
+      "label": "状態分類要確認",
+      "watch": "公開状態と追跡優先度の判定"
+    }
+  },
+  "statuses": {
+    "P0": [
+      "investigating",
+      "investigating_customer_notification",
+      "service_suspended_and_investigating",
+      "contained_and_investigating",
+      "contained_investigation_ongoing",
+      "contained_investigating_and_notification",
+      "contained_forensic_and_notification_ongoing",
+      "investigating_multiservice_suspension",
+      "investigating_remediation_and_compensation",
+      "investigating_and_downstream_notification",
+      "investigating_and_network_isolated",
+      "investigating_services_suspended",
+      "web_services_suspended_investigation_continues",
+      "service_suspended_investigation_continues",
+      "recovering_and_investigating",
+      "recovering",
+      "under_investigation_and_notification",
+      "investigation_and_downstream_notification",
+      "downstream_notification_and_investigation",
+      "investigating_and_staged_recovery",
+      "partial_recovery_investigation_continues",
+      "recovery_and_data_scope_investigation",
+      "recovering_investigation_continues",
+      "service_stopped_for_affected_server",
+      "public_report_closed_service_rebuild_pending",
+      "forensic_investigation_completed_recovery_ongoing"
+    ],
+    "P1": [
+      "investigating_after_service_restoration",
+      "service_restored_investigation_continues",
+      "contained_investigation_continues",
+      "operations_restored_investigation_continues",
+      "forensic_investigation_reported_monitoring_continues",
+      "monitoring_after_confirmed_exfiltration",
+      "monitoring_and_customer_scope_refinement",
+      "investigating_postincident_controls_and_data_minimization_planned",
+      "restored_with_notification_followup"
+    ],
+    "P2": [
+      "monitoring",
+      "contained_and_monitoring",
+      "service_restored_monitoring",
+      "restored_with_regulatory_followup",
+      "public_report_closed_with_regulatory_followup",
+      "public_report_closed_with_monitoring",
+      "public_report_closed_monitoring",
+      "public_investigation_complete_monitoring_continues",
+      "investigation_complete_monitoring_continues",
+      "operations_restored_remediation_continues",
+      "restored_with_followup",
+      "restored_with_remediation_followup",
+      "remediation_and_control_deficiency_followup",
+      "restored_with_certification_and_governance_followup",
+      "long_term_remediation"
+    ],
+    "P3": [
+      "public_report_closed",
+      "public_investigation_completed",
+      "public_investigation_complete",
+      "service_restored_public_investigation_concluded",
+      "service_restored",
+      "remediation_completed_publicly",
+      "dotmoney_restored_dotgift_terminated",
+      "long_tail_monitoring"
+    ]
+  },
+  "overrides": {
+    "incidents/2026/kufu-zaim-integrity-write-incident.md": {
+      "priority": "P1",
+      "reason": "改ざんデータは復元済み。残る調査と通知を追跡"
+    },
+    "incidents/2026/aflac-life-unauthorized-access.md": {
+      "priority": "P1",
+      "reason": "主要サービス復旧後も一部手続き制限"
+    },
+    "incidents/2026/faith-ransomware.md": {
+      "priority": "P0",
+      "reason": "10月末全面復旧予定の実績が未記録"
+    },
+    "incidents/2026/yellowhat-2rinkan-breach.md": {
+      "priority": "P0",
+      "reason": "10月の再開予定の実績が未記録"
+    },
+    "incidents/2026/meitetsu-kyosho-multi-server-breach.md": {
+      "priority": "P0",
+      "reason": "年末復旧目標・部分復旧の実績追跡"
+    },
+    "incidents/2026/osaka-metropolitan-university-ransomware.md": {
+      "priority": "P0",
+      "reason": "授業再開予定と全面復旧の実績追跡"
+    }
+  }
+}

@@ -74,6 +74,7 @@ jobs:
         run: |
           python tools/build_reader.py
           python tools/test_reader.py
+          python tools/test_monitoring.py
 
       - name: Validate browser JavaScript
         run: |
@@ -101,6 +102,7 @@ jobs:
         run: |
           python tools/build_reader.py
           python tools/test_reader.py
+          python tools/test_monitoring.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

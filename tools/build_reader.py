@@ -13,6 +13,9 @@ from urllib.parse import quote, unquote, urlsplit
 import mistune
 
 from build_site_catalog import ROOT, SCAN_DIRS, parse_front_matter, reader_path
+from build_monitoring import MONITOR, derive, markdown as monitoring_markdown, JST
+from datetime import datetime
+import json
 
 REPO = "https://github.com/4i7/Denno-Watch"
 PUBLIC_DIRS = (*SCAN_DIRS, "internal")
@@ -173,7 +176,7 @@ def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False
 <body><a class="skip-link" href="#article-body">本文へ移動</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="{esc(root)}"><span class="brand-mark" aria-hidden="true">DW</span><span><strong>Denno Watch</strong><small>Cyber Incident Knowledge Browser</small></span></a>
-<nav class="topnav" aria-label="サイト案内"><a href="{esc(root)}#browser-title">ナレッジ検索</a><a href="{esc(library)}">全資料一覧</a>
+<nav class="topnav" aria-label="サイト案内"><a href="{esc(root)}#browser-title">ナレッジ検索</a><a href="{esc(library)}">全資料一覧</a><a href="{esc(relative_url(path, page_url(MONITOR)))}">更新・確認台帳</a>
 <button id="theme-toggle" class="icon-button" type="button" aria-label="表示テーマを切り替える">◐</button></nav>
 </div></header>
 <main class="read-main">
@@ -216,7 +219,7 @@ def build(root: Path, output: Path) -> int:
     paths = public_paths(root)
     if not paths:
         raise ValueError("No public Markdown documents")
-    if LIBRARY in paths:
+    if LIBRARY in paths or MONITOR in paths:
         raise ValueError(f"{LIBRARY} is reserved for the generated library")
     for path in sorted(paths):
         page = output / page_url(path)
@@ -224,7 +227,11 @@ def build(root: Path, output: Path) -> int:
         page.write_text(render_page(path, (root / path).read_text(encoding="utf-8"), paths), encoding="utf-8")
     library = output / page_url(LIBRARY)
     library.write_text(render_page(LIBRARY, build_library(root, paths), paths, generated=True), encoding="utf-8")
-    print(f"reader: {len(paths)} source pages + generated library")
+    monitoring = derive(root, datetime.now(JST).date())
+    (output / page_url(MONITOR)).write_text(render_page(MONITOR, monitoring_markdown(monitoring), paths, generated=True), encoding="utf-8")
+    (output / "monitoring.json").write_text(json.dumps(monitoring, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("monitoring:", json.dumps(monitoring["counts"], ensure_ascii=False))
+    print(f"reader: {len(paths)} source pages + generated library and monitoring")
     return len(paths)
 
 
