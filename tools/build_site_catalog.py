@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from knowledge_review import derive as derive_reviews
+
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_DIRS = ("incidents", "analysis", "methodology")
 EXCLUDED_NAMES = {"index.md"}
@@ -245,6 +247,11 @@ def collect_documents() -> list[dict[str, Any]]:
 
 def build_catalog() -> dict[str, Any]:
     documents = collect_documents()
+    reviews = derive_reviews(ROOT)
+    review_by_path = {r['path']: r for r in reviews['documents']}
+    for doc in documents:
+        r = review_by_path[doc['path']]
+        doc['knowledgeReview'] = {k: r[k] for k in ('state', 'label', 'lastCompleteAt', 'expiresAt')}
     counts = {
         "documents": len(documents),
         "incidents": sum(doc["category"] == "incident" for doc in documents),
@@ -256,6 +263,7 @@ def build_catalog() -> dict[str, Any]:
         "schemaVersion": 1,
         "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "counts": counts,
+        "knowledgeReviews": {"total": reviews["total"], "asOf": reviews["asOf"], "documents": [{k: r[k] for k in ("state", "scope", "expiresAt")} for r in reviews["documents"]]},
         "years": years,
         "documents": documents,
     }

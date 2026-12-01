@@ -10,6 +10,8 @@ okf_spec_resource: "https://github.com/GoogleCloudPlatform/open-knowledge-format
 
 ## 最初に読む
 
+* [全資料の知見再検証・鮮度保証基準](methodology/knowledge-review-standard.md) - 記事の公表日とAIによる知見再検証を区別する。
+
 * [国民生活における累積的な情報曝露と防御の意思決定](analysis/citizen-exposure-and-defensive-decisions.md) - 生活者・組織・行政の観点から、被害と対策、検証を考える入口。
 
 * [国内インシデントレポート](incidents/index.md) - 2023〜2026年の国内104件について、公開根拠に基づく時系列、影響、技術事項、初動、復旧、規制・財務・長期予後を記録。
