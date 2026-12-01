@@ -21,8 +21,9 @@
         </span>
       </a>
       <nav class="topnav" aria-label="外部リンク">
-        <a href="https://github.com/4i7/Denno-Watch" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://github.com/4i7/Denno-Watch/blob/main/methodology/reporting-standard.md" target="_blank" rel="noreferrer">記録基準</a>
+        <a href="./read/_library.html">全資料一覧</a>
+        <a href="https://github.com/4i7/Denno-Watch" target="_blank" rel="noreferrer">GitHub（正本）</a>
+        <a href="./read/methodology/reporting-standard.html">記録基準</a>
         <button id="theme-toggle" class="icon-button" type="button" aria-label="表示テーマを切り替える" title="表示テーマを切り替える">◐</button>
       </nav>
     </div>
@@ -33,7 +34,7 @@
       <div class="hero-copy">
         <p class="eyebrow">OPEN DEFENSIVE KNOWLEDGE BASE</p>
         <h1 id="hero-title">何が起きているのか。<br>何を変えるべきなのか。</h1>
-        <p class="hero-description">日本のサイバー侵害を、国民の生活、企業の防御、社会の継続性から考える公開ナレッジベース。個別の事実から対策と検証へ辿れます。Markdown / OKF が正本です。</p>
+        <p class="hero-description">日本のサイバー侵害を、国民の生活、企業の防御、社会の継続性から考える公開ナレッジベース。個別の事実から対策と検証へ辿れます。すべての記事・分析・記録基準をこのサイト内で読めます。</p>
       </div>
       <div class="hero-status" aria-label="ナレッジベース概要">
         <div class="status-row">
@@ -76,10 +77,10 @@
       <h2 id="reader-title">自分の立場から対策を考える</h2>
       <p class="reader-intro">情報漏えいは、企業の復旧後も国民に影響し得ます。件数の多さだけでなく、何が漏れ、どの程度変更でき、誰が対策を担えるかを確認します。</p>
       <div class="reader-grid">
-        <article><h3>生活者・被害者</h3><p>通知が来たら何をするか。通知がなくても何を備えるか。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md#生活者が確認すること">情報種別ごとの行動と相談先</a></article>
-        <article><h3>経営・調達責任者</h3><p>委託先も含めた被害上限、停止損失、例外管理を考える。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md#組織の意思決定">経営上の判断と検証</a></article>
-        <article><h3>技術者・運用者</h3><p>導入済みの製品名ではなく、適用範囲・失効・復元を確認。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/control-failure-mode-crosswalk-2026-10-04.md">失敗モードと防御統制</a></article>
-        <article><h3>行政・政策・研究</h3><p>本人性、委託先集中、被害者救済、社会の対応能力を考える。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md#社会と政策の論点">社会的な問題と評価軸</a></article>
+        <article><h3>生活者・被害者</h3><p>通知が来たら何をするか。通知がなくても何を備えるか。</p><a href="./read/analysis/citizen-exposure-and-defensive-decisions.html#生活者が確認すること">情報種別ごとの行動と相談先</a></article>
+        <article><h3>経営・調達責任者</h3><p>委託先も含めた被害上限、停止損失、例外管理を考える。</p><a href="./read/analysis/citizen-exposure-and-defensive-decisions.html#組織の意思決定">経営上の判断と検証</a></article>
+        <article><h3>技術者・運用者</h3><p>導入済みの製品名ではなく、適用範囲・失効・復元を確認。</p><a href="./read/analysis/control-failure-mode-crosswalk-2026-10-04.html">失敗モードと防御統制</a></article>
+        <article><h3>行政・政策・研究</h3><p>本人性、委託先集中、被害者救済、社会の対応能力を考える。</p><a href="./read/analysis/citizen-exposure-and-defensive-decisions.html#社会と政策の論点">社会的な問題と評価軸</a></article>
       </div>
       <h3>生活圏に関係する事例を探す</h3>
       <p class="reader-intro">収録文書のキーワード検索です。個人の被害判定や、国民に占める被害割合を示すものではありません。検索に出ない場合も安全を意味しません。</p>
@@ -93,7 +94,7 @@
         <button type="button" data-preset='{"category":"incident","query":"行政"}'>行政・公共</button>
         <button type="button" data-preset='{"category":"incident","query":"委託"}'>間接的な情報保有</button>
       </div>
-      <p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md">生活圏・累積曝露・対策の考え方を読む</a></p>
+      <p><a href="./read/analysis/citizen-exposure-and-defensive-decisions.html">生活圏・累積曝露・対策の考え方を読む</a></p>
     </section>
     <section class="reader-section" aria-labelledby="recent-title">
       <p class="eyebrow">PUBLIC DISCLOSURES</p>
@@ -149,7 +150,7 @@
           <input id="search-input" type="search" autocomplete="off" placeholder="組織名、攻撃類型、統制、復旧、MFA、EDR…" aria-describedby="search-help">
           <kbd>/</kbd>
         </label>
-        <p id="search-help" class="sr-only">タイトル、概要、タグ、本文抜粋を横断検索します。</p>
+        <p id="search-help" class="sr-only">タイトル、概要、タグ、全文を横断検索します。</p>
 
         <div class="filter-row">
           <div class="segmented" role="group" aria-label="文書カテゴリ">
@@ -189,8 +190,8 @@
       </div>
       <div id="load-error" class="empty-state error-state" hidden>
         <strong>カタログを読み込めませんでした。</strong>
-        <p>GitHub Pages のビルド状態を確認するか、リポジトリ上の Markdown を直接参照してください。</p>
-        <a href="https://github.com/4i7/Denno-Watch">GitHub リポジトリを開く</a>
+        <p>検索が利用できない場合も、文書索引から記事を読むことができます。</p>
+        <a href="./read/_library.html">全資料一覧を開く</a>
       </div>
     </section>
 
@@ -213,9 +214,11 @@
       <p>公開情報から防御上の再利用可能な知見を残すオープンナレッジベース。</p>
     </div>
     <div class="footer-links">
-      <a href="https://github.com/4i7/Denno-Watch/blob/main/README.md">README</a>
-      <a href="https://github.com/4i7/Denno-Watch/blob/main/incidents/index.md">Incident Index</a>
-      <a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/index.md">Analysis Index</a>
+      <a href="./read/README.html">このサイトについて</a>
+      <a href="./read/index.html">全体索引</a>
+      <a href="./read/_library.html">全資料一覧</a>
+      <a href="./read/incidents/index.html">国内事例索引</a>
+      <a href="./read/analysis/index.html">分析索引</a>
     </div>
   </footer>
 
@@ -232,11 +235,12 @@
       <div class="tag-list"></div>
       <div class="card-footer">
         <span class="updated-at"></span>
-        <a class="source-link" target="_blank" rel="noreferrer">GitHubで原文を開く <span aria-hidden="true">↗</span></a>
+        <a class="source-link">全文を読む <span aria-hidden="true">→</span></a>
       </div>
     </article>
   </template>
 
+  <script src="./theme.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

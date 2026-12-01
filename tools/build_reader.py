@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Render the public Markdown corpus to stable, navigable static HTML."""
+from __future__ import annotations
+
+import argparse
+import html
+import posixpath
+import re
+import unicodedata
+from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
+
+import mistune
+
+from build_site_catalog import ROOT, SCAN_DIRS, parse_front_matter, reader_path
+
+REPO = "https://github.com/4i7/Denno-Watch"
+PUBLIC_DIRS = (*SCAN_DIRS, "internal")
+LABELS = {"incidents": "インシデント", "analysis": "横断分析", "methodology": "記録基準", "internal": "公開監査・保守記録"}
+LIBRARY = "_library.md"  # reserved virtual document, generated from the source inventory
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def public_paths(root: Path) -> set[str]:
+    paths = {p.relative_to(root).as_posix() for p in root.glob("*.md") if p.is_file()}
+    for name in PUBLIC_DIRS:
+        paths.update(p.relative_to(root).as_posix() for p in (root / name).rglob("*.md") if p.is_file())
+    return paths
+
+
+def page_url(path: str) -> str:
+    return reader_path(Path(path))
+
+
+def relative_url(source: str, target: str) -> str:
+    return quote(posixpath.relpath(target, posixpath.dirname(page_url(source))), safe="/")
+
+
+def slug(text: str) -> str:
+    return "".join(
+        "-" if c.isspace() else c
+        for c in text.lower().strip()
+        if c.isspace() or c in "-_" or unicodedata.category(c)[0] in "LMN"
+    ) or "section"
+
+
+class ReaderRenderer(mistune.HTMLRenderer):
+    def __init__(self, path: str, paths: set[str], title: str):
+        super().__init__(escape=True)
+        self.path = path
+        self.paths = paths
+        self.title = title
+        self.headings: list[tuple[int, str, str]] = []
+        self.used_ids: set[str] = set()
+        self.references: dict[int, int] = {}
+        self.heading_offset = 1
+
+    def resolve(self, url: str) -> str:
+        parts = urlsplit(url)
+        raw_path = unquote(parts.path)
+        target = None
+        if parts.scheme in ("http", "https"):
+            for host, prefix in (("github.com", "/4i7/Denno-Watch/blob/main/"),
+                                 ("raw.githubusercontent.com", "/4i7/Denno-Watch/main/")):
+                if parts.netloc.lower() == host and raw_path.startswith(prefix):
+                    target = raw_path[len(prefix):]
+                    break
+        elif not parts.scheme and not parts.netloc and raw_path:
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(self.path), raw_path))
+        if target in self.paths:
+            result = relative_url(self.path, page_url(target))
+            if parts.fragment:
+                result += "#" + quote(unquote(parts.fragment), safe="-_")
+            return result
+        if target is not None and not target.startswith(("../", "/")):
+            if target.lower().endswith(".md"):
+                raise ValueError(f"{self.path}: missing Markdown target {target}")
+            if not parts.scheme and not parts.netloc:
+                return f"{REPO}/blob/main/{quote(target, safe='/')}" + (f"#{parts.fragment}" if parts.fragment else "")
+        return url
+
+    def link(self, text: str, url: str, title: str | None = None) -> str:
+        return super().link(text, self.resolve(url), title)
+
+    def image(self, text: str, url: str, title: str | None = None) -> str:
+        # No remote tracking images or active data URLs are loaded.
+        return super().link("画像: " + text, self.resolve(url), title)
+
+    def heading(self, text: str, level: int, **attrs: object) -> str:
+        plain = html.unescape(re.sub(r"<[^>]*>", "", text))
+        base = slug(plain)
+        if base.startswith(("fn-", "fnref-", "reader-")):
+            base = "heading-" + base
+        anchor = base
+        n = 1
+        while anchor in self.used_ids:
+            anchor = f"{base}-{n}"
+            n += 1
+        first = not self.headings
+        self.used_ids.add(anchor)
+        self.headings.append((level, anchor, plain))
+        if first and level == 1 and plain == self.title:
+            self.heading_offset = 0
+            return f'<span id="{esc(anchor)}"></span>\n'
+        return super().heading(text, max(2, min(level + self.heading_offset, 6)), id=anchor)
+
+    def table(self, text: str) -> str:
+        return '<div class="table-scroll" role="region" aria-label="表" tabindex="0"><table>\n' + text + '</table></div>\n'
+
+    def footnote_ref(self, key: str, index: int) -> str:
+        occurrence = self.references.get(index, 0) + 1
+        self.references[index] = occurrence
+        ref = f"fnref-{index}" + (f"-{occurrence}" if occurrence > 1 else "")
+        return f'<sup class="footnote-ref" id="{ref}"><a href="#fn-{index}" aria-label="出典 {index}">{index}</a></sup>'
+
+    def footnote_item(self, text: str, key: str, index: int) -> str:
+        back = " ".join(
+            f'<a href="#fnref-{index}{("-" + str(n)) if n > 1 else ""}" aria-label="参照箇所 {n} に戻る">↩{n if n > 1 else ""}</a>'
+            for n in range(1, self.references.get(index, 1) + 1)
+        )
+        return f'<li id="fn-{index}">{text}<span class="footnote-back">{back}</span></li>'
+
+    def footnotes(self, text: str) -> str:
+        return '<section class="footnotes" aria-label="出典・脚注"><h2 id="reader-footnotes">出典・脚注</h2><ol>' + text + '</ol></section>'
+
+
+def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False) -> str:
+    meta, body = parse_front_matter(raw.lstrip("\ufeff"))
+    first = re.search(r"^#\s+(.+?)\s*$", body, re.M)
+    title = str(meta.get("title") or (first.group(1) if first else Path(path).stem))
+    renderer = ReaderRenderer(path, paths, title)
+    markdown = mistune.create_markdown(renderer=renderer, escape=True,
+        plugins=["table", "footnotes", "strikethrough", "task_lists", "url"])
+    content = markdown(body)
+    root = relative_url(path, "index.html")
+    styles = relative_url(path, "styles.css")
+    theme = relative_url(path, "theme.js")
+    index = relative_url(path, page_url("index.md"))
+    library = relative_url(path, page_url(LIBRARY))
+    group = path.split("/")[0]
+    label = LABELS.get(group, "サイト案内")
+    group_index = f"{group}/index.md"
+    group_link = (f'<a href="{esc(relative_url(path, page_url(group_index)))}">{esc(label)}</a>'
+                  if group_index in paths else esc(label))
+    original = f"{REPO}/blob/main/{quote(path, safe='/')}"
+    toc = "".join(
+        f'<li class="depth-{min(level, 3)}"><a href="#{esc(quote(anchor, safe="-_"))}">{esc(text)}</a></li>'
+        for level, anchor, text in renderer.headings if level <= 3
+    )
+    if renderer.references:
+        toc += '<li><a href="#reader-footnotes">出典・脚注</a></li>'
+    if not toc:
+        toc = '<li>この文書に見出しはありません。</li>'
+    incident = meta.get("incident") or {}
+    facts = []
+    for key, name in (("latest_public_update", "最新公表日"), ("public_record_checked_at", "一次資料の最終確認")):
+        if key in incident:
+            facts.append(f"<span>{name}: {esc(incident[key])}</span>")
+    if meta.get("status"):
+        facts.append(f'<span>文書状態: {esc(meta["status"])}</span>')
+    description = str(meta.get("description") or "")
+    # Preserve all fields, unused footnotes, and unsupported syntax locally.
+    raw_details = "" if generated else f'<details><summary>記録メタデータ・Markdown原文</summary><pre>{esc(raw)}</pre></details>'
+    source_link = "" if generated else f'<a href="{esc(original)}" target="_blank" rel="noopener noreferrer">GitHubで正本・変更履歴を確認（外部）</a>'
+    return f"""<!doctype html>
+<html lang="ja" data-theme="auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>{esc(title)} — Denno Watch</title>
+<link rel="stylesheet" href="{esc(styles)}"></head>
+<body><a class="skip-link" href="#article-body">本文へ移動</a>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="{esc(root)}"><span class="brand-mark" aria-hidden="true">DW</span><span><strong>Denno Watch</strong><small>Cyber Incident Knowledge Browser</small></span></a>
+<nav class="topnav" aria-label="サイト案内"><a href="{esc(root)}#browser-title">ナレッジ検索</a><a href="{esc(library)}">全資料一覧</a>
+<button id="theme-toggle" class="icon-button" type="button" aria-label="表示テーマを切り替える">◐</button></nav>
+</div></header>
+<main class="read-main">
+<nav class="read-breadcrumb" aria-label="パンくず"><a href="{esc(root)}">ホーム・検索</a><span aria-hidden="true">/</span>{group_link}</nav>
+<header class="read-header"><p class="eyebrow">{esc(label)}</p><h1>{esc(title)}</h1>
+<p>{esc(description)}</p><div class="read-meta">{''.join(facts)}</div></header>
+<div class="read-layout"><article class="read-content" id="article-body">{content}{raw_details}</article>
+<aside class="read-toc" aria-label="文書内の目次"><h2>このページの目次</h2><ul>{toc}</ul></aside></div>
+<nav class="read-footer" aria-label="文書の移動"><a href="{esc(root)}#browser-title">ナレッジ検索へ</a><a href="{esc(index)}">全体索引</a><a href="{esc(library)}">全資料一覧</a>{source_link}</nav>
+</main><script src="{esc(theme)}" defer></script></body></html>
+"""
+
+
+def build_library(root: Path, paths: set[str]) -> str:
+    # All entries come from the same source inventory as the page generator.
+    # Escape Markdown metacharacters in titles; the URL is percent encoded.
+    groups: dict[str, list[tuple[str, str]]] = {}
+    for path in sorted(paths):
+        meta, body = parse_front_matter((root / path).read_text(encoding="utf-8-sig"))
+        heading = re.search(r"^#\s+(.+?)\s*$", body, re.M)
+        title = str(meta.get("title") or (heading.group(1) if heading else path))
+        title = re.sub(r"([\\\[\]*_<>`])", r"\\\1", title).replace("\n", " ")
+        group = path.split("/")[0]
+        if group == "incidents":
+            group = "incidents/" + path.split("/")[1] if path.count("/") >= 2 else "incidents"
+        elif "/" not in path:
+            group = "root"
+        groups.setdefault(group, []).append((path, title))
+    lines = ["# 全資料一覧", "", f"公開Markdown {len(paths)} 文書から自動生成しています。"
+             " インシデントのほか、分析、記録基準、公開監査記録も含むため、事件数とは異なります。", ""]
+    for group, entries in sorted(groups.items()):
+        label = LABELS.get(group, "サイト案内" if group == "root" else group.replace("incidents/", "インシデント / "))
+        lines.extend([f"## {label}（{len(entries)}文書）", ""])
+        lines.extend(f"- [{title}]({quote(path, safe='/')})" for path, title in entries)
+        lines.append("")
+    return "\n".join(lines)
+
+
+def build(root: Path, output: Path) -> int:
+    paths = public_paths(root)
+    if not paths:
+        raise ValueError("No public Markdown documents")
+    if LIBRARY in paths:
+        raise ValueError(f"{LIBRARY} is reserved for the generated library")
+    for path in sorted(paths):
+        page = output / page_url(path)
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(render_page(path, (root / path).read_text(encoding="utf-8"), paths), encoding="utf-8")
+    library = output / page_url(LIBRARY)
+    library.write_text(render_page(LIBRARY, build_library(root, paths), paths, generated=True), encoding="utf-8")
+    print(f"reader: {len(paths)} source pages + generated library")
+    return len(paths)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "site")
+    args = parser.parse_args()
+    build(ROOT, args.output)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const REPO = "https://github.com/4i7/Denno-Watch";
   const CATEGORY_LABELS = {
     incident: "INCIDENT",
     analysis: "ANALYSIS",
@@ -35,7 +34,6 @@
     error: document.querySelector("#load-error"),
     reset: document.querySelector("#reset-filters"),
     generatedAt: document.querySelector("#generated-at"),
-    theme: document.querySelector("#theme-toggle"),
     metricIncidents: document.querySelector("#metric-incidents"),
     metricAnalysis: document.querySelector("#metric-analysis"),
     metricMethodology: document.querySelector("#metric-methodology"),
@@ -83,12 +81,8 @@
     return STATUS_LABELS[text] || text.replaceAll("_", " ");
   }
 
-  function sourceUrl(path) {
-    const encoded = safeText(path)
-      .split("/")
-      .map((part) => encodeURIComponent(part))
-      .join("/");
-    return `${REPO}/blob/main/${encoded}`;
+  function readerUrl(doc) {
+    return "./" + doc.readerPath.split("/").map(encodeURIComponent).join("/");
   }
 
   function populateFilters(data) {
@@ -244,8 +238,12 @@
 
     if (!tags.childElementCount) tags.hidden = true;
     updated.textContent = `更新: ${dateLabel(doc.updatedAt || doc.generatedAt)}`;
-    link.href = sourceUrl(doc.path);
-    link.setAttribute("aria-label", `${doc.title} を GitHub で開く`);
+    link.href = readerUrl(doc);
+    link.setAttribute("aria-label", `${doc.title} の全文を読む`);
+    const titleLink = document.createElement("a");
+    titleLink.href = link.href;
+    titleLink.textContent = title.textContent;
+    title.replaceChildren(titleLink);
     return card;
   }
 
@@ -384,7 +382,7 @@
       const time = document.createElement("time");
       time.textContent = dateLabel(doc.incident.latestPublicUpdate);
       const link = document.createElement("a");
-      link.href = sourceUrl(doc.path);
+      link.href = readerUrl(doc);
       link.textContent = doc.title;
       const summary = document.createElement("p");
       summary.textContent = doc.summary || "";
@@ -406,31 +404,14 @@
     els.generatedAt.textContent = data.generatedAt ? dateLabel(data.generatedAt) : "生成時刻不明";
   }
 
-  function setupTheme() {
-    const modes = ["auto", "light", "dark"];
-    const labels = { auto: "自動", light: "ライト", dark: "ダーク" };
-    const stored = localStorage.getItem("denno-watch-theme");
-    const initial = modes.includes(stored) ? stored : "auto";
-    document.documentElement.dataset.theme = initial;
-    els.theme.title = `表示テーマ: ${labels[initial]}`;
-
-    els.theme.addEventListener("click", () => {
-      const current = document.documentElement.dataset.theme || "auto";
-      const next = modes[(modes.indexOf(current) + 1) % modes.length];
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem("denno-watch-theme", next);
-      els.theme.title = `表示テーマ: ${labels[next]}`;
-      els.theme.setAttribute("aria-label", `表示テーマ: ${labels[next]}`);
-    });
-  }
-
   async function init() {
-    setupTheme();
     try {
       const response = await fetch("./catalog.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`catalog: HTTP ${response.status}`);
       catalog = await response.json();
-      if (!Array.isArray(catalog.documents)) throw new Error("catalog: invalid documents");
+      if (!Array.isArray(catalog.documents) || catalog.documents.some(doc => typeof doc.readerPath !== "string")) {
+        throw new Error("catalog: missing reader paths");
+      }
       populateFilters(catalog);
       loadStateFromUrl();
       setMetrics(catalog);
@@ -443,7 +424,7 @@
       els.empty.hidden = true;
       els.error.hidden = false;
       els.generatedAt.textContent = "読み込み失敗";
-      document.querySelector("#recent-disclosures").textContent = "カタログを読み込めませんでした。GitHubの原文を確認してください。";
+      document.querySelector("#recent-disclosures").textContent = "カタログを読み込めませんでした。文書索引から確認してください。";
       els.results.setAttribute("aria-busy", "false");
     }
   }

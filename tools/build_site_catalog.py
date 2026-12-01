@@ -19,7 +19,6 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_DIRS = ("incidents", "analysis", "methodology")
 EXCLUDED_NAMES = {"index.md"}
-SEARCH_TEXT_LIMIT = 9000
 
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*(?:\n|\Z)", re.DOTALL)
 HEADING_RE = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
@@ -125,6 +124,11 @@ def first_paragraph(body: str) -> str:
     return ""
 
 
+def reader_path(path: Path) -> str:
+    """Stable page path for a repository-relative Markdown document."""
+    return (Path("read") / path.with_suffix(".html")).as_posix()
+
+
 def category_for(path: Path) -> str:
     if path.parts[0] == "incidents":
         return "incident"
@@ -173,7 +177,7 @@ def document_from(path: Path) -> dict[str, Any]:
                 str(incident.get("data_sensitivity", "")),
                 str(incident.get("downstream_impact", "")),
                 " ".join(meta.get("tags") or []),
-                clean_text(body[:SEARCH_TEXT_LIMIT]),
+                clean_text(body),
             ],
         )
     )
@@ -181,6 +185,7 @@ def document_from(path: Path) -> dict[str, Any]:
     return {
         "id": rel.as_posix(),
         "path": rel.as_posix(),
+        "readerPath": reader_path(rel),
         "category": category_for(rel),
         "year": year_for(rel, meta),
         "type": meta.get("type"),
