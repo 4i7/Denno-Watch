@@ -223,6 +223,16 @@
       appendFact(facts, "一次資料の最終確認", doc.incident.publicRecordCheckedAt ? dateLabel(doc.incident.publicRecordCheckedAt) : "記録なし");
     }
 
+    if (doc.knowledgeReview) {
+      const review = doc.knowledgeReview;
+      const line = document.createElement("p");
+      line.className = "card-review";
+      line.dataset.reviewState = review.state;
+      line.dataset.reviewExpires = review.expiresAt || "";
+      line.textContent = window.DennoReview.label(review.state, review.expiresAt) + " ／ 最終完全レビュー: " + (review.lastCompleteAt ? dateLabel(review.lastCompleteAt) : "記録なし");
+      card.querySelector(".card-summary").after(line);
+    }
+
     for (const tag of (doc.tags || []).slice(0, 7)) {
       const button = document.createElement("button");
       button.type = "button";
@@ -402,6 +412,7 @@
     els.metricMethodology.textContent = data.counts?.methodology ?? 0;
     els.metricTotal.textContent = data.counts?.documents ?? data.documents.length;
     els.generatedAt.textContent = data.generatedAt ? dateLabel(data.generatedAt) : "生成時刻不明";
+    window.DennoReview.coverage(data.knowledgeReviews);
   }
 
   async function init() {
@@ -424,6 +435,7 @@
       els.empty.hidden = true;
       els.error.hidden = false;
       els.generatedAt.textContent = "読み込み失敗";
+      document.querySelector("#review-coverage").textContent = "再検証状況を取得できません。台帳を確認してください。";
       document.querySelector("#recent-disclosures").textContent = "カタログを読み込めませんでした。文書索引から確認してください。";
       els.results.setAttribute("aria-busy", "false");
     }

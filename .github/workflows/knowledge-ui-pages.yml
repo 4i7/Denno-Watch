@@ -12,6 +12,7 @@ on:
       - "index.md"
       - "AGENTS.md"
       - "internal/**"
+      - "reviews/**"
       - ".github/workflows/knowledge-ui-pages.yml"
   push:
     branches: [main]
@@ -25,6 +26,7 @@ on:
       - "index.md"
       - "AGENTS.md"
       - "internal/**"
+      - "reviews/**"
       - ".github/workflows/knowledge-ui-pages.yml"
   workflow_dispatch:
 
@@ -75,11 +77,13 @@ jobs:
           python tools/build_reader.py
           python tools/test_reader.py
           python tools/test_monitoring.py
+          python tools/test_knowledge_review.py
 
       - name: Validate browser JavaScript
         run: |
           node --check site/app.js
           node --check site/theme.js
+          node --check site/review.js
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -103,6 +107,7 @@ jobs:
           python tools/build_reader.py
           python tools/test_reader.py
           python tools/test_monitoring.py
+          python tools/test_knowledge_review.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

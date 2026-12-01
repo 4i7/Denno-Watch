@@ -7,7 +7,7 @@ import unittest
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-from build_reader import ROOT, LIBRARY, MONITOR, page_url, public_paths, render_page
+from build_reader import ROOT, LIBRARY, MONITOR, REVIEW, page_url, public_paths, render_page
 
 
 class Page(HTMLParser):
@@ -59,7 +59,7 @@ example: value
         self.assertIn("日本語-の目次", parsed.ids)
         self.assertIn("table", parsed.tags)
         self.assertIn("pre", parsed.tags)
-        self.assertEqual(parsed.tags.count("script"), 1)
+        self.assertEqual(parsed.tags.count("script"), 2)
         self.assertFalse(any(link.lower().startswith("javascript:") for link in parsed.links))
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
         self.assertIn("#fn-1", parsed.links)
@@ -73,7 +73,7 @@ example: value
         for doc in catalog["documents"]:
             self.assertIn(doc["path"], paths)
             self.assertEqual(doc["readerPath"], page_url(doc["path"]))
-        pages = {page_url(p) for p in paths} | {page_url(LIBRARY), page_url(MONITOR)}
+        pages = {page_url(p) for p in paths} | {page_url(LIBRARY), page_url(MONITOR), page_url(REVIEW)}
         self.assertEqual(pages, {p.relative_to(site).as_posix() for p in (site / "read").rglob("*.html")})
         parsed_pages = {name: Page((site / name).read_text(encoding="utf-8")) for name in pages | {"index.html"}}
         library = parsed_pages[page_url(LIBRARY)]

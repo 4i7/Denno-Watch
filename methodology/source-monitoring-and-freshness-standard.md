@@ -312,3 +312,7 @@ Denno Watchの個別事例から一般傾向を論じる場合、母集団がDen
 [^jvn]: JVN https://jvn.jp/
 [^cisa-kev]: CISA “Known Exploited Vulnerabilities Catalog” https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 [^jpx-tdnet]: 日本取引所グループ「TDnetの概要」 https://www.jpx.co.jp/equities/listing/disclosure/tdnet/index.html
+
+## 知見再検証との分離
+
+一次資料の再確認イベントは本文の分析・対策の現在妥当性を再検証した証拠ではない。[全資料の知見再検証・鮮度保証基準](knowledge-review-standard.md)に従い、別台帳で本文版、根拠、確認時刻、限界を管理する。

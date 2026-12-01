@@ -14,24 +14,17 @@ import mistune
 
 from build_site_catalog import ROOT, SCAN_DIRS, parse_front_matter, reader_path
 from build_monitoring import MONITOR, derive, markdown as monitoring_markdown, JST
+from knowledge_review import REVIEW, public_paths, derive as derive_reviews, markdown as review_markdown
 from datetime import datetime
 import json
 
 REPO = "https://github.com/4i7/Denno-Watch"
-PUBLIC_DIRS = (*SCAN_DIRS, "internal")
 LABELS = {"incidents": "インシデント", "analysis": "横断分析", "methodology": "記録基準", "internal": "公開監査・保守記録"}
 LIBRARY = "_library.md"  # reserved virtual document, generated from the source inventory
 
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
-
-
-def public_paths(root: Path) -> set[str]:
-    paths = {p.relative_to(root).as_posix() for p in root.glob("*.md") if p.is_file()}
-    for name in PUBLIC_DIRS:
-        paths.update(p.relative_to(root).as_posix() for p in (root / name).rglob("*.md") if p.is_file())
-    return paths
 
 
 def page_url(path: str) -> str:
@@ -130,7 +123,7 @@ class ReaderRenderer(mistune.HTMLRenderer):
         return '<section class="footnotes" aria-label="出典・脚注"><h2 id="reader-footnotes">出典・脚注</h2><ol>' + text + '</ol></section>'
 
 
-def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False) -> str:
+def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False, review: dict | None = None) -> str:
     meta, body = parse_front_matter(raw.lstrip("\ufeff"))
     first = re.search(r"^#\s+(.+?)\s*$", body, re.M)
     title = str(meta.get("title") or (first.group(1) if first else Path(path).stem))
@@ -164,6 +157,25 @@ def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False
             facts.append(f"<span>{name}: {esc(incident[key])}</span>")
     if meta.get("status"):
         facts.append(f'<span>文書状態: {esc(meta["status"])}</span>')
+    review_html = ""
+    review_script = relative_url(path, "review.js")
+    if review is not None:
+        last = review["lastAttempt"]
+        completed = review["lastCompleteAt"] or "記録なし"
+        expires = review["expiresAt"] or ""
+        review_url = relative_url(path, page_url(REVIEW))
+        details = ""
+        if last:
+            evidence = "".join(
+                f'<li><a href="{esc(e["url"])}" target="_blank" rel="noopener noreferrer">{esc(e["url"])}</a> — {esc(e["finding"])}</li>'
+                for e in last["evidence"]
+            )
+            details = (f'<details><summary>最新試行の根拠・確認範囲</summary><p>{esc(last["attempted_at"])} / {esc(last["reviewer"])} / {esc(last["result"])}</p>'
+                       f'<p>{esc(last["findings"])}</p><p>限界: {esc(last["limits"])}</p><ul>{evidence}</ul></details>')
+        review_html = (f'<section class="review-panel" aria-label="知見再検証">'
+                       f'<strong data-review-state="{esc(review["state"])}" data-review-expires="{esc(expires)}">{esc(review["label"])}</strong>'
+                       f'<p>最終完全レビュー: {esc(completed)} ／ 次回期限: {esc(expires or "未設定")}</p>'
+                       f'<p>AIによる根拠・知見の再評価。独立検証や正確性の保証ではありません。 <a href="{esc(review_url)}">全資料の再検証台帳</a></p>{details}</section>')
     description = str(meta.get("description") or "")
     # Preserve all fields, unused footnotes, and unsupported syntax locally.
     raw_details = "" if generated else f'<details><summary>記録メタデータ・Markdown原文</summary><pre>{esc(raw)}</pre></details>'
@@ -183,10 +195,11 @@ def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False
 <nav class="read-breadcrumb" aria-label="パンくず"><a href="{esc(root)}">ホーム・検索</a><span aria-hidden="true">/</span>{group_link}</nav>
 <header class="read-header"><p class="eyebrow">{esc(label)}</p><h1>{esc(title)}</h1>
 <p>{esc(description)}</p><div class="read-meta">{''.join(facts)}</div></header>
+{review_html}
 <div class="read-layout"><article class="read-content" id="article-body">{content}{raw_details}</article>
 <aside class="read-toc" aria-label="文書内の目次"><h2>このページの目次</h2><ul>{toc}</ul></aside></div>
 <nav class="read-footer" aria-label="文書の移動"><a href="{esc(root)}#browser-title">ナレッジ検索へ</a><a href="{esc(index)}">全体索引</a><a href="{esc(library)}">全資料一覧</a>{source_link}</nav>
-</main><script src="{esc(theme)}" defer></script></body></html>
+</main><script src="{esc(theme)}" defer></script><script src="{esc(review_script)}" defer></script></body></html>
 """
 
 
@@ -219,17 +232,22 @@ def build(root: Path, output: Path) -> int:
     paths = public_paths(root)
     if not paths:
         raise ValueError("No public Markdown documents")
-    if LIBRARY in paths or MONITOR in paths:
+    if LIBRARY in paths or MONITOR in paths or REVIEW in paths:
         raise ValueError(f"{LIBRARY} is reserved for the generated library")
+    reviews = derive_reviews(root)
+    by_path = {r['path']: r for r in reviews['documents']}
     for path in sorted(paths):
         page = output / page_url(path)
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(render_page(path, (root / path).read_text(encoding="utf-8"), paths), encoding="utf-8")
+        page.write_text(render_page(path, (root / path).read_text(encoding="utf-8"), paths, review=by_path[path]), encoding="utf-8")
     library = output / page_url(LIBRARY)
     library.write_text(render_page(LIBRARY, build_library(root, paths), paths, generated=True), encoding="utf-8")
     monitoring = derive(root, datetime.now(JST).date())
     (output / page_url(MONITOR)).write_text(render_page(MONITOR, monitoring_markdown(monitoring), paths, generated=True), encoding="utf-8")
     (output / "monitoring.json").write_text(json.dumps(monitoring, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output / page_url(REVIEW)).write_text(render_page(REVIEW, review_markdown(reviews), paths, generated=True), encoding="utf-8")
+    (output / "knowledge-reviews.json").write_text(json.dumps(reviews, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("knowledge reviews:", json.dumps({"total": reviews["total"], "counts": reviews["counts"]}, ensure_ascii=False))
     print("monitoring:", json.dumps(monitoring["counts"], ensure_ascii=False))
     print(f"reader: {len(paths)} source pages + generated library and monitoring")
     return len(paths)
