@@ -17,6 +17,7 @@ from build_site_catalog import ROOT, SCAN_DIRS, parse_front_matter, reader_path
 REPO = "https://github.com/4i7/Denno-Watch"
 PUBLIC_DIRS = (*SCAN_DIRS, "internal")
 LABELS = {"incidents": "インシデント", "analysis": "横断分析", "methodology": "記録基準", "internal": "公開監査・保守記録"}
+LIBRARY = "_library.md"  # reserved virtual document, generated from the source inventory
 
 
 def esc(value: object) -> str:
@@ -55,6 +56,7 @@ class ReaderRenderer(mistune.HTMLRenderer):
         self.headings: list[tuple[int, str, str]] = []
         self.used_ids: set[str] = set()
         self.references: dict[int, int] = {}
+        self.heading_offset = 1
 
     def resolve(self, url: str) -> str:
         parts = urlsplit(url)
@@ -101,8 +103,9 @@ class ReaderRenderer(mistune.HTMLRenderer):
         self.used_ids.add(anchor)
         self.headings.append((level, anchor, plain))
         if first and level == 1 and plain == self.title:
+            self.heading_offset = 0
             return f'<span id="{esc(anchor)}"></span>\n'
-        return super().heading(text, min(level + 1, 6), id=anchor)
+        return super().heading(text, max(2, min(level + self.heading_offset, 6)), id=anchor)
 
     def table(self, text: str) -> str:
         return '<div class="table-scroll" role="region" aria-label="表" tabindex="0"><table>\n' + text + '</table></div>\n'
@@ -124,7 +127,7 @@ class ReaderRenderer(mistune.HTMLRenderer):
         return '<section class="footnotes" aria-label="出典・脚注"><h2 id="reader-footnotes">出典・脚注</h2><ol>' + text + '</ol></section>'
 
 
-def render_page(path: str, raw: str, paths: set[str]) -> str:
+def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False) -> str:
     meta, body = parse_front_matter(raw.lstrip("\ufeff"))
     first = re.search(r"^#\s+(.+?)\s*$", body, re.M)
     title = str(meta.get("title") or (first.group(1) if first else Path(path).stem))
@@ -136,6 +139,7 @@ def render_page(path: str, raw: str, paths: set[str]) -> str:
     styles = relative_url(path, "styles.css")
     theme = relative_url(path, "theme.js")
     index = relative_url(path, page_url("index.md"))
+    library = relative_url(path, page_url(LIBRARY))
     group = path.split("/")[0]
     label = LABELS.get(group, "サイト案内")
     group_index = f"{group}/index.md"
@@ -159,7 +163,8 @@ def render_page(path: str, raw: str, paths: set[str]) -> str:
         facts.append(f'<span>文書状態: {esc(meta["status"])}</span>')
     description = str(meta.get("description") or "")
     # Preserve all fields, unused footnotes, and unsupported syntax locally.
-    raw_details = f'<details><summary>記録メタデータ・Markdown原文</summary><pre>{esc(raw)}</pre></details>'
+    raw_details = "" if generated else f'<details><summary>記録メタデータ・Markdown原文</summary><pre>{esc(raw)}</pre></details>'
+    source_link = "" if generated else f'<a href="{esc(original)}" target="_blank" rel="noopener noreferrer">GitHubで正本・変更履歴を確認（外部）</a>'
     return f"""<!doctype html>
 <html lang="ja" data-theme="auto">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -168,7 +173,7 @@ def render_page(path: str, raw: str, paths: set[str]) -> str:
 <body><a class="skip-link" href="#article-body">本文へ移動</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="{esc(root)}"><span class="brand-mark" aria-hidden="true">DW</span><span><strong>Denno Watch</strong><small>Cyber Incident Knowledge Browser</small></span></a>
-<nav class="topnav" aria-label="サイト案内"><a href="{esc(root)}#browser-title">ナレッジ検索</a><a href="{esc(index)}">文書索引</a>
+<nav class="topnav" aria-label="サイト案内"><a href="{esc(root)}#browser-title">ナレッジ検索</a><a href="{esc(library)}">全資料一覧</a>
 <button id="theme-toggle" class="icon-button" type="button" aria-label="表示テーマを切り替える">◐</button></nav>
 </div></header>
 <main class="read-main">
@@ -177,20 +182,49 @@ def render_page(path: str, raw: str, paths: set[str]) -> str:
 <p>{esc(description)}</p><div class="read-meta">{''.join(facts)}</div></header>
 <div class="read-layout"><article class="read-content" id="article-body">{content}{raw_details}</article>
 <aside class="read-toc" aria-label="文書内の目次"><h2>このページの目次</h2><ul>{toc}</ul></aside></div>
-<nav class="read-footer" aria-label="文書の移動"><a href="{esc(root)}#browser-title">ナレッジ検索へ</a><a href="{esc(index)}">全体索引</a><a href="{esc(original)}" target="_blank" rel="noopener noreferrer">GitHubで正本・変更履歴を確認（外部）</a></nav>
+<nav class="read-footer" aria-label="文書の移動"><a href="{esc(root)}#browser-title">ナレッジ検索へ</a><a href="{esc(index)}">全体索引</a><a href="{esc(library)}">全資料一覧</a>{source_link}</nav>
 </main><script src="{esc(theme)}" defer></script></body></html>
 """
+
+
+def build_library(root: Path, paths: set[str]) -> str:
+    # All entries come from the same source inventory as the page generator.
+    # Escape Markdown metacharacters in titles; the URL is percent encoded.
+    groups: dict[str, list[tuple[str, str]]] = {}
+    for path in sorted(paths):
+        meta, body = parse_front_matter((root / path).read_text(encoding="utf-8-sig"))
+        heading = re.search(r"^#\s+(.+?)\s*$", body, re.M)
+        title = str(meta.get("title") or (heading.group(1) if heading else path))
+        title = re.sub(r"([\\\[\]*_<>`])", r"\\\1", title).replace("\n", " ")
+        group = path.split("/")[0]
+        if group == "incidents":
+            group = "incidents/" + path.split("/")[1] if path.count("/") >= 2 else "incidents"
+        elif "/" not in path:
+            group = "root"
+        groups.setdefault(group, []).append((path, title))
+    lines = ["# 全資料一覧", "", f"公開Markdown {len(paths)} 文書から自動生成しています。"
+             " インシデントのほか、分析、記録基準、公開監査記録も含むため、事件数とは異なります。", ""]
+    for group, entries in sorted(groups.items()):
+        label = LABELS.get(group, "サイト案内" if group == "root" else group.replace("incidents/", "インシデント / "))
+        lines.extend([f"## {label}（{len(entries)}文書）", ""])
+        lines.extend(f"- [{title}]({quote(path, safe='/')})" for path, title in entries)
+        lines.append("")
+    return "\n".join(lines)
 
 
 def build(root: Path, output: Path) -> int:
     paths = public_paths(root)
     if not paths:
         raise ValueError("No public Markdown documents")
+    if LIBRARY in paths:
+        raise ValueError(f"{LIBRARY} is reserved for the generated library")
     for path in sorted(paths):
         page = output / page_url(path)
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(render_page(path, (root / path).read_text(encoding="utf-8"), paths), encoding="utf-8")
-    print(f"reader: {len(paths)} pages")
+    library = output / page_url(LIBRARY)
+    library.write_text(render_page(LIBRARY, build_library(root, paths), paths, generated=True), encoding="utf-8")
+    print(f"reader: {len(paths)} source pages + generated library")
     return len(paths)
 
 
