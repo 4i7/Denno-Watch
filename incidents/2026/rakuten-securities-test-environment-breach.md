@@ -23,10 +23,14 @@ incident:
   restoration_state: "遮断・修正、原因調査中"
   secondary_abuse: "口座不正アクセス・不正取引は11月24日時点で未確認"
   notification_state: "個別通知完了は未確認"
-  regulatory_response: "規制対応の詳細は追跡対象"
+  regulatory_response: "2026-11-19金融庁報告徴求命令受領"
   data_sensitivity: "氏名・連絡先・口座・資産関連情報"
   public_record_checked_at: "2026-12-01T15:06:00+09:00"
 sources:
+  - id: fsa
+    resource: https://www.rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026111901.pdf
+    title: "金融庁による報告徴求命令の受領について"
+    author: "organization:楽天証券株式会社"
   - id: first
     resource: https://www.rakuten-sec.co.jp/web/info/info20261117-02.html
     title: "情報漏えい可能性の初報"
@@ -49,9 +53,15 @@ sources:
 
 第二報では初報の情報種別に加え、性別、国籍、FAX、入金先口座、申込等の状態やアンケート関連の情報も確認。取引に必要なパスワード、暗証番号等の漏えいおよび本件起因の不正アクセス・不正取引は11月24日時点で確認されていない。将来の悪用不存在を保証するものではない。[^second]
 
+## 規制・事故前統制の補足
+
+11月19日、金融商品取引法56条の2第1項と個人情報保護法146条第1項に基づく金融庁の報告徴求命令を受領。初報では対象顧客の特定完了と個別報告予定、日々ログインする顧客の9割超のパスキー利用を公表した。顧客ログインの統制と非本番環境のデータ防御は別境界。初報の上限は詳細情報約447万口座、識別情報のみ約1,125万口座だった。退会者を含む。[^first][^fsa]
+
 ## 復旧・予後
 
 遮断・修正と全原因究明は別段階。抜本的改善を進める方針だが、個々の対策の実装、独立検証、通知完了、財務影響、補償、規制対応の詳細は追跡する。テスト環境への実データ持込み制限、匿名化、申込途中情報の保持期限、データ削除証跡を確認すべきである。既存統制の欠落やAI利用は根拠なしに認定しない。[^first][^second]
 
 [^first]: 楽天証券株式会社「情報漏えい可能性の初報」（2026-11-17）. https://www.rakuten-sec.co.jp/web/info/info20261117-02.html
 [^second]: 楽天証券株式会社「情報漏えい第二報」（2026-11-24）. https://www.rakuten-sec.co.jp/web/info/info20261124-04.html
+
+[^fsa]: 楽天証券、金融庁による報告徴求命令の受領について（2026-11-19）. https://www.rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026111901.pdf
