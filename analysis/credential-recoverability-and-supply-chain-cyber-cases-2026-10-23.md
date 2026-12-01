@@ -126,3 +126,7 @@ Denno-Watchの国内事例は**収録基準による選抜**であり、国内�
 [京王電鉄](../incidents/2026/keio-electric-ransomware.md)の11月24日公表は、初報の漏えい未確認から確定・可能性の区分へ進んだ例である。長期利用可能な本人確認書類の件数と対象人数を区別し、PPC確報と業務復旧を独立に評価する。
 
 [ユミルリンク](../incidents/2026/ymir-cuenote-fc-supply-chain-breach.md)では正規セッションでのデータ取得が詳細ログ監査で判明し、共通保守権限の廃止・失効と正規機能の監視が必要になる。[GoQSystem](../incidents/2026/goqsystem-order-management-breach.md)の連名報告は小規模の委託元も含めた規制対応の集中・効率化の例だが、手続き完了の証拠とは別である。
+
+## 2026年12月1日：既存事案の一次資料再確認
+
+[IDCフロンティア](../incidents/2026/idc-frontier-cloud-ransomware.md)は調査完了後も復旧途上であり、管理面の侵害、VMの機密性、ポータル照会、パスワード改変、バックアップ取得可能性を別々に扱う。[GMO](../incidents/2026/gmo-onamae-desktopcloud-transaction-breach.md)は補償決定・ガバナンス検証体制設置と実績を区別する。[Studio](../incidents/2026/studio-multitenant-credentials-form-breach.md)は新しい権限と旧連携・旧URLの残存を明示し、機能提供と全顧客の移行を区別する。[阪急阪神百貨店](../incidents/2026/h2o-retailing-hankyu-multisite-account-breach.md)と[ソースネクスト](../incidents/2026/sourcenext-membership-api-exfiltration.md)は、被害範囲の追加・縮小、部分再開・終了・長期停止が併存する例。復旧の単一フラグ化を避ける。個別攻撃のAI利用や国内全体の発生率変化を認定する証拠はない。

@@ -11,21 +11,29 @@ incident:
   organization: "GMOインターネット株式会社／お名前.comデスクトップクラウド"
   sector: "cloud-VPS"
   jurisdiction: "JP"
-  incident_status: "investigating_service_suspended"
+  incident_status: "investigating_remediation_and_compensation"
   attack_type: "unauthorized-server-access-and-malicious-program"
   detected_at: "2026-10-20"
   first_disclosed_at: "2026-10-21"
-  latest_public_update: "2026-10-22 16:59 JST"
+  latest_public_update: "2026-11-27"
   intrusion_vector: "一部の利用者サーバーで不正プログラム設置確認。初期侵入口不明"
   affected_services: "お名前.comデスクトップクラウド全プラン、最大26,739サーバー環境"
-  data_exposure: "possible"
+  data_exposure: "possible across 26,739 environments; attacker publication reported by operator"
   availability_impact: "2026-10-21 04:00以降全プラン停止、FX・証券取引ツールの常時運用にも影響"
-  restoration_state: "全プラン停止継続、全面再開日不明、外部専門家調査中"
-  secondary_abuse: "2026-10-22顧客から証券/FX取引口座で第三者による不正操作の報告。会社が本件との因果や金額を最終確定したわけではない"
+  restoration_state: "全プラン停止の初報後、代替サービス提供決定。全面復旧実績未確認"
+  secondary_abuse: "顧客の取引口座不正操作報告、攻撃者による情報公開の会社公表。個別因果・損失確定は未確認"
   notification_state: "顧客へ取引ツール口座の認証情報変更・セッション切断を至急要請"
   data_sensitivity: "仮想サーバーに保存されたID・パスワードやMT4/MT5など取引ツールの認証情報。運営会社が保持するカード情報は別"
-  public_record_checked_at: "2026-10-23T09:42:15.916+00:00"
+  public_record_checked_at: "2026-12-01T15:06:00+09:00"
 sources:
+  - id: report14
+    resource: https://www.onamae.com/news/article/11620
+    title: "第14報 現在の対応について"
+    author: "organization:GMOインターネット"
+  - id: governance
+    resource: https://www.onamae.com/news/article/11677/
+    title: "ガバナンス検証・高度化タスクフォースの共同設置"
+    author: "organization:GMOインターネット"
   - id: first
     resource: https://www.onamae.com/news/article/11584/
     title: "デスクトップクラウド第三者不正アクセス第一報"
@@ -71,3 +79,12 @@ VPS内の認証情報変更だけでは、すでに有効な外部サービス�
 [^first]: GMOインターネット「デスクトップクラウド第三者不正アクセス第一報」. https://www.onamae.com/news/article/11584/
 [^second]: GMOインターネットグループ「お名前.comデスクトップクラウド不正アクセス第2報」. https://group.gmo/info/alert/20261022/
 [^stop]: GMOインターネット「緊急メンテナンス（全プラン停止）」. https://www.onamae.com/news/article/11583/
+
+## 10月28日・11月27日続報
+
+第14報の時系列によれば10月21日に約80億円の要求を受信。24日に見舞金・損失補償・代替サービス提供を決定し、27日に攻撃者による情報公開を公表、28日に攻撃者サイトのテイクダウンについて告知した。情報公開の事実と全26,739環境からの取得確定は別であり、要求額は損失額ではない。支払いや補償の決定と実績も区別する。公開データへのアクセス・拡散は行わず、被害組織の公表のみを記録する。[^report14]
+
+11月27日、親会社と共同で被害者対応・安全性確保・再発防止・ガバナンス検証を目的とするタスクフォースを設置したと公表。設置の実績と対策効果の独立検証は別。全プラン再開、取得量、個別取引被害の確定、補償実績は追跡する。[^governance]
+
+[^report14]: GMOインターネット「第14報 現在の対応について」（2026-10-28）. https://www.onamae.com/news/article/11620
+[^governance]: GMOインターネット「ガバナンス検証・高度化タスクフォースの共同設置」（2026-11-27）. https://www.onamae.com/news/article/11677/

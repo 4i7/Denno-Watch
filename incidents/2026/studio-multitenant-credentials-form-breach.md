@@ -16,19 +16,23 @@ incident:
   earliest_known_activity: "2026-09-30 to 2026-10-01 JST"
   detected_at: "2026-10-13"
   first_disclosed_at: "2026-10-16"
-  latest_public_update: "2026-10-20 FAQ update; 2026-10-22 downstream Digital Agency"
+  latest_public_update: "2026-11-19"
   intrusion_vector: "Studio一部機能の脆弱性を第三者が悪用。製品名・CVEは未公表"
   affected_services: "Studioアカウント、デザイン/CMS、フォーム、API連携、プレビュー、Google Sheets、Webhook、カスタムプロキシ"
   data_exposure: "possible"
   availability_impact: "2026-10-14 02:30頃、全ユーザーの一括ログアウト。全面的なサイト停止とは別"
-  restoration_state: "侵入経路修正は10月13〜14日。サービス側暗号鍵切替10月17日、旧保存データの再暗号化は継続"
+  restoration_state: "侵入経路修正・暗号鍵切替、11月17日機能強化公表。旧連携・旧URL対応と調査継続"
   secondary_abuse: "情報の改ざん・削除は公表時点で未確認。外部に取得された実件数は不明"
   downstream_impact: "デジタル庁が過去フォーム回答最大13,323件と管理アカウント35件の可能性を公表"
-  regulatory_response: "PPCとの協議によりフォーム利用組織の個別報告またはStudioとの連名報告を選択可能と10月20日公表"
+  regulatory_response: "PPC連名報告受付11月4〜18日、19日受付終了公表。提出・本人通知は別"
   notification_state: "Studioが影響機能別にプロジェクトオーナーへ個別通知"
   data_sensitivity: "ハッシュ化パスワード、フォーム自由記述、API秘密キー・トークン、Google Sheets連携、暗号鍵、Webhook URL、未公開ライブプレビューURL"
-  public_record_checked_at: "2026-10-23T09:42:15.916+00:00"
+  public_record_checked_at: "2026-12-01T15:06:00+09:00"
 sources:
+  - id: security-update
+    resource: https://studio.design/ja/whats-new/security-update-202610
+    title: "2026年10月 機能改善、アップデートまとめ"
+    author: "organization:Studio株式会社"
   - id: studio
     resource: https://studio.design/ja/whats-new/unauthorized-access-2026-10
     title: "不正アクセスによる情報流出に関するお詫びとお願い（第一報）"
@@ -103,3 +107,11 @@ StudioはPPCと協議し、フォーム利用組織による**個別報告**か*
 [^faq]: Studio株式会社「Studioにおける不正アクセスに関するご案内（10月20日更新）」. https://studio.design/ja/security/notice/2026-10-incident
 [^report]: Studio株式会社「フォーム機能利用者向け個人情報保護委員会報告案内」. https://studio.design/ja/whats-new/unauthorized-access-2026-10-form
 [^agency]: デジタル庁「Studio社における不正アクセスによる個人情報の漏えいの可能性」. https://www.digital.go.jp/press/a0a8f66c-b32d-4695-9372-bcd5d4280f22
+
+## 11月17〜19日の対策・規制対応
+
+11月17日、メールの認証コードによる任意の二要素認証、ライブプレビューURLのランダム化（10月19日以降発行分）、Googleスプレッドシート連携権限の限定（再連携時適用）、オーナー権限による期間限定の全フォーム回答CSV出力を公表。出力にはゴミ箱・プレビュー・表示上限超過の回答も含む。旧URLは削除推奨、既存連携には新権限が自動適用されない。機能提供と全顧客適用・事故原因の最終究明を区別する。[^security-update]
+
+連名報告の申込期間は11月4〜18日、19日に受付終了を告知。事業者単位で取りまとめ後に提出し、担当者へ完了通知する手順であり、実提出の完了と本人通知の完了は認定しない。本人通知は個別に必要と説明されている。[^report]
+
+[^security-update]: Studio株式会社「2026年10月 機能改善、アップデートまとめ」（2026-11-17）. https://studio.design/ja/whats-new/security-update-202610

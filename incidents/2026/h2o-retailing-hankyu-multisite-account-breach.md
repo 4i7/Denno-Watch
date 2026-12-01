@@ -15,18 +15,30 @@ incident:
   attack_type: "unauthorized-access-multiple-service-systems"
   detected_at: "2026-10-16"
   first_disclosed_at: "2026-10-19"
-  latest_public_update: "2026-10-19"
+  latest_public_update: "2026-11-13"
   intrusion_vector: "予約サイト経由でH2O ID管理系へ不正アクセス。詳しい入口や欠陥未公表"
   affected_services: "阪急百貨店・阪神百貨店予約サイト、HANKYU HANSHIN E-STORES、Remo Order、共通H2O ID"
-  data_exposure: "confirmed"
-  availability_impact: "10月16日予約サイト停止、10月17日ほか2サービス停止"
-  restoration_state: "外部不正通信を遮断、3サイト停止・専門家調査継続。再開日未公表"
+  data_exposure: "H2O ID約126万件、予約フォーム6,243件 confirmed；EC・Remo Orderの初報対象顧客情報は外部漏えい未確認"
+  availability_impact: "予約サイト・E-STORES・Remo Order・阪急阪神ギフトモール休止"
+  restoration_state: "4サービス休止、少なくとも12月末まで再開困難と11月13日公表"
   secondary_abuse: "フィッシング等を注意喚起、当該侵害の実二次不正利用件数未公表"
   regulatory_response: "PPCへの報告と警察被害申告を実施と19日公表"
   notification_state: "Web・窓口で案内、全件個別通知の完了は未確定"
   data_sensitivity: "H2O ID、氏名、性別、生年月日、メール、住所、携帯電話番号等、ECでは一部のカード関連情報が調査対象"
-  public_record_checked_at: "2026-10-23T09:47:11.196+00:00"
+  public_record_checked_at: "2026-12-01T15:06:00+09:00"
 sources:
+  - id: second-pdf
+    resource: https://www.hankyu-dept.co.jp/takarazuka/info/detail/__icsFiles/afieldfile/2026/10/30/takara2026103004.pdf
+    title: "第三者による不正アクセス発生について（第2報）"
+    author: "organization:阪急阪神百貨店"
+  - id: suspension
+    resource: https://www.hankyu-dept.co.jp/ooi/info/detail/__icsFiles/afieldfile/2026/11/13/os.pdf
+    title: "オンラインショップ、予約サイトにおけるサービス休止のお知らせ"
+    author: "organization:阪急阪神百貨店"
+  - id: reserve
+    resource: https://reserve.hankyu-hanshin-dept.co.jp/maintenance
+    title: "予約サイト休止案内"
+    author: "organization:阪急阪神百貨店"
   - id: h2o
     resource: https://www.h2o-retailing.co.jp/ja/news/auto_20261019552921.html
     title: "第三者による不正アクセス発生と個人情報漏えいに関するお詫びとお知らせ"
@@ -66,3 +78,13 @@ sources:
 
 [^h2o]: エイチ・ツー・オー リテイリング株式会社「第三者による不正アクセス発生と個人情報漏えいに関するお詫びとお知らせ」. https://www.h2o-retailing.co.jp/ja/news/auto_20261019552921.html
 [^fnn]: 関西テレビ／FNN「阪急阪神百貨店が運営する3つのサイトに不正アクセス」. https://www.fnn.jp/articles/-/1135407
+
+## 10月30日第二報・11月13日休止案内
+
+予約サイトの入力フォーム記載内容6,243件（予約総数188,590件の約3%）の外部漏えいを追加確認。会員データ約126万件とは別の件数単位で、重複不明のため合算しない。一方、E-STORES・Remo Orderについて初報で調査対象とした顧客情報の外部漏えいは確認されなかった。調査継続のため「漏えいなし確定」とはしない。[^second-pdf]
+
+11月13日、上記3サービスと阪急阪神ギフトモールの計4サービスについて、安全性確保に時間を要し少なくとも12月末までの再開困難と公表。予約サイトは代表電話での予約・問い合わせを案内しており、再開日は未定。業務代替とシステム復旧を区別する。[^suspension][^reserve]
+
+[^second-pdf]: 阪急阪神百貨店「第三者による不正アクセス発生について（第2報）」（2026-10-30）. https://www.hankyu-dept.co.jp/takarazuka/info/detail/__icsFiles/afieldfile/2026/10/30/takara2026103004.pdf
+[^suspension]: 阪急阪神百貨店「オンラインショップ、予約サイトにおけるサービス休止のお知らせ」（2026-11-13）. https://www.hankyu-dept.co.jp/ooi/info/detail/__icsFiles/afieldfile/2026/11/13/os.pdf
+[^reserve]: 阪急阪神百貨店「予約サイト休止案内」（2026-11-13時点）. https://reserve.hankyu-hanshin-dept.co.jp/maintenance

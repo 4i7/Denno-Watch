@@ -11,20 +11,24 @@ incident:
   organization: 株式会社IDCフロンティア
   sector: cloud-infrastructure
   jurisdiction: JP
-  incident_status: partial_backup_recovery_vm_restoration_unresolved
+  incident_status: "forensic_investigation_completed_recovery_ongoing"
   attack_type: ransomware-confirmed
   detected_at: "2026-10-07 03:40 JST"
   first_disclosed_at: "2026-10-07"
-  latest_public_update: "2026-10-18"
-  public_record_checked_at: "2026-10-23T09:48:30.992+00:00"
-  intrusion_vector: "specific initial vector not confirmed by public sources"
+  latest_public_update: "2026-10-27"
+  public_record_checked_at: "2026-12-01T15:06:00+09:00"
+  intrusion_vector: "認証システムで利用したOSSの脆弱性悪用。管理コンソール経由で仮想化基盤の管理者権限を取得"
   affected_services: "IDCFクラウドのランサムウェア／495企業・自治体に障害"
-  data_exposure: "VM-data-exfiltration-not_observed; portal-data-access-confirmed; personally-identifying-email-possible"
+  data_exposure: "VM外部流出なしとの会社判断（痕跡未確認）；ポータル最大71社の不正照会、外部持ち出し痕跡未確認"
   availability_impact: "東日本リージョン1遮断と他リージョンの管理コンソール停止、契約495組織への影響"
-  restoration_state: "2026-10-18非影響ゾーン向けバックアップサービス再開。スナップショット機能は停止、影響4ゾーンの全面VM復旧は未確認"
+  restoration_state: "206顧客のバックアップ取り出し可能。ポータル停止・主要操作代行、段階再開計画"
   downstream_impact: "ファイバーゲートはIDCF基盤利用を明示、ニッスイは日水物流の入出荷停止を公表するが一次資料には委託先名なし"
-  secondary_abuse: not_publicly_disclosed
+  secondary_abuse: "二次被害未確認。顧客パスワード最大4件の不正変更は確認、リセット・個別連絡済み"
 sources:
+  - id: seventh
+    resource: https://www.idcf.jp/news/topics/20261027001
+    title: "第7報 不正アクセスに関する調査結果および今後の対応について"
+    author: "organization:IDCフロンティア"
   - id: source-0
     resource: https://www.idcf.jp/news/topics/20261007002
     title: 発表資料／本文
@@ -121,3 +125,11 @@ IDCFが再開した**「IDCFクラウド バックアップ」**はradian／newt
 
 [^idcf-fifth]: IDCフロンティア「〖第5報〗不正アクセスによる障害に関する調査の進捗について」2026-10-14. https://www.idcf.jp/news/topics/20261014001/
 [^idcf-sixth]: IDCフロンティア「〖第6報〗バックアップサービスの提供再開について」2026-10-18. https://www.idcf.jp/news/topics/20261018001/
+
+## 10月27日第7報：調査完了と復旧の分離
+
+認証システムで使っていたOSSの脆弱性が侵入口と判明し、管理コンソール経由で仮想化基盤の管理者権限が奪われた。製品名・CVEは特定しない。会社は外部専門家と行った一連の調査を完了し、VM内データは外部流出なしと判断（持ち出しの痕跡・裏付けなし）。ポータル登録情報の不正照会は48社から最大71社へ、個人名等は最大31社（31件）へ更新。外部持ち出しの痕跡はなく、ログインパスワード最大4件の不正変更は確認され、リセット・個別連絡済み。完全性侵害を独立して記録する。[^seventh]
+
+影響495顧客のうちバックアップ取り出し可能と判明した顧客は194から206へ増えた（10月20日判明）。顧客の復旧完了数ではない。第7報時点ではポータル停止中で、主要機能の操作代行を実施、全機能代行・ポータル再開を段階的に予定。身代金交渉・支払いは行っていないと公表。独立セキュリティ管理組織の設置は対応済み、OSS診断拡大・SBOM一元管理と脆弱性照合、外部IdP刷新、IP制限・MFA必須化等は取り組みとして公表。実装・検証完了を一律認定しない。[^seventh]
+
+[^seventh]: IDCフロンティア「第7報 不正アクセスに関する調査結果および今後の対応について」（2026-10-27）. https://www.idcf.jp/news/topics/20261027001

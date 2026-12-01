@@ -8,13 +8,13 @@
 * [アララメッセージ — 最大約380社・81,329,467アドレス](arara-message-supply-chain-breach.md)
 
 * [ユミルリンク／Cuenote FC — 延べ47,864,147件の外部取得](ymir-cuenote-fc-supply-chain-breach.md)
-* [Studio — クラウド・暗号鍵・フォーム・デジタル庁下流](studio-multitenant-credentials-form-breach.md)
-* [GMOお名前.comデスクトップクラウド — 26,739環境と取引口座の不正操作報告](gmo-onamae-desktopcloud-transaction-breach.md)
-* [ソースネクスト — 会員取得APIから最大22,519,960件](sourcenext-membership-api-exfiltration.md)
+* [Studio — クラウド・暗号鍵／フォーム／API認証情報、連名報告受付終了](studio-multitenant-credentials-form-breach.md)
+* [GMOお名前.comデスクトップクラウド — 26,739環境影響可能性、取引不正操作報告、情報公開・補償方針](gmo-onamae-desktopcloud-transaction-breach.md)
+* [ソースネクスト — 会員API最大22,519,960件、11月26日一部機能再開・終了](sourcenext-membership-api-exfiltration.md)
 * [大阪大学・NEC — 契約外クラウド共有の77,851人](osaka-university-nec-subcontractor-storage-breach.md)
 * [PingCAP・TiDB — 日本約5万件の社内情報流出](pingcap-tidb-internal-credential-breach.md)
 * [Commune — 約30.7万人会員流出と144人の仮パスワード改ざん](commune-community-platform-data-exposure.md)
-* [H2O／阪急阪神百貨店 — H2O ID約126万件・3サイト侵害](h2o-retailing-hankyu-multisite-account-breach.md)
+* [H2O／阪急阪神百貨店 — H2O ID約126万件、予約フォーム6,243件確定・EC等漏えい未確認](h2o-retailing-hankyu-multisite-account-breach.md)
 * [リクルート／カーセンサー・C-MATCH — 最大3,709,551件](recruit-carsensor-cmatch-possible-data-exposure.md)
 
 * [ABAHOUSE INTERNATIONAL — 注文に一致する不審な返金メール](abahouse-international-order-data-breach.md)
@@ -25,7 +25,7 @@
 * [くふう まちトークβ版 — メール流出確認・サービス停止](kufu-machi-talk-beta-breach.md)
 
 
-* [IDCフロンティア — IDCFクラウドのランサムウェア／495企業・自治体に障害](idc-frontier-cloud-ransomware.md)
+* [IDCフロンティア — OSS脆弱性、最大71社不正照会・最大4件PW改変、206顧客バックアップ取得可能](idc-frontier-cloud-ransomware.md)
 * [戸田建設 — 支払管理システム等から取引先・従業員情報流出](toda-construction-business-system-breach.md)
 * [関西国際大学 — eポートフォリオ外部取得／個人識別情報は調査中](kansai-university-international-eportfolio-breach.md)
 * [日本原子力研究開発機構 — JRR-3研究支援サイト／175人の身分証・健診情報流出](jaea-jrr3-research-portal-exfiltration.md)

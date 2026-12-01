@@ -16,18 +16,22 @@ incident:
   earliest_known_activity: "2026-10-09 午前4時台 JST"
   detected_at: "2026-10-13 09:00 JST"
   first_disclosed_at: "2026-10-15"
-  latest_public_update: "2026-11-13"
+  latest_public_update: "2026-11-26"
   intrusion_vector: "会員情報取得APIの不正利用を会社が確認。具体的な認可問題・CVEは未公表"
   affected_services: "会員情報管理システム・会員情報取得API"
   data_exposure: "confirmed acquisition; possible exposure scope 22,519,960 records"
   availability_impact: "不正通信を遮断、Webサイトの全面停止は未公表"
-  restoration_state: "2026-10-13 13:36 JSTまでに封じ込め。第三者調査と全システム点検は継続"
+  restoration_state: "10月13日封じ込め、11月26日一部機能再開、一部終了・停止継続"
   secondary_abuse: "他サービスへの認証情報再利用が懸念されるが確定した二次不正ログイン件数未公表"
   notification_state: "対象登録メールへ順次通知。ログイン時パスワード再設定措置"
-  regulatory_response: "PPC 2026-10-15報告完了、翌16日警察被害申告を予定と発表"
+  regulatory_response: "PPC 10月15日報告、10月16日所轄警察署へ相談済み"
   data_sensitivity: "メール、パスワード、氏名、住所、連絡先、生年月日、会社・部署、契約サービスやログイン日など。クレジットカードは保存なし"
-  public_record_checked_at: "2026-11-28T00:23:00.986+00:00"
+  public_record_checked_at: "2026-12-01T15:06:00+09:00"
 sources:
+  - id: faq
+    resource: https://www.sourcenext.com/support/i/2026/1015_1/
+    title: "情報漏洩に関するよくあるご質問"
+    author: "organization:ソースネクスト株式会社"
   - id: second
     resource: https://www.sourcenext.com/support/i/2026/1113_info/
     title: "当社サイトへの不正アクセスによるお客様情報流出のお詫びとお知らせ（第二報）"
@@ -73,3 +77,9 @@ APIごとの認可境界、異常な大量取得の検知、会員単位のレ�
 [^primary]: ソースネクスト株式会社「当社サイトへの不正アクセスによるお客様情報流出のお詫びとお知らせ」. https://www.sourcenext.com/support/i/2026/1015_info/
 
 [^second]: ソースネクスト株式会社、第二報（2026-11-13）. https://www.sourcenext.com/support/i/2026/1113_info/
+
+## FAQ再確認：機能再開・終了、警察相談
+
+FAQにより10月16日に所轄警察署へ相談し、外部独立専門機関の調査を開始したことを確認。11月26日に筆まめ・筆王・宛名職人（Mac）のコンビニプリント、筆王・筆ぐるめのクラウド保存機能が再開済み。一方Web筆まめ・筆まめクラウドはメンテナンス中、みんなの筆王および一部ネットプリントは終了と明示。全復旧とみなさない。会社は原因となった脆弱性を修正し漏えい対象のパスワード無効化を完了したと説明。最終調査・対策の公表は12月上旬予定のままである。[^faq]
+
+[^faq]: ソースネクスト株式会社「情報漏洩に関するよくあるご質問」（2026-11-26機能再開を記載、12月1日確認）. https://www.sourcenext.com/support/i/2026/1015_1/
