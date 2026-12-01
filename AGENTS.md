@@ -11,3 +11,7 @@ For daily knowledge maintenance, prioritize source-backed gaps that affect reade
 ## HTML reader
 
 All public Markdown in root, incidents, analysis, methodology and internal is rendered to stable `site/read/<repository path>.html` at build time. Keep Markdown canonical. Never manually maintain generated HTML or catalog entries. New and revised articles must remain navigable through local HTML links; the Pages workflow validates corpus coverage and link targets. GitHub is an optional source/history link, not the reader's default destination. Public internal audit records are rendered and listed in the automatically generated complete library, but not included in the general search catalog.
+
+## Evidence monitoring
+
+Use the canonical incident metadata and `internal/monitoring/policy.json` plus append-only `internal/monitoring/events.jsonl`. Follow the implemented monitoring section in `methodology/source-monitoring-and-freshness-standard.md`. Do not treat an entire corpus as unconfirmed merely because a daily run did not revisit it. Every new active primary check or incomplete attempt is recorded with its scope and audit path; incomplete attempts never advance `public_record_checked_at`. Prioritize due, missing and blocked cases, and honor material disclosures regardless of schedule. The generated monitoring page/JSON is derived, not canonical. Never rewrite history or invent checks during migration.
