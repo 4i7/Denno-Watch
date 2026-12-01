@@ -87,6 +87,9 @@ def derive(root: Path, as_of: date) -> dict:
     if set(policy["overrides"]) - paths:
         raise ValueError("monitoring override refers to missing incident")
     events = load_events(root, paths)
+    migration = policy["migration"]
+    cutoff = timestamp(migration["cutoff"])
+    legacy_paths = set(migration["legacy_paths"])
     rows = []
     for path in sorted(paths):
         meta, _ = parse_front_matter((root / path).read_text(encoding="utf-8-sig"))
@@ -95,6 +98,8 @@ def derive(root: Path, as_of: date) -> dict:
             raise ValueError(f"missing incident status: {path}")
         raw_status = inc["incident_status"]
         override = policy["overrides"].get(path)
+        if override and any(inc.get(k) != v for k, v in override.get("when", {}).items()):
+            override = None
         priority = override["priority"] if override else mapping.get(raw_status, "TRIAGE")
         rule = policy["priorities"][priority]
         checked = inc.get("public_record_checked_at")
@@ -102,10 +107,12 @@ def derive(root: Path, as_of: date) -> dict:
         history = events.get(path, [])
         last = history[-1] if history else None
         complete = [e for e in history if e["result"] in COMPLETE]
-        if complete and (not checked or timestamp(complete[-1]["checked_at"]) > timestamp(checked)):
-            raise ValueError(f"confirmed event not reflected in canonical record: {path}")
-        if last and checked and timestamp(checked) > timestamp(last["recorded_at"]):
-            raise ValueError(f"new confirmed check missing matching monitoring event: {path}")
+        if complete and (not checked or timestamp(complete[-1]["checked_at"]) != timestamp(checked)):
+            raise ValueError(f"latest completed event must equal canonical check timestamp: {path}")
+        if not complete and checked and timestamp(checked) >= cutoff:
+            raise ValueError(f"post-migration confirmed check missing completed event: {path}")
+        if path not in legacy_paths and not complete:
+            raise ValueError(f"new incident lacks completed monitoring event: {path}")
         if checked_day and checked_day > as_of:
             raise ValueError(f"future check date: {path}")
         result = last["result"] if last else ("legacy_check" if checked else "no_recorded_check")
@@ -158,7 +165,7 @@ def markdown(data: dict) -> str:
                 title = cell(r["title"]).replace("[", "［").replace("]", "］").replace("\\", "／")
                 result = RESULT_LABELS[r["latest_result"]]
                 if r["last_event"]:
-                    result += "・" + cell(r["last_event"]["detail"]) + f" [監査]({quote(r['last_event']['audit'], safe='/')})"
+                    result += "・" + cell(r["last_event"]["recorded_at"]) + "・" + cell(r["last_event"]["detail"]) + f" [監査]({quote(r['last_event']['audit'], safe='/')})"
                 lines.append(f"| [{title}]({quote(r['path'], safe='/')}) | {cell(r['incident_status'])} | {cell(r['latest_public_update'])} | {cell(r['last_checked_at'])} | {result} | {FRESHNESS_LABELS[r['freshness']]} / {cell(r['next_check_on'])} | {cell(r['priority_reason'])}：{cell(r['watch_for'])} |")
             lines.append("")
     return "\n".join(lines)

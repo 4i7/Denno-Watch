@@ -5,12 +5,13 @@ from datetime import date
 from pathlib import Path
 
 from build_site_catalog import ROOT
-from build_monitoring import derive, load_events, POLICY, EVENTS
+from build_monitoring import derive, load_events, POLICY, EVENTS, JST
+from datetime import datetime
 
 
 class MonitoringTests(unittest.TestCase):
     def test_full_corpus(self):
-        data = derive(ROOT, date.today())
+        data = derive(ROOT, datetime.now(JST).date())
         paths = {p.relative_to(ROOT).as_posix() for p in (ROOT / "incidents").rglob("*.md")
                  if p.name != "index.md" and len(p.relative_to(ROOT).parts) == 3}
         self.assertEqual(paths, {r["path"] for r in data["incidents"]})
@@ -20,7 +21,7 @@ class MonitoringTests(unittest.TestCase):
                 self.assertEqual(sum(counts[field].values()), counts["total"], (scope, field))
 
     def test_historical_migration(self):
-        data = derive(ROOT, date.today())
+        data = derive(ROOT, datetime.now(JST).date())
         by_path = {r["path"]: r for r in data["incidents"]}
         times = by_path["incidents/2026/times-car-web-breach.md"]
         self.assertIn("partial", [e["result"] for e in times["history"]])
@@ -34,6 +35,7 @@ class MonitoringTests(unittest.TestCase):
             (root / POLICY).write_text((ROOT / POLICY).read_text(encoding="utf-8"), encoding="utf-8")
             policy = json.loads((root / POLICY).read_text(encoding="utf-8"))
             policy["overrides"] = {}
+            policy["migration"]["legacy_paths"] = ["incidents/2025/a.md"]
             (root / POLICY).write_text(json.dumps(policy), encoding="utf-8")
             p = "incidents/2025/a.md"
             (root / p).parent.mkdir(parents=True)
@@ -54,6 +56,23 @@ class MonitoringTests(unittest.TestCase):
             (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_events(root, {p})
+            # A new check may not be published with a partial event, or without a completed event.
+            e["checked_at"] = None
+            (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
+            original = (root / p).read_text(encoding="utf-8")
+            (root / p).write_text(original.replace("2026-10-01T12:00:00+09:00", "2026-12-01T12:00:00+09:00"), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                derive(root, date(2026, 12, 1))
+            e.update(result="no_material_change", checked_at=e["recorded_at"], sources=["https://example.org/official"])
+            (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
+            r = derive(root, date(2026, 12, 1))["incidents"][0]
+            self.assertEqual((r["latest_result"], r["freshness"]), ("no_material_change", "not_due"))
+            policy["migration"]["legacy_paths"] = []
+            (root / POLICY).write_text(json.dumps(policy), encoding="utf-8")
+            (root / p).write_text(original, encoding="utf-8")
+            (root / EVENTS).write_text("", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                derive(root, date(2026, 12, 1))
 
 
 if __name__ == "__main__":
