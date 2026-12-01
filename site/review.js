@@ -1,7 +1,7 @@
 
 (() => {
   "use strict";
-  const labels = {current:"AI再検証済み・現行知見", historical:"AI再検証済み・時点記録", navigation:"AI再検証済み・索引・案内", expired:"再検証期限超過", changed:"本文・依存資料変更", partial:"部分確認", needs_revision:"要修正", inaccessible:"根拠取得不能", unreviewed:"未検証"};
+  const labels = {current:"AI再検証済み・現行知見", historical:"AI再検証済み・時点記録", navigation:"AI再検証済み・索引・運用基準", expired:"再検証期限超過", changed:"本文・依存資料変更", partial:"部分確認", needs_revision:"要修正", inaccessible:"根拠取得不能", unreviewed:"未検証"};
   const complete = new Set(["current","historical","navigation"]);
   function stateAt(state, expires) {
     if (complete.has(state) && (!expires || !Number.isFinite(Date.parse(expires)) || Date.now() >= Date.parse(expires))) return "expired";

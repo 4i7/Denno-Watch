@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from knowledge_review import LEDGER, blob_sha, derive
+from knowledge_review import LEDGER, blob_sha, derive, scope_for
 
 
 class ReviewTests(unittest.TestCase):
@@ -72,6 +72,11 @@ class ReviewTests(unittest.TestCase):
         self.write(e)
         with self.assertRaises(ValueError):
             self.row()
+
+    def test_operational_scope(self):
+        for path in ('AGENTS.md', 'README.md', 'methodology/knowledge-review-standard.md', 'internal/design/example.md'):
+            self.assertEqual(scope_for(path), 'navigation')
+        self.assertEqual(scope_for('methodology/reporting-standard.md'), 'current_knowledge')
 
     def test_historical_label(self):
         e = self.entry("internal/audit/c.md")

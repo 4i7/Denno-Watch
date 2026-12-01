@@ -20,7 +20,7 @@ HOURS = 72
 LABELS = {
     "current": "AI再検証済み・現行知見",
     "historical": "AI再検証済み・時点記録",
-    "navigation": "AI再検証済み・索引・案内",
+    "navigation": "AI再検証済み・索引・運用基準",
     "expired": "再検証期限超過",
     "changed": "本文・依存資料変更",
     "partial": "部分確認",
@@ -28,7 +28,7 @@ LABELS = {
     "inaccessible": "根拠取得不能",
     "unreviewed": "未検証",
 }
-SCOPES = {"current_knowledge": "現行知見", "historical_record": "時点記録", "navigation": "索引・案内"}
+SCOPES = {"current_knowledge": "現行知見", "historical_record": "時点記録", "navigation": "索引・運用基準"}
 
 
 def public_paths(root: Path) -> set[str]:
@@ -41,7 +41,8 @@ def public_paths(root: Path) -> set[str]:
 def scope_for(path: str) -> str:
     if path.startswith("internal/audit/"):
         return "historical_record"
-    if Path(path).name == "index.md" or path == "README.md":
+    if (Path(path).name == "index.md" or path in {"README.md", "AGENTS.md", "methodology/knowledge-review-standard.md"}
+            or path.startswith("internal/design/")):
         return "navigation"
     return "current_knowledge"
 
