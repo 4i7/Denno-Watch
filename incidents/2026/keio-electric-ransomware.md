@@ -16,15 +16,22 @@ incident:
   earliest_known_activity: unknown
   detected_at: "2026-09-26 (pre-dawn; exact time not publicly disclosed)"
   first_disclosed_at: "2026-09-26"
-  latest_public_update: "2026-09-26"
-  public_record_checked_at: "2026-10-04T04:46:31+09:00"
+  latest_public_update: "2026-11-24"
+  public_record_checked_at: "2026-12-01T15:06:00+09:00"
   intrusion_vector: not_publicly_disclosed
   affected_services: "some sales/business systems at group companies"
-  data_exposure: not_observed
+  data_exposure: "confirmed and possible; population categories separate"
   availability_impact: confirmed
-  restoration_state: unknown
-  secondary_abuse: not_observed
+  restoration_state: "京王プレッソイン新規予約停止、12月再開見込み"
+  secondary_abuse: "not_observed as of 2026-11-24"
+  regulatory_response: "PPC速報提出済み、2026-11-24確報"
+  notification_state: "個別案内予定、完了未確認"
+  data_sensitivity: "旅券・本人確認書類・マイナンバー・カード番号・人事情報"
 sources:
+  - id: keio-20261124
+    resource: https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261124_newsrelease.pdf
+    title: ランサムウェア攻撃による個人情報漏洩に関するお知らせとお詫び
+    author: "organization:京王電鉄株式会社"
   - id: keio-20260926
     resource: https://www.keio.co.jp/news/update/announce/nr260926v13404/
     title: ランサムウェア攻撃によるシステム障害に関するお知らせとお詫び
@@ -75,9 +82,21 @@ sources:
 
 # 現在の状況と予後
 
-2026年10月4日に京王電鉄のお知らせ一覧を再確認した時点でも、本ランサムウェア事案に明示的に紐づく追加報告は確認できず、9月26日の初報が最新の公開記録である。9月28日以降に掲載された個別システム障害告知は、公式に因果関係が示されない限り本事案へ統合しない。[^keio-news-index]
+2026年10月4日の確認時点では9月26日の初報が最新であったが、11月24日に個人情報漏えいの調査結果が公表された。9月28日以降に掲載された個別システム障害告知は、公式に因果関係が示されない限り本事案へ統合しない。[^keio-news-index]
 
-したがって公開状態は引き続き `investigating` とし、情報漏えいの有無、影響したグループ会社と業務、復旧時期、侵入経路、再発防止策の続報を追跡する。
+11月24日の確報提出は全面復旧や全調査完了を意味しない。公開状態は `investigating` のままとし、以下の続報で証拠状態を更新する。
+
+# 11月24日続報 — 漏えい確定と可能性を分離
+
+| 区分 | confirmed | possible |
+| --- | --- | --- |
+| 顧客・取引先等 | 賃貸契約者等 約150人 | 約1,063万人 |
+| 採用応募者 | 約160人 | 約36万人 |
+| 従業員・退職者・扶養家族 | 約12,000人 | 約7.7万人 |
+
+区分間の重複があり、単純合算は不可。可能性区分には海外宿泊客の旅券写し約160万件、国内旅行客の旅券写し65件、旅券番号（海外171件、国内771件）、カード番号（382件、109件、約2万件）、不動産本人確認書類約46,000件、マイナンバーを含む書類（顧客6件、従業員等116件と2件）が含まれる。これらの文書件数を人数と混同せず、確定区分へ移さない。公表時点で金銭被害・不正利用は未確認。[^keio-20261124]
+
+PPCへ速報後、11月24日に確報提出。京王プレッソインの新規予約は停止中で12月再開見込み。対象者への個別案内を予定し、ITガバナンスの課題把握と対策見直しを進める方針。復旧実績、全通知完了、侵入経路、費用、独立検証は不明。[^keio-20261124]
 
 # 防御上の教訓
 
@@ -88,10 +107,12 @@ sources:
 - 最初の侵害時刻と侵入経路
 - ランサムウェアの名称・攻撃主体
 - 暗号化・破壊された資産の範囲
-- データ窃取または外部送信の有無
+- 確認済み漏えいの具体的な窃取経路と可能性区分の実取得範囲
 - 影響を受けたグループ会社・業務の具体的範囲
-- 復旧状況と再発防止策
+- 予約再開実績、再発防止策の実装・検証
 - 初報後に告知された個別システム障害との因果関係
 
 [^keio-20260926]: 京王電鉄「ランサムウェア攻撃によるシステム障害に関するお知らせとお詫び」2026-09-26.
 [^keio-news-index]: 京王電鉄「お知らせ」一覧。2026-10-04確認。
+
+[^keio-20261124]: 京王電鉄、個人情報漏洩に関する続報（2026-11-24）. https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261124_newsrelease.pdf

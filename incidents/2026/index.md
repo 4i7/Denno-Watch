@@ -44,7 +44,7 @@
 * [セイコーマート — アプリサーバー侵害／572,022人の閲覧を確認](seicomart-app-breach.md)
 * [OZmall / スターツ出版 — 不正アクセス／最大442,779人が閲覧された可能性](ozmall-unauthorized-access.md)
 * [東京メトロ / メトポ — メールサービス侵害／約5.9万件のアドレスが閲覧・取得された可能性](tokyo-metro-metpo-mail-breach.md)
-* [京王電鉄 — ランサムウェア／グループシステム障害](keio-electric-ransomware.md)
+* [京王電鉄 — 顧客等約1,063万人に漏えい可能性・一部漏えい確定](keio-electric-ransomware.md)
 * [株式会社ファインズ — 予約システム侵害](fines-reservation-system-breach.md)
 * [タイムズモビリティ / パーク２４ — Webシステム侵害／本人確認書類流出](times-car-web-breach.md)
 * [池上通信機 — サーバー不正アクセス／ファイル暗号化／攻撃者サイト掲載](ikegami-tsushinki-cyberattack-leak.md)
