@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "classes": {
+    "urgent": {
+      "days": 1,
+      "label": "緊急・分類未確定"
+    },
+    "active": {
+      "days": 3,
+      "label": "進行中の事案・変化の速い重要知見"
+    },
+    "followup": {
+      "days": 7,
+      "label": "収束中・生活者向け重要助言"
+    },
+    "technical": {
+      "days": 14,
+      "label": "技術・横断分析"
+    },
+    "stable": {
+      "days": 30,
+      "label": "経過観察・基準・索引"
+    },
+    "settled": {
+      "days": 90,
+      "label": "公表上収束した事案"
+    },
+    "historical": {
+      "days": 180,
+      "label": "時点記録"
+    }
+  },
+  "incidentPriority": {
+    "P0": "active",
+    "P1": "followup",
+    "P2": "stable",
+    "P3": "settled",
+    "TRIAGE": "urgent"
+  },
+  "defaults": {
+    "analysis": "technical",
+    "methodology": "stable",
+    "current_knowledge": "stable",
+    "historical_record": "historical",
+    "navigation": "stable"
+  },
+  "overrides": {
+    "analysis/citizen-exposure-and-defensive-decisions.md": {
+      "class": "followup",
+      "reason": "生活者の具体的行動・公式相談窓口に直接影響"
+    },
+    "analysis/evidence-ledger-ai-cyber-risk-2026-10-04.md": {
+      "class": "active",
+      "reason": "AI利用・攻撃能力の根拠は変化が速い"
+    },
+    "analysis/executive-ai-amplified-cyber-risk-report-2026-10-04.md": {
+      "class": "active",
+      "reason": "AI脅威の環境変化が経営判断に影響"
+    },
+    "analysis/local-llm-era-incident-retrospective-2023-2025-2026-10-05.md": {
+      "class": "technical",
+      "reason": "過去の比較を新証拠と照合"
+    },
+    "analysis/regulatory-reporting-and-disclosure-map-2026-10-04.md": {
+      "class": "followup",
+      "reason": "報告・通知の制度変更は実務判断に影響"
+    },
+    "methodology/reporting-standard.md": {
+      "class": "stable",
+      "reason": "運用基準。上流仕様改訂時は前倒し"
+    }
+  }
+}

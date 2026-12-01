@@ -171,10 +171,11 @@ def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False
                 for e in last["evidence"]
             )
             details = (f'<details><summary>最新試行の根拠・確認範囲</summary><p>{esc(last["attempted_at"])} / {esc(last["reviewer"])} / {esc(last["result"])}</p>'
-                       f'<p>{esc(last["findings"])}</p><p>限界: {esc(last["limits"])}</p><ul>{evidence}</ul></details>')
+                       f'<p>{esc(last["findings"])}</p><p>反証・適用限界の検討: {esc(last.get("countercheck", "記録なし"))}</p><p>限界: {esc(last["limits"])}</p><ul>{evidence}</ul></details>')
         review_html = (f'<section class="review-panel" aria-label="知見再検証">'
                        f'<strong data-review-state="{esc(review["state"])}" data-review-expires="{esc(expires)}">{esc(review["label"])}</strong>'
                        f'<p>最終完全レビュー: {esc(completed)} ／ 次回期限: {esc(expires or "未設定")}</p>'
+                       f'<p>再検証周期: {review["intervalDays"]}日（{esc(review["reviewReason"])}）・重要な変化があれば前倒し</p>'
                        f'<p>AIによる根拠・知見の再評価。独立検証や正確性の保証ではありません。 <a href="{esc(review_url)}">全資料の再検証台帳</a></p>{details}</section>')
     description = str(meta.get("description") or "")
     # Preserve all fields, unused footnotes, and unsupported syntax locally.

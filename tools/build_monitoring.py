@@ -74,16 +74,29 @@ def load_events(root: Path, paths: set[str]) -> dict[str, list[dict]]:
     return events
 
 
-def derive(root: Path, as_of: date) -> dict:
-    paths = {p.relative_to(root).as_posix() for p in (root / "incidents").rglob("*.md")
-             if p.name != "index.md" and len(p.relative_to(root).parts) == 3}
-    policy = json.loads((root / POLICY).read_text(encoding="utf-8"))
+def priority_mapping(policy: dict) -> dict:
     mapping = {}
     for priority, statuses in policy["statuses"].items():
         for status in statuses:
             if status in mapping:
                 raise ValueError(f"duplicate policy status: {status}")
             mapping[status] = priority
+    return mapping
+
+
+def incident_priority(path: str, inc: dict, policy: dict, mapping: dict) -> tuple[str, str]:
+    override = policy["overrides"].get(path)
+    if override and any(inc.get(k) != v for k, v in override.get("when", {}).items()):
+        override = None
+    priority = override["priority"] if override else mapping.get(inc.get("incident_status"), "TRIAGE")
+    return priority, override["reason"] if override else policy["priorities"][priority]["label"]
+
+
+def derive(root: Path, as_of: date) -> dict:
+    paths = {p.relative_to(root).as_posix() for p in (root / "incidents").rglob("*.md")
+             if p.name != "index.md" and len(p.relative_to(root).parts) == 3}
+    policy = json.loads((root / POLICY).read_text(encoding="utf-8"))
+    mapping = priority_mapping(policy)
     if set(policy["overrides"]) - paths:
         raise ValueError("monitoring override refers to missing incident")
     events = load_events(root, paths)
@@ -97,10 +110,7 @@ def derive(root: Path, as_of: date) -> dict:
         if not inc or not inc.get("incident_status"):
             raise ValueError(f"missing incident status: {path}")
         raw_status = inc["incident_status"]
-        override = policy["overrides"].get(path)
-        if override and any(inc.get(k) != v for k, v in override.get("when", {}).items()):
-            override = None
-        priority = override["priority"] if override else mapping.get(raw_status, "TRIAGE")
+        priority, reason = incident_priority(path, inc, policy, mapping)
         rule = policy["priorities"][priority]
         checked = inc.get("public_record_checked_at")
         checked_day = check_date(checked)
@@ -127,7 +137,7 @@ def derive(root: Path, as_of: date) -> dict:
             "incident_status": raw_status, "latest_public_update": inc.get("latest_public_update"),
             "last_checked_at": checked, "latest_result": result,
             "last_event": last, "history": history,
-            "priority": priority, "priority_reason": override["reason"] if override else rule["label"],
+            "priority": priority, "priority_reason": reason,
             "watch_for": rule["watch"], "next_check_on": due.isoformat() if due else None,
             "freshness": freshness, "action": action,
         })
