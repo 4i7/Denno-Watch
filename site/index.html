@@ -32,15 +32,15 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">OPEN DEFENSIVE KNOWLEDGE BASE</p>
-        <h1 id="hero-title">何が起き、何が効かず、<br>どう復旧したかを辿る。</h1>
-        <p class="hero-description">日本の重大サイバーインシデント、事故前統制、復旧、長期予後、横断分析を同じ入口から検索できます。Markdown / OKF が正本で、この画面は自動生成された閲覧レイヤーです。</p>
+        <h1 id="hero-title">何が起きているのか。<br>何を変えるべきなのか。</h1>
+        <p class="hero-description">日本のサイバー侵害を、国民の生活、企業の防御、社会の継続性から考える公開ナレッジベース。個別の事実から対策と検証へ辿れます。Markdown / OKF が正本です。</p>
       </div>
       <div class="hero-status" aria-label="ナレッジベース概要">
         <div class="status-row">
           <span>DATA SOURCE</span><strong>Repository main</strong>
         </div>
         <div class="status-row">
-          <span>UPDATE</span><strong id="generated-at">読み込み中</strong>
+          <span>CATALOG BUILD</span><strong id="generated-at">読み込み中</strong>
         </div>
         <div class="status-row">
           <span>MODE</span><strong>Source-backed / Read-only</strong>
@@ -52,7 +52,7 @@
       <button class="metric-card" type="button" data-preset-category="incident">
         <span class="metric-label">INCIDENTS</span>
         <strong id="metric-incidents">—</strong>
-        <small>個別インシデント</small>
+        <small>国内・海外の収録事例（全数調査ではない）</small>
       </button>
       <button class="metric-card" type="button" data-preset-category="analysis">
         <span class="metric-label">ANALYSIS</span>
@@ -71,6 +71,38 @@
       </button>
     </section>
 
+    <section class="reader-section" aria-labelledby="reader-title">
+      <p class="eyebrow">START HERE</p>
+      <h2 id="reader-title">自分の立場から対策を考える</h2>
+      <p class="reader-intro">情報漏えいは、企業の復旧後も国民に影響し得ます。件数の多さだけでなく、何が漏れ、どの程度変更でき、誰が対策を担えるかを確認します。</p>
+      <div class="reader-grid">
+        <article><h3>生活者・被害者</h3><p>通知が来たら何をするか。通知がなくても何を備えるか。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md#生活者が確認すること">情報種別ごとの行動と相談先</a></article>
+        <article><h3>経営・調達責任者</h3><p>委託先も含めた被害上限、停止損失、例外管理を考える。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md#組織の意思決定">経営上の判断と検証</a></article>
+        <article><h3>技術者・運用者</h3><p>導入済みの製品名ではなく、適用範囲・失効・復元を確認。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/control-failure-mode-crosswalk-2026-10-04.md">失敗モードと防御統制</a></article>
+        <article><h3>行政・政策・研究</h3><p>本人性、委託先集中、被害者救済、社会の対応能力を考える。</p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md#社会と政策の論点">社会的な問題と評価軸</a></article>
+      </div>
+      <h3>生活圏に関係する事例を探す</h3>
+      <p class="reader-intro">収録文書のキーワード検索です。個人の被害判定や、国民に占める被害割合を示すものではありません。検索に出ない場合も安全を意味しません。</p>
+      <div class="life-grid">
+        <button type="button" data-preset='{"category":"incident","query":"メール"}'>通信・メール</button>
+        <button type="button" data-preset='{"category":"incident","query":"金融"}'>金融・決済</button>
+        <button type="button" data-preset='{"category":"incident","query":"本人確認"}'>本人確認書類</button>
+        <button type="button" data-preset='{"category":"incident","query":"医療"}'>医療・健康</button>
+        <button type="button" data-preset='{"category":"incident","query":"配送"}'>物流・購買</button>
+        <button type="button" data-preset='{"category":"incident","query":"採用"}'>雇用・採用</button>
+        <button type="button" data-preset='{"category":"incident","query":"行政"}'>行政・公共</button>
+        <button type="button" data-preset='{"category":"incident","query":"委託"}'>間接的な情報保有</button>
+      </div>
+      <p><a href="https://github.com/4i7/Denno-Watch/blob/main/analysis/citizen-exposure-and-defensive-decisions.md">生活圏・累積曝露・対策の考え方を読む</a></p>
+    </section>
+    <section class="reader-section" aria-labelledby="recent-title">
+      <p class="eyebrow">PUBLIC DISCLOSURES</p>
+      <h2 id="recent-title">国内事例の直近公表・続報</h2>
+      <p class="reader-intro">国内収録事例 <strong id="domestic-count">—</strong> 件。最新公表日順（事故発生日・再確認日とは異なります）。人数・件数・アカウント数は合算しません。</p>
+      <ul id="recent-disclosures" class="recent-list" aria-live="polite"><li>読み込み中</li></ul>
+      <p><button type="button" class="text-button" data-preset='{"category":"incident","sort":"updated-desc"}'>全事例を検索する</button></p>
+    </section>
+
     <section class="quick-access" aria-labelledby="quick-title">
       <div class="section-heading">
         <div>
@@ -79,10 +111,10 @@
         </div>
       </div>
       <div class="quick-grid">
-        <button type="button" class="quick-card" data-preset='{"category":"incident","year":"2026","sort":"updated-desc"}'>
+        <button type="button" class="quick-card" data-preset='{"category":"incident","sort":"updated-desc"}'>
           <span class="quick-index">01</span>
           <strong>直近の重大インシデント</strong>
-          <small>2026年の公開・更新が新しい事例から確認</small>
+          <small>収録年を限定せず、公表・続報が新しい事例を確認</small>
         </button>
         <button type="button" class="quick-card" data-preset='{"category":"analysis","query":"事故前 統制"}'>
           <span class="quick-index">02</span>
@@ -94,7 +126,7 @@
           <strong>復旧・長期予後</strong>
           <small>技術復旧、業務復旧、再発防止の時間軸</small>
         </button>
-        <button type="button" class="quick-card" data-preset='{"query":"AI LLM local-ai"}'>
+        <button type="button" class="quick-card" data-preset='{"category":"analysis","query":"LLM"}'>
           <span class="quick-index">04</span>
           <strong>AI / ローカルLLM時代</strong>
           <small>AIとの因果を推測せず、時代背景と実証を分離</small>
