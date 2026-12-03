@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 日本経済新聞社 M365 — Microsoft 365アカウント侵害／偽装メール約9000通と日経BPへの連鎖
 description: Microsoft 365アカウント侵害／偽装メール約9000通と日経BPへの連鎖
 resource: https://www.nikkei.co.jp/nikkeiinfo/news/information/1554.html
-tags: [japan, 2026, m365, email, credential-abuse, phishing, downstream]
+tags: [japan, "2026", m365, email, credential-abuse, phishing, downstream]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }

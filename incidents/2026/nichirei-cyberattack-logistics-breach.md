@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ニチレイ — サイバー攻撃による低温物流・冷凍食品出荷停止と個人情報漏えい
 description: 2026年7月のニチレイグループへのサイバー攻撃、冷蔵倉庫入出庫・冷凍食品出荷への事業影響、7月24日の全面復旧、9月の個人情報漏えい確定までを追跡する記録。
 resource: https://www.nichirei.co.jp/news/2026/524.html
-tags: [japan, food, logistics, cyberattack, availability, personal-data, supply-chain, 2026]
+tags: [japan, food, logistics, cyberattack, availability, personal-data, supply-chain, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:49:29Z }
 incident:

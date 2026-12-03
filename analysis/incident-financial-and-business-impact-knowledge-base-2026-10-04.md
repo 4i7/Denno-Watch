@@ -2,7 +2,7 @@
 type: Analysis Log
 title: サイバーインシデントの財務・事業影響 — 実測値、保険、長期費用を分離して追う
 description: サイバー事故の費用を、直接対応費、事業中断、下流支援、訴訟・規制、保険、再発防止投資等へ分け、会社開示の実測値と推計・未確定額を混同しないための知識基盤。
-tags: [analysis, financial-impact, business-impact, insurance, disclosure, long-tail, 2026]
+tags: [analysis, financial-impact, business-impact, insurance, disclosure, long-tail, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

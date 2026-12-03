@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "楽天証券 — テスト環境の顧客情報漏えい"
 description: "個人情報約441万件、識別情報のみ約1,198万口座"
 resource: https://www.rakuten-sec.co.jp/web/info/info20261117-02.html
-tags: [japan, 2026, unauthorized-access]
+tags: [japan, "2026", unauthorized-access]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

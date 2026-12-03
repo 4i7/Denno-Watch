@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ApplyNow — 採用管理基盤への不正アクセスと複数顧客組織への個人情報漏えい
 description: データ分析ツールへの不正アクセスを起点に、Interview Cloud・ApplyNow・ApplyNow Signの採用/雇用関連データへ波及し、自治体・企業の過去応募者を含む通知へ発展した事案。
 resource: https://applynow.co.jp/news/20260909
-tags: [japan, saas, recruitment, supply-chain, personal-data, my-number, analytics, 2026]
+tags: [japan, saas, recruitment, supply-chain, personal-data, my-number, analytics, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

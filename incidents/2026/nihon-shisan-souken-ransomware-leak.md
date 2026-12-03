@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 日本資産総研 — 認証情報窃取を起点とするランサムウェアと顧客個人データのリークサイト公開
 description: 2026年5月の日本資産総研ランサムウェア事案について、認証情報窃取、暗号化、外部送信可能性、顧客個人データのリークサイト公開確認、復旧・再設計までを追跡する記録。
 resource: https://www.nssg.co.jp/news/2026/0911-1600.html
-tags: [japan, professional-services, ransomware, credential-theft, data-exfiltration, leak-site, personal-data, 2026]
+tags: [japan, professional-services, ransomware, credential-theft, data-exfiltration, leak-site, personal-data, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:49:29Z }
 incident:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 日本テレネット — ネットワーク機器経由のランサムウェア侵害と受託データの広範な潜在影響
 description: 2026年3月の侵入・暗号化から、約60.2万件のCSS/L-net受託情報、約40.4万件のBPO受託情報を含む潜在影響、クリーンネットワーク再構築までを追跡する記録。
 resource: https://www.nippon-tele.net/release/20260612_4659/
-tags: [japan, ransomware, bpo, managed-services, supply-chain, network-appliance, 2026]
+tags: [japan, ransomware, bpo, managed-services, supply-chain, network-appliance, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }
 incident:

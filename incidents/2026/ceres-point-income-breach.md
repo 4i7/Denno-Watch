@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: "セレス／ポイントインカム — 会員88件・従業員等107件に閲覧可能性"
 resource: https://next.ceres-inc.jp/news/detail/20261007-2/
-tags: [japan, 2026, loyalty, service-suspension, data-exposure]
+tags: [japan, "2026", loyalty, service-suspension, data-exposure]
 status: draft
 stale_after: 2026-10-12T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }

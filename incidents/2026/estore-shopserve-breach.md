@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: Ｅストアー / ショップサーブ — 不正プログラムによる購入者・会員・店舗情報の外部送信
 description: 2026年5月から8月にかけて確認されたショップサーブへの不正アクセスと最大延べ8,853,839件の漏えい対象情報に関する公開記録。
 resource: https://estore.jp/press/20260802/
-tags: [japan, ecommerce, unauthorized-access, data-exfiltration, credentials, payment-data, 2026]
+tags: [japan, ecommerce, unauthorized-access, data-exfiltration, credentials, payment-data, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }

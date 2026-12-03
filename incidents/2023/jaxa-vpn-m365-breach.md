@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: JAXA — 2023年VPN装置侵害、内部横展開とMicrosoft 365情報漏えい
 resource: https://www.jaxa.jp/press/2024/07/20240705-2_j.html
-tags: [japan, government-research, vpn, microsoft365, credential-theft, lateral-movement, data-leak, zero-trust, 2023]
+tags: [japan, government-research, vpn, microsoft365, credential-theft, lateral-movement, data-leak, zero-trust, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

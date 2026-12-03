@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: イエローハット — Web作業予約システム不正アクセスと最大180万1499名分の個人情報漏えい可能性
 description: 2026年8月に検知されたイエローハットWeb作業予約システムへの不正アクセスと、最大1,801,499名分の会員情報漏えい可能性を追跡する記録。
 resource: https://assets.minkabu.jp/news/article_media_content/urn%3Anewsml%3Atdnet.info%3A20260828527904/140120260828527904.pdf
-tags: [japan, retail, automotive, unauthorized-access, reservation-system, personal-data, 2026]
+tags: [japan, retail, automotive, unauthorized-access, reservation-system, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-18T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:35:00Z }

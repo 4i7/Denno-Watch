@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: サンリオエンターテイメント — 2025年ランサムウェアとリモートアクセス機器侵害
 description: 2025年1月21日のランサムウェア攻撃、リモートアクセス機器の脆弱性、即時隔離、当初最大約200万件の漏えい可能性から最終的な漏えい未確認、約6か月のサービス復旧を追跡する。
 resource: https://www.sanrio-entertainment.co.jp/news/250812/
-tags: [japan, entertainment, ransomware, remote-access, vulnerability, service-outage, 2025]
+tags: [japan, entertainment, ransomware, remote-access, vulnerability, service-outage, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

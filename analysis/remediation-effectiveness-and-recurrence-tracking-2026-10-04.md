@@ -2,13 +2,13 @@
 type: Analysis Log
 title: 再発防止策の実効性と再発追跡 — 「対策予定」を長期的な証拠へ変える
 description: 事故後に公表された再発防止策を、予定、実装、検証、定着、再発の状態へ分解し、同一組織・同一共有基盤を数年単位で追跡するための枠組み。
-tags: [analysis, remediation, recurrence, longitudinal, controls, lessons-learned, 2026]
+tags: [analysis, remediation, recurrence, longitudinal, controls, lessons-learned, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T21:45:00+09:00 }
 sources:
   - id: nist-ir
     resource: https://www.nist.gov/publications/incident-response-recommendations-and-considerations-cybersecurity-risk-management-csf
-    title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile
+    title: "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile"
     author: organization:NIST
   - id: nist-csf
     resource: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1299.pdf

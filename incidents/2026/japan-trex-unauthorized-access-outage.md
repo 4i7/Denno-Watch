@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 日本トレクス — 不正アクセスによる業務システム停止と安全確認後の全面再開
 description: 2026年9月に確認された第三者不正アクセス、受発注・部品注文・メールの停止、代替手段での事業継続、9月30日の漏えい未確認・全面再開までを追跡する記録。
 resource: https://www.trex.co.jp/news/news20260930/
-tags: [japan, manufacturing, unauthorized-access, availability, business-continuity, 2026]
+tags: [japan, manufacturing, unauthorized-access, availability, business-continuity, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }
 incident:

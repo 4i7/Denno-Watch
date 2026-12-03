@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: LEAN BODY — Metabase脆弱性悪用による約44万アカウントの顧客情報取得
 description: 2026年8月から9月にかけて社内分析ツールMetabaseの脆弱性を悪用され、退会者を含む約44万アカウントの顧客情報が外部取得された事案を追跡する記録。
 resource: https://lean-body.co.jp/news/JlBWMCs7
-tags: [japan, fitness, analytics, bi, metabase, vulnerability, data-breach, personal-data, 2026]
+tags: [japan, fitness, analytics, bi, metabase, vulnerability, data-breach, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-15T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T20:00:23Z }

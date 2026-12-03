@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "GMO お名前.comデスクトップクラウド — 26,739サーバー影響・取引口座不正操作の報告"
 description: "不正プログラムを顧客仮想サーバーで確認して全プラン停止。10月22日には取引ツールを使う顧客からの不正口座操作報告を受け、認証情報失効を緊急要請。"
 resource: https://www.onamae.com/news/article/11584/
-tags: [japan, 2026, VPS, malware, financial-integrity, cloud, identity, service-outage]
+tags: [japan, "2026", VPS, malware, financial-integrity, cloud, identity, service-outage]
 status: draft
 stale_after: 2026-10-26T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:42:15.916+00:00 }

@@ -2,7 +2,7 @@
 type: Sector Cyber Impact Stress Matrix
 title: 全業種サイバー侵害・最大被害ストレスマトリクス
 summary: 日本標準産業分類の大分類を基礎に、重大なサイバー侵害が各業種でどこまで波及し得るかを、事業停止、個人被害、社会機能、安全、サプライチェーンの観点から上限ストレスシナリオとして整理する。
-tags: [japan, sector, cyber-risk, worst-case, resilience, business-continuity, 2026]
+tags: [japan, sector, cyber-risk, worst-case, resilience, business-continuity, "2026"]
 status: draft
 stale_after: 2027-01-01T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T10:00:00+09:00 }

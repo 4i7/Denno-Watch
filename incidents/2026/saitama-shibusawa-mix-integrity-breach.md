@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: "埼玉県 渋沢MIX — 約2,200人の閲覧・3人の詳細閲覧・情報改ざんとメール送信"
 resource: https://www.pref.saitama.lg.jp/a0803/news/page/news2026100702.html
-tags: [japan, 2026, public-sector, integrity, email-abuse]
+tags: [japan, "2026", public-sector, integrity, email-abuse]
 status: draft
 stale_after: 2026-10-12T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }

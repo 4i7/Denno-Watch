@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "リクルート／カーセンサーnet・C-MATCH — 最大3,709,551件に漏えい可能性・サービス停止"
 description: "中古車情報サイトと販売事業者向けSaaSへの不正アクセスを検知、最大370万9551件の応募・顧客・加盟店情報に漏えい可能性。複数サービス停止と影響調査を継続。"
 resource: https://www.recruit.co.jp/newsroom/pressrelease/2026/1021_149447.html
-tags: [japan, 2026, ecommerce, automotive, marketplaces, supply-chain, personal-data, outage]
+tags: [japan, "2026", ecommerce, automotive, marketplaces, supply-chain, personal-data, outage]
 status: draft
 stale_after: 2026-10-27T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:47:11.196+00:00 }

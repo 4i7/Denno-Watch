@@ -2,7 +2,7 @@
 type: Corpus Audit
 title: Denno-Watch 全収録レコードの構造・参照監査と薄い資料の一次情報照合（2026-10-08）
 resource: https://github.com/4i7/Denno-Watch
-tags: [audit, corpus, provenance, source-check, 2026]
+tags: [audit, corpus, provenance, source-check, "2026"]
 status: draft
 generated: { by: openai/gpt-6, at: 2026-10-08T09:58:24.309+00:00 }
 ---

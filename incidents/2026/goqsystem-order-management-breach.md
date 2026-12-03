@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "GoQSystem — 1,694社・4,984,595注文の漏えい"
 description: "1,694社、4,984,595注文、4,367,390人分"
 resource: https://goq.co.jp/security-incident.html
-tags: [japan, 2026, saas, supply-chain]
+tags: [japan, "2026", saas, supply-chain]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

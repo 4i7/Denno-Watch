@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 名鉄協商 — 複数サーバへの不正アクセスと長期Webサービス障害・顧客情報漏えい可能性
 description: 2026年6月23日に発生した名鉄協商の広範なWebサービス障害について、第三者不正アクセス、複数サーバへの攻撃、段階復旧、顧客情報漏えい可能性と通知対象拡大を追跡する記録。
 resource: https://www.mkyosho.co.jp/news/2026/07/28/13-770/?list=1
-tags: [japan, mobility, parking, unauthorized-access, multi-server, availability, personal-data, 2026]
+tags: [japan, mobility, parking, unauthorized-access, multi-server, availability, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-18T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:54:53Z }

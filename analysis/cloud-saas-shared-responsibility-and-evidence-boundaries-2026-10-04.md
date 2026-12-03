@@ -2,7 +2,7 @@
 type: Analysis Log
 title: クラウド・SaaSの共有責任と証拠境界 — 防御責任だけでなく調査可能性を設計する
 description: SaaS・クラウドで利用組織と提供者が分担する設定、ID、ログ、検知、対応、データ、復旧の責任と、事故時に利用組織が取得できる証拠の境界を整理する。
-tags: [analysis, cloud, saas, shared-responsibility, evidence, logging, incident-response, 2026]
+tags: [analysis, cloud, saas, shared-responsibility, evidence, logging, incident-response, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T21:40:00+09:00 }
 sources:

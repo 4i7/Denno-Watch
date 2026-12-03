@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: REXT Holdings / REXT — ランサムウェアによる店舗・社内ネットワーク障害と情報公開確認
 description: 2026年8月に発生したREXT系社内ネットワークのランサムウェア被害、店舗影響、9月の情報掲載確認までの公開記録。
-tags: [japan, retail, ransomware, availability, data-exposure, 2026]
+tags: [japan, retail, ransomware, availability, data-exposure, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "PingCAP / TiDB — 社内認証情報侵害・国内約5万件・SQL履歴とAPI公開鍵部分の流出"
 description: "盗まれた認証情報でPingCAPの社内システムからデータを複製。TiDB Cloud本体侵害は未観測だが顧客アカウントとSQL履歴、サポート、契約・APIキー関連情報が対象。"
 resource: https://pingcap.co.jp/trust-hub/security/security-update-october-2026/
-tags: [japan, 2026, database, cloud, identity, api, supply-chain, credentials]
+tags: [japan, "2026", database, cloud, identity, api, supply-chain, credentials]
 status: draft
 stale_after: 2026-10-27T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:44:16.131+00:00 }

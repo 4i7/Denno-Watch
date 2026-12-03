@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: PR TIMES — 2025年管理者画面侵害、共有アカウント・IP許可例外と発表前情報リスク
 resource: https://prtimes.jp/main/html/rd/p/000001531.000000112.html
-tags: [japan, saas, media, unauthorized-access, identity, shared-account, allowlist, pre-release-data, iso27001, privacy-mark, 2025]
+tags: [japan, saas, media, unauthorized-access, identity, shared-account, allowlist, pre-release-data, iso27001, privacy-mark, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

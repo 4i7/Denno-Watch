@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 保険見直し本舗グループ — 2025年ランサムウェアと保険代理店データの下流影響
 description: 2025年2月16日のランサムウェア被害、ネットワーク機器を介した侵入可能性、即時隔離、委託元保険会社への波及、24時間監視・CISO体制等の事後強化を追跡する。
 resource: https://hoken.mhompo.co.jp/news/20250225/
-tags: [japan, insurance, ransomware, third-party, network-appliance, business-continuity, 2025]
+tags: [japan, insurance, ransomware, third-party, network-appliance, business-continuity, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

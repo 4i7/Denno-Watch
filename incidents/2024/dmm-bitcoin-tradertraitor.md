@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: DMM Bitcoin — TraderTraitorによる約482億円相当の暗号資産窃取
 description: 北朝鮮を背景とするTraderTraitorがウォレット管理関係者を標的とし、GitHub上の悪性コードやセッション悪用を経て約4,502.9 BTCを窃取した事案。事業終了と顧客資産移管まで追跡する。
 resource: https://www.npa.go.jp/news/release/20241224.html
-tags: [japan, cryptocurrency, supply-chain, tradertraitor, dprk, theft, github, 2024]
+tags: [japan, cryptocurrency, supply-chain, tradertraitor, dprk, theft, github, "2024"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

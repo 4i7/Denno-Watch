@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: 快活CLUB / FiT24 — 2025年会員システム不正アクセスと729万件の漏えい可能性
 resource: https://www.kaikatsu.jp/info/detail/ddos.html
-tags: [japan, retail-services, membership, unauthorized-access, personal-data, incident-response, 2025]
+tags: [japan, retail-services, membership, unauthorized-access, personal-data, incident-response, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

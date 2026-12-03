@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: カシオ計算機 / ClassPad.net — 開発環境データベースへの不正アクセス
 description: 2023年10月、ClassPad.netの開発環境DBが外部から閲覧可能な状態となり、不正アクセスで国内外の個人情報が流出した事案。
 resource: https://www.casio.co.jp/release/2023/1018-incident/
-tags: [japan, education, cloud, development-environment, misconfiguration, personal-data, 2023]
+tags: [japan, education, cloud, development-environment, misconfiguration, personal-data, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

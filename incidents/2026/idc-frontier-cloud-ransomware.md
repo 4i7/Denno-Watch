@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: IDCフロンティア — IDCFクラウドのランサムウェア／495企業・自治体に障害
 description: IDCFクラウドのランサムウェア／495企業・自治体に障害
 resource: https://www.idcf.jp/news/topics/20261007002
-tags: [japan, 2026, cloud, ransomware, infrastructure, outage, shared-infrastructure]
+tags: [japan, "2026", cloud, ransomware, infrastructure, outage, shared-infrastructure]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }

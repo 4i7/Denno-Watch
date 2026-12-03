@@ -2,7 +2,7 @@
 type: Analysis
 title: 2026年10月8日 第二次調査 — 情報漏えい・完全性・可用性・下流被害の差分
 resource: https://github.com/4i7/Denno-Watch
-tags: [japan, 2026, status-delta, integrity, availability, downstream-impact]
+tags: [japan, "2026", status-delta, integrity, availability, downstream-impact]
 status: draft
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }
 sources:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: メディア4u — SMS配信基盤侵害・95,412件の管理情報流出と280件の不正SMS送信
 description: 2026年6月24日に確認されたSMS配信システム侵害、管理コンソール用アカウント一覧の流出、1社アカウント経由280件の不正SMS送信、OEM・代理店を含む波及を追跡する記録。
 resource: https://www.media4u.co.jp/news/3354
-tags: [japan, sms, communications-platform, unauthorized-access, data-breach, supply-chain, 2026]
+tags: [japan, sms, communications-platform, unauthorized-access, data-breach, supply-chain, "2026"]
 status: draft
 stale_after: 2026-10-18T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }

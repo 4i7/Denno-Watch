@@ -2,7 +2,7 @@
 type: Analysis Log
 title: データ被害・感度・保持期間の評価 — 件数では見えない長期リスクを分類する
 description: 漏えい件数だけでなく、変更可能性、悪用可能期間、本人確認性、連結可能性、保持期間、二次悪用、完全性被害を含めてデータ被害を評価するための分類体系。
-tags: [analysis, data-harm, privacy, identity, retention, breach, 2026]
+tags: [analysis, data-harm, privacy, identity, retention, breach, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 京王電鉄グループ — ランサムウェア攻撃によるシステム障害
 description: 2026年9月26日に確認された京王電鉄グループのランサムウェア被害と公開範囲の影響・対応記録。
 resource: https://www.keio.co.jp/news/update/announce/nr260926v13404/
-tags: [japan, transportation, ransomware, availability, 2026]
+tags: [japan, transportation, ransomware, availability, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:46:31Z }

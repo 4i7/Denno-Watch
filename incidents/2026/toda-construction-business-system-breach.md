@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 戸田建設 — 支払管理システム等から取引先・従業員情報流出
 description: 支払管理システム等から取引先・従業員情報流出
 resource: https://www.toda.co.jp/news/2026/20261007_006350.html
-tags: [japan, 2026, construction, personal-data, vendor-impact, confirmed-leak]
+tags: [japan, "2026", construction, personal-data, vendor-impact, confirmed-leak]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }

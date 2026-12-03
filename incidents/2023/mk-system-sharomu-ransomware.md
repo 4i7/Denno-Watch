@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: エムケイシステム — 2023年「社労夢」ランサムウェア、SaaS集中リスクと安全管理不備
 resource: https://www.ppc.go.jp/news/press/2023/240325_houdou/
-tags: [japan, saas, hr, payroll, ransomware, supply-chain, cloud, identity, vulnerability-management, logging, privacy, 2023]
+tags: [japan, saas, hr, payroll, ransomware, supply-chain, cloud, identity, vulnerability-management, logging, privacy, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

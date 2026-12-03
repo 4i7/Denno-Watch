@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: EPARKリラク＆エステ / PeakManager — 顧客DB外部転送・削除と約2,218万レコード漏えい
 description: 初報約3,300万レコードの可能性から、フォレンジックで外部転送を確認し約2,218万レコードへ精査、要配慮個人情報と備考欄内カード情報5件まで判明した事案。
 resource: https://www.epark-relax.co.jp/news/231
-tags: [japan, saas, reservation, customer-management, data-breach, sensitive-data, free-text, 2026]
+tags: [japan, saas, reservation, customer-management, data-breach, sensitive-data, free-text, "2026"]
 status: draft
 stale_after: 2026-10-25T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

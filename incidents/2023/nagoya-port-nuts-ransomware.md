@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 名古屋港統一ターミナルシステム（NUTS）— ランサムウェアによる港湾物流停止
 description: 2023年7月4日にNUTSが停止し、約2日半後に全ターミナル作業を再開した事案。保守VPNの外部到達性と認証、港湾物流の事業継続を比較する直前基準。
 resource: https://www.mlit.go.jp/kowan/content/001879954.pdf
-tags: [japan, port, logistics, ransomware, vpn, critical-infrastructure, 2023]
+tags: [japan, port, logistics, ransomware, vpn, critical-infrastructure, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

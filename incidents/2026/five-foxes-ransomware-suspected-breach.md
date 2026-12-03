@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ファイブフォックス — ランサムウェア感染疑いを伴う不正アクセスと顧客・従業員情報流出可能性
 description: 2026年7月に検知されたファイブフォックスグループの不正アクセスと、9月の第二報で明らかになった顧客・従業員情報の流出可能性を追跡する記録。
 resource: https://www.fivefoxes.co.jp/2026/09/post-23.html
-tags: [japan, retail, apparel, unauthorized-access, ransomware-suspected, personal-data, employee-data, 2026]
+tags: [japan, retail, apparel, unauthorized-access, ransomware-suspected, personal-data, employee-data, "2026"]
 status: draft
 stale_after: 2026-10-31T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:55:00Z }

@@ -4,7 +4,7 @@ title: 2026年 重大インシデント事例集監査 — 2026-10-04
 description: Denno Watch事例集を一次情報と再照合し、国内の重大事例42件への拡張、OKF参照版の固定、事例横断の防御上の知見を整理した監査記録。
 resource: https://github.com/4i7/Denno-Watch
 status: draft
-tags: [audit, japan, cybersecurity, incidents, okf, 2026]
+tags: [audit, japan, cybersecurity, incidents, okf, "2026"]
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }
 sources:
   - id: okf-spec

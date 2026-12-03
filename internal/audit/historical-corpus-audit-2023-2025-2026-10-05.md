@@ -4,7 +4,7 @@ title: 2023〜2025年 ローカルLLM時代補助コーパス監査 — 2026-10-
 description: 2026年中心のDenno Watchを2023年7月前後まで遡り、国内16件を事故環境、初動、復旧、情報影響、事故前統制、株主・規制開示、長期予後、AI関与の証拠状態について再確認した監査記録。
 resource: https://github.com/4i7/Denno-Watch
 status: draft
-tags: [audit, historical-corpus, japan, local-llm, incident-response, pdf, ir, 2023, 2024, 2025]
+tags: [audit, historical-corpus, japan, local-llm, incident-response, pdf, ir, "2023", "2024", "2025"]
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 ---
 

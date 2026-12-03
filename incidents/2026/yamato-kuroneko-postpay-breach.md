@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ヤマト運輸 — クロネコ代金後払いサービスへの不正アクセスと顧客・加盟店情報の漏えい可能性
 description: 2026年9月28日に確認されたクロネコ代金後払いサービスへの不正アクセス、サービス停止、顧客の購入・請求文脈を含む情報の漏えい可能性を追跡する記録。
 resource: https://www.yamato-hd.co.jp/important/info_260929_1.html
-tags: [japan, logistics, payment, unauthorized-access, personal-data, ecommerce, 2026]
+tags: [japan, logistics, payment, unauthorized-access, personal-data, ecommerce, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: 審調社 — 2025年ランサムウェアと保険調査データ流出
 resource: https://scs-21.co.jp/20251205-1/
-tags: [japan, insurance-supply-chain, ransomware, sensitive-data, privacy-mark, 2025]
+tags: [japan, insurance-supply-chain, ransomware, sensitive-data, privacy-mark, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

@@ -2,7 +2,7 @@
 type: Analysis Log
 title: サイバーインシデントの報告・通知・公表マップ — 日本の制度と実務を事故対応へ接続する
 description: 個人情報保護、マイナンバー、金融、重要インフラ、上場会社の適時開示、国家サイバー統括室の共通様式を、インシデントの時間軸と証拠管理へ対応付ける。
-tags: [analysis, regulation, incident-reporting, disclosure, privacy, critical-infrastructure, 2026]
+tags: [analysis, regulation, incident-reporting, disclosure, privacy, critical-infrastructure, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

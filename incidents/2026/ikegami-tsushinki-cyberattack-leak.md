@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 池上通信機 — サーバー不正アクセス・ファイル暗号化と攻撃者サイト上の情報掲載確認
 description: 2026年9月21日の外部情報を契機に発覚したサイバー攻撃、サーバーの暗号化、内部ネットワーク遮断、10月2日の攻撃者サイト掲載確認までを追跡する記録。
 resource: https://www.ikegami.co.jp/news/detail/574/
-tags: [japan, manufacturing, cyberattack, encryption, leak-site, availability, 2026]
+tags: [japan, manufacturing, cyberattack, encryption, leak-site, availability, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "アララメッセージ — 最大約380社・81,329,467アドレス"
 description: "重複除外81,329,467メールアドレス（持ち出しのおそれを含む）、最大約713万通の不正送信"
 resource: https://www.arara.com/news/info/20261029_arara
-tags: [japan, 2026, unauthorized-access]
+tags: [japan, "2026", unauthorized-access]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

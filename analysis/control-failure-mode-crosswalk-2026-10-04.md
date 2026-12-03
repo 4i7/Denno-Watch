@@ -2,7 +2,7 @@
 type: Analysis Log
 title: 失敗モードと防御統制の対応表 — 個別事故を再発防止策へ接続する
 description: 国内事例で観測される侵入・拡大・復旧失敗の型を、NIST CSF 2.0、NIST SP 800-61r3、CISA CPG、経済産業省・金融庁の公開指針へ対応付ける。
-tags: [analysis, controls, failure-modes, defense, nist-csf, incident-response, 2026]
+tags: [analysis, controls, failure-modes, defense, nist-csf, incident-response, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:
@@ -12,7 +12,7 @@ sources:
     author: organization:NIST
   - id: nist-ir
     resource: https://www.nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations
-    title: NIST Revises SP 800-61: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+    title: "NIST Revises SP 800-61: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
     author: organization:NIST
   - id: cisa-cpg
     resource: https://www.cisa.gov/cybersecurity-performance-goals

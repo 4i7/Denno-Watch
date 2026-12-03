@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "ユミルリンク／Cuenote FC — 延べ47,864,147件の外部取得"
 description: "49システム、延べ47,864,147件、セッション悪用"
 resource: https://www.cuenote.jp/information/news/unauthorizedaccess.html
-tags: [japan, 2026, saas, supply-chain]
+tags: [japan, "2026", saas, supply-chain]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

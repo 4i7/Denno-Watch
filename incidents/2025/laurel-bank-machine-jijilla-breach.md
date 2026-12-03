@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: ローレルバンクマシン / Jijilla — 2025年AI-OCR基盤への不正アクセス、データ削除・窃取可能性
 resource: https://www.lbm.co.jp/news/2026/260109/
-tags: [japan, ai-service, ocr, unauthorized-access, authentication, data-deletion, bcp, 2025]
+tags: [japan, ai-service, ocr, unauthorized-access, authentication, data-deletion, bcp, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

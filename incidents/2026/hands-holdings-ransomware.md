@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ハンズホールディングス — ランサムウェア侵害と従業員等のマイナンバー閲覧のおそれ
 description: 2026年6月に検知された社内システム侵害について、ランサムウェア確認と人事・労務情報、マイナンバーへの影響可能性を追跡する記録。
 resource: https://www.hands-holdings.co.jp/news/news20260825/
-tags: [japan, ransomware, employee-data, my-number, availability, 2026]
+tags: [japan, ransomware, employee-data, my-number, availability, "2026"]
 status: draft
 stale_after: 2026-10-15T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }

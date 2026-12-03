@@ -2,7 +2,7 @@
 type: Analysis Log
 title: バックアップ・復元可能性・クリーン復旧 — 「バックアップあり」を復旧能力へ分解する
 description: バックアップの存在ではなく、分離、変更不能性、復元試験、構成・秘密情報、復旧先の信頼性、業務整合性まで含めて実効的な復旧能力を評価する。
-tags: [analysis, backup, recovery, ransomware, resilience, restoration, 2026]
+tags: [analysis, backup, recovery, ransomware, resilience, restoration, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

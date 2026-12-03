@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 東京メトロ / メトポ — メール配信サービス不正アクセスと約5万9000件のメールアドレス閲覧・取得可能性
 description: 2026年9月にメトポ会員向けメール配信サービスで発生した不正アクセス、約59,000件の配信停止中メールアドレスへの影響、データ分離によるblast radius限定を追跡する記録。
 resource: https://www.to-me-card.jp/important/202609-01/index.html
-tags: [japan, transportation, loyalty-program, email, unauthorized-access, data-separation, 2026]
+tags: [japan, transportation, loyalty-program, email, unauthorized-access, data-separation, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:54:53Z }

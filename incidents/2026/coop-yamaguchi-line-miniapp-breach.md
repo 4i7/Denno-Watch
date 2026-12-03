@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: コープやまぐち — LINEミニアプリDB全削除と21万件超の組合員情報漏えい可能性
 description: 2026年8月27日の第三者不正アクセスによるデータベース全削除、同日バックアップ復元、組合員情報・ここカード識別情報の潜在影響を追跡する記録。
 resource: https://www.yamaguti-coop.or.jp/line-miniapp-incident-report2/
-tags: [japan, cooperative, line-miniapp, unauthorized-access, data-destruction, personal-data, backup, 2026]
+tags: [japan, cooperative, line-miniapp, unauthorized-access, data-destruction, personal-data, backup, "2026"]
 status: draft
 stale_after: 2026-10-18T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }

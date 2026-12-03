@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 物語コーポレーション / 焼肉きんぐ — 公式アプリ会員管理システム侵害・10,788,963件の個人情報漏えい
 description: 2026年10月に焼肉きんぐ公式アプリの会員管理システムが不正アクセスを受け、登録約1,081万件のうち10,788,963件の会員情報漏えいが確認された事案。
 resource: https://www.monogatari.co.jp/news/261005_news/
-tags: [japan, restaurant, mobile-app, unauthorized-access, personal-data, large-scale, 2026]
+tags: [japan, restaurant, mobile-app, unauthorized-access, personal-data, large-scale, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

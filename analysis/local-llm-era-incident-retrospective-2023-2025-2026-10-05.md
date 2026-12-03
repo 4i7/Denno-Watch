@@ -2,7 +2,7 @@
 type: Analysis
 title: ローカルLLM実用化以降の重大インシデント比較 — 2023〜2025年
 description: ローカル実行可能なLLMが実用段階へ入った2023年7月前後から2025年までの国内重大インシデントを、初動、復旧、長期予後、事故前統制、株主・規制資料の共通軸で比較する。
-tags: [analysis, historical-corpus, local-llm, incident-response, governance, disclosure, 2023, 2024, 2025]
+tags: [analysis, historical-corpus, local-llm, incident-response, governance, disclosure, "2023", "2024", "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T14:22:00+09:00 }
 sources:

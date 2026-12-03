@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: Helpfeel / Gyazo — 2026年9月の不正アクセスと大規模情報流出
 description: Gyazoへの不正アクセス、約2,362万ユーザー分のデータと大規模な画像メタデータ流出、サービス停止・段階的再開までを追跡する記録。
 resource: https://corp.helpfeel.com/news/news-20260925-01
-tags: [japan, saas, image-sharing, unauthorized-access, data-breach, credentials, metadata, 2026]
+tags: [japan, saas, image-sharing, unauthorized-access, data-breach, credentials, metadata, "2026"]
 status: draft
 stale_after: 2026-10-17T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T20:20:00Z }

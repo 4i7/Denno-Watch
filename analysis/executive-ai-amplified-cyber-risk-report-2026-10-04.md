@@ -2,7 +2,7 @@
 type: Executive Threat Analysis
 title: AIで攻撃コストが崩れた時代の企業サイバーリスク — 経営層と情報システム部門のための調査報告
 summary: 前半を非専門家向け約2ページの経営サマリー、後半を経営・情シス・セキュリティ部門向けの詳細調査として構成し、日本の重大インシデント、AIによる攻撃経済性の変化、本人確認書類流出の長期リスク、業種別最大被害、現実的な多層防御を整理する。
-tags: [executive, ai, cyber-risk, japan, defense, resilience, economics, automation, local-ai, identity, 2026]
+tags: [executive, ai, cyber-risk, japan, defense, resilience, economics, automation, local-ai, identity, "2026"]
 status: draft
 stale_after: 2027-01-01T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T10:20:00+09:00 }

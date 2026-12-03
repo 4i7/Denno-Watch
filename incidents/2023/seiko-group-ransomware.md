@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: セイコーグループ — 2023年ランサムウェア攻撃と約6万人の個人情報流出
 description: 2023年7月に検知したサーバー侵害について、ランサムウェアと情報流出を確認し、EDR・MFA等を追加した事案。
 resource: https://www.seiko.co.jp/information/202310251000.html
-tags: [japan, manufacturing, ransomware, personal-data, edr, mfa, 2023]
+tags: [japan, manufacturing, ransomware, personal-data, edr, mfa, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

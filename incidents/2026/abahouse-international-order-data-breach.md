@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: "ABAHOUSE INTERNATIONAL — 受注DB侵害と注文に一致する不審な返金メール"
 resource: https://abahouse.co.jp/news/2005/
-tags: [japan, 2026, retail, ecommerce, identity, phishing]
+tags: [japan, "2026", retail, ecommerce, identity, phishing]
 status: draft
 stale_after: 2026-10-12T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }

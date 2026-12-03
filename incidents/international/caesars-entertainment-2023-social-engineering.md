@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: Caesars Entertainment — 委託IT支援へのソーシャルエンジニアリングから本人情報流出へ至った2023年侵害
 summary: 2023年、Caesars Entertainmentで外部委託IT支援事業者へのソーシャルエンジニアリングを起点にネットワーク侵害が発生し、ロイヤルティプログラムDBが取得された。顧客向け業務停止を伴わなくても、高感度本人情報と長期訴訟・規制対応が残る比較ケース。
 resource: https://www.sec.gov/Archives/edgar/data/1590895/000119312523235015/d537840d8k.htm
-tags: [international, united-states, social-engineering, third-party, identity-data, litigation, 2023]
+tags: [international, united-states, social-engineering, third-party, identity-data, litigation, "2023"]
 status: draft
 stale_after: 2027-01-04T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 大起水産 — 公式アプリ不正アクセス／174,933人の個人情報に漏えい可能性
 description: 大起水産公式アプリで不正アクセスが確認され、2024年11月から2026年9月までの登録者174,933人について個人情報漏えいの可能性を否定できないと公表された事案。
 resource: https://www.daiki-suisan.co.jp/files/optionallink/00000164_file.pdf
-tags: [japan, restaurant, mobile-app, unauthorized-access, personal-data, 2026]
+tags: [japan, restaurant, mobile-app, unauthorized-access, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

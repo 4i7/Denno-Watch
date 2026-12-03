@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 佐川急便 — お荷物問い合わせサービスへの不正アクセスと約100日分の配送関連情報の漏えい可能性
 description: 2026年9月30日に確認された荷物追跡系Webサービスへの不正アクセス、送り主・届け先・契約顧客・Smart Club会員情報の漏えい可能性、9つのWebサービス停止を追跡する記録。
 resource: https://www.sagawa-exp.co.jp/
-tags: [japan, logistics, tracking, unauthorized-access, personal-data, availability, 2026]
+tags: [japan, logistics, tracking, unauthorized-access, personal-data, availability, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

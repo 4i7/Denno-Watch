@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "ソースネクスト — 会員取得API不正利用で最大22,519,960件流出・パスワードを含む"
 description: "2026年10月9日以降の会員取得API不正利用を発見し、10月13日に封じ込め、15日に最大22,519,960件の情報流出を公表した事案。"
 resource: https://www.sourcenext.com/support/i/2026/1015_info/
-tags: [japan, 2026, ecommerce, api, credentials, authentication, large-scale]
+tags: [japan, "2026", ecommerce, api, credentials, authentication, large-scale]
 status: draft
 stale_after: 2026-10-26T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:43:16.292+00:00 }
