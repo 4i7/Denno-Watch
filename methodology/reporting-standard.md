@@ -457,4 +457,4 @@ ot_impact:
 - [再発防止策の実効性と再発追跡](../analysis/remediation-effectiveness-and-recurrence-tracking-2026-10-04.md)
 - [OT・重要インフラの安全・復旧リスク](../analysis/ot-critical-infrastructure-safety-and-recovery-2026-10-04.md)
 
-[^okf-v03]: Open Knowledge Format v0.2 specification. Denno Watch では本ナレッジベースの参照版を `ad30107c31c06aec8a7d5636e0d1058118604e6f` に固定している。
+[^okf-v03]: Open Knowledge Format v0.3, pinned revision 527e81a. https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md

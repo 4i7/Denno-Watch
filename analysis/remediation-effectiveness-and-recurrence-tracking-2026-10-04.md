@@ -8,7 +8,7 @@ generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T21:45:00+09:00 }
 sources:
   - id: nist-ir
     resource: https://www.nist.gov/publications/incident-response-recommendations-and-considerations-cybersecurity-risk-management-csf
-    title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile
+    title: "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile"
     author: organization:NIST
   - id: nist-csf
     resource: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1299.pdf

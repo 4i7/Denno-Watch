@@ -24,7 +24,7 @@ sources:
     author: organization:NIST
   - id: nist-1800-45
     resource: https://www.nist.gov/publications/cybersecurity-water-and-wastewater-sector
-    title: Cybersecurity for the Water and Wastewater Sector: Build Architecture
+    title: "Cybersecurity for the Water and Wastewater Sector: Build Architecture"
     author: organization:NIST
 ---
 

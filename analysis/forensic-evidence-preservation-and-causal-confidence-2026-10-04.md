@@ -12,11 +12,11 @@ sources:
     author: organization:NIST
   - id: nist-ir8387
     resource: https://www.nist.gov/publications/digital-evidence-preservation-considerations-evidence-handlers
-    title: Digital Evidence Preservation: Considerations for Evidence Handlers
+    title: "Digital Evidence Preservation: Considerations for Evidence Handlers"
     author: organization:NIST
   - id: nist-ir
     resource: https://www.nist.gov/publications/incident-response-recommendations-and-considerations-cybersecurity-risk-management-csf
-    title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile
+    title: "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile"
     author: organization:NIST
 ---
 

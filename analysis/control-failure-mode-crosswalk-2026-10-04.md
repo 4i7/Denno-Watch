@@ -12,7 +12,7 @@ sources:
     author: organization:NIST
   - id: nist-ir
     resource: https://www.nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations
-    title: NIST Revises SP 800-61: Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+    title: "NIST Revises SP 800-61: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
     author: organization:NIST
   - id: cisa-cpg
     resource: https://www.cisa.gov/cybersecurity-performance-goals
