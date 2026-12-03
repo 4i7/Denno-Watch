@@ -2,6 +2,8 @@
 
 ## 全体像
 
+* [AIによる暗号安全性の変化と社会基盤の移行危機 — 2026年12月3日 初動調査](ai-cryptanalysis-pqc-crisis-initial-assessment-2026-12-03.md) - 4月の米金融当局による銀行CEO会合から12月の米政府・技術企業の暗号警告までを時系列で検証。公開された理論研究と非公表の発見、実用攻撃と移行リスクを分離し、日本の金融・通信・行政・重要インフラの初動判断を整理する。
+
 * [国民生活における累積的な情報曝露と防御の意思決定](citizen-exposure-and-defensive-decisions.md) - 生活圏、本人の行動、組織の責任、社会的な対策を接続する入口。
 
 * [2026年10月23日 国内侵害の認証・API・暗号鍵・バックアップ・委託先比較](credential-recoverability-and-supply-chain-cyber-cases-2026-10-23.md) - Studio、GMO、ソースネクスト、大阪大学、PingCAP、Commune、H2O、カーセンサー、IDC、焼肉きんぐの具体例を機密性・完全性・可用性・復元・鍵失効で横断照合。

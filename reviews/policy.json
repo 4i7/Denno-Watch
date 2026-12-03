@@ -68,6 +68,10 @@
     "methodology/reporting-standard.md": {
       "class": "stable",
       "reason": "運用基準。上流仕様改訂時は前倒し"
+    },
+    "analysis/ai-cryptanalysis-pqc-crisis-initial-assessment-2026-12-03.md": {
+      "class": "active",
+      "reason": "現用暗号へのAI影響に関する公的評価が急変し、金融・重要インフラ・生活者の判断に影響。重要続報は期限前でも確認"
     }
   }
 }
