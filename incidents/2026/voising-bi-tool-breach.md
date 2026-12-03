@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: VOISING — BIツール既知脆弱性悪用による約17万件の個人情報漏えい
 description: 2026年8月のBIツール侵害、個人情報ダウンロード、外部公開検知、9月30日の最終調査と侵害環境廃棄・再発防止策までを追跡する記録。
 resource: https://voising-official.com/news/1015
-tags: [japan, entertainment, bi, analytics, vulnerability, data-breach, 2026]
+tags: [japan, entertainment, bi, analytics, vulnerability, data-breach, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }
 incident:

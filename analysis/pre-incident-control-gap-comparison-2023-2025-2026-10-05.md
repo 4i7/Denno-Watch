@@ -2,7 +2,7 @@
 type: Analysis
 title: 事故前に公表されたセキュリティ統制と実侵害のギャップ — 2023〜2025年比較
 resource: https://github.com/4i7/Denno-Watch
-tags: [analysis, pre-incident-controls, governance, incident-response, iso27001, zero-trust, soc, mfa, 2023, 2024, 2025]
+tags: [analysis, pre-incident-controls, governance, incident-response, iso27001, zero-trust, soc, mfa, "2023", "2024", "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T14:22:00+09:00 }
 ---

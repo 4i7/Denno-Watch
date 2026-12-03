@@ -2,7 +2,7 @@
 type: Analysis Log
 title: インシデント対応指標と経営判断トリガー — 最初の60分から復旧完了まで
 description: 重大サイバーインシデントで、速度、被害範囲、証拠確度、事業影響を分離して測定し、隔離・全面停止・復旧・通知・経営エスカレーションを判断するための実務知識基盤。
-tags: [analysis, metrics, decision-making, incident-response, resilience, 2026]
+tags: [analysis, metrics, decision-making, incident-response, resilience, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }
 sources:

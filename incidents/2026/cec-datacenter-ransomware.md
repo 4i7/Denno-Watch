@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: シーイーシー — 東京第二データセンターのランサムウェア障害
 description: 2026年8月5日に発生したデータセンターサービス障害について、ランサムウェア確認から最終調査までを追跡する記録。
 resource: https://www.cec-ltd.co.jp/news/2026/7385.html
-tags: [japan, data-center, ransomware, availability, managed-services, 2026]
+tags: [japan, data-center, ransomware, availability, managed-services, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }
 incident:

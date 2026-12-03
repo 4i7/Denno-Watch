@@ -3,7 +3,7 @@ type: Analysis
 title: 2026年10月前半〜23日 国内サイバー侵害：認証・保存・API・バックアップ・サプライチェーンの因果関係
 description: 国内の大規模事故を、件数ランキングでなく侵害境界・データ保持・真正性・可用性・復元能力・顧客責任で比較した一次公表ベースの横断ナレッジ。
 resource: https://github.com/4i7/Denno-Watch
-tags: [japan, 2026, incident, evidence, credentials, APIs, recovery, SaaS, supply-chain, governance]
+tags: [japan, "2026", incident, evidence, credentials, APIs, recovery, SaaS, supply-chain, governance]
 status: draft
 generated: { by: openai/gpt-6, at: 2026-10-23T09:49:54.735+00:00 }
 sources:

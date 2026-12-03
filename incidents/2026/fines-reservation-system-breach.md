@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ファインズ — 予約システム不正アクセスによる153万6322件の情報漏えい
 description: 2026年9月に株式会社ファインズの予約システムで確認された不正アクセスと大規模な予約者情報漏えいを追跡する速報記録。
 resource: https://e-tenki.co.jp/news/%E5%BC%8A%E7%A4%BE%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%B8%E3%81%AE%E4%B8%8D%E6%AD%A3%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AB%E3%82%88%E3%82%8B%E6%83%85%E5%A0%B1%E6%BC%8F%E3%81%88%E3%81%84/
-tags: [japan, reservation-system, unauthorized-access, data-breach, personal-data, 2026]
+tags: [japan, reservation-system, unauthorized-access, data-breach, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:46:31Z }

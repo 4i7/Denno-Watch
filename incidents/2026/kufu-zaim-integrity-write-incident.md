@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: "くふう Zaim — 14名の登録情報書き換え確定、漏えい・不正ログインは未観測"
 resource: https://kufu.co.jp/2026/09/22/zaim-announce/
-tags: [japan, 2026, consumer-finance, integrity, repaired]
+tags: [japan, "2026", consumer-finance, integrity, repaired]
 status: draft
 stale_after: 2026-10-12T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }

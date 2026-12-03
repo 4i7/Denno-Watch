@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "H2Oリテイリング・阪急阪神百貨店 — 3サイト侵害・H2O ID約126万件流出とEC二次調査"
 description: "予約サイトから共通顧客管理に到達しH2O ID会員約126万件の漏えいが判明。別のEC・リモート注文システムでも侵入を検知し3サービス停止。"
 resource: https://www.h2o-retailing.co.jp/ja/news/auto_20261019552921.html
-tags: [japan, 2026, retail, ecommerce, shared-identity, multi-site, personal-data]
+tags: [japan, "2026", retail, ecommerce, shared-identity, multi-site, personal-data]
 status: draft
 stale_after: 2026-10-27T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:47:11.196+00:00 }

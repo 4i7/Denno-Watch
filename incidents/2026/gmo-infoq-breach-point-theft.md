@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: GMOリサーチ&AI / infoQ — ソフトウェア脆弱性悪用・最大948,498件の個人情報持ち出しとポイント不正交換
 description: アンケートサイトinfoQで使用していたソフトウェアの脆弱性が悪用され、最大948,498件の個人情報持ち出しと611件・2,869,500円相当のポイント不正交換が確認された事案。
 resource: https://gmo-research.ai/pressroom/notice/notice-20261005
-tags: [japan, survey, web-application, vulnerability, data-breach, credential-data, financial-abuse, 2026]
+tags: [japan, survey, web-application, vulnerability, data-breach, credential-data, financial-abuse, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

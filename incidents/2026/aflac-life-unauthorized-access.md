@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: アフラック生命保険 — 顧客ポータル等への不正アクセスと約440万人の個人情報漏えい
 description: 2026年6月に発生した不正アクセスにより顧客・代理店情報が漏えいし、一部に保険料振替口座情報を含んだ事案。
 resource: https://www.aflac.co.jp/info/yorisou_faq.html
-tags: [japan, insurance, unauthorized-access, personal-data, financial-data, 2026]
+tags: [japan, insurance, unauthorized-access, personal-data, financial-data, "2026"]
 status: draft
 stale_after: 2026-10-15T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }

@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from build_site_catalog import ROOT, parse_front_matter
+from okf import visible_path
 
 JST = timezone(timedelta(hours=9))
 MONITOR = "_monitoring.md"
@@ -94,7 +95,8 @@ def incident_priority(path: str, inc: dict, policy: dict, mapping: dict) -> tupl
 
 def derive(root: Path, as_of: date) -> dict:
     paths = {p.relative_to(root).as_posix() for p in (root / "incidents").rglob("*.md")
-             if p.name != "index.md" and len(p.relative_to(root).parts) == 3}
+             if p.name not in {"index.md", "log.md"} and len(p.relative_to(root).parts) == 3
+             and visible_path(p.relative_to(root).as_posix()) and p.resolve().is_relative_to(root.resolve())}
     policy = json.loads((root / POLICY).read_text(encoding="utf-8"))
     mapping = priority_mapping(policy)
     if set(policy["overrides"]) - paths:

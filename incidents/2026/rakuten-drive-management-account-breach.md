@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 楽天ドライブ — 管理用アカウント認証情報侵害／保存ファイルを含む最大15,382アカウント
 description: 楽天ドライブの一部システムで管理用アカウントの認証情報が不正取得され、アカウント情報・暗号化パスワード関連情報・保存ファイルが取得または閲覧されたことを確認した事案。
 resource: https://support.rakuten-drive.com/hc/ja/articles/62934949147929
-tags: [japan, cloud-storage, credential-theft, account-takeover, stored-files, personal-data, 2026]
+tags: [japan, cloud-storage, credential-theft, account-takeover, stored-files, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

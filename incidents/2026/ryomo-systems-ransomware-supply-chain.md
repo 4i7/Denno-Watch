@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 両毛システムズ — VPNアカウント悪用によるランサムウェア侵害と委託元へのサプライチェーン波及
 description: 2026年8月のVPNアカウント悪用による侵入、ランサムウェア確認、受託データの漏えい可能性、大東ガス約12.4万件・伊勢崎市3,789件等の下流影響を追跡する記録。
 resource: https://www.ryomo.co.jp/news/202609_02.html
-tags: [japan, ransomware, vpn, managed-services, supply-chain, entrusted-data, 2026]
+tags: [japan, ransomware, vpn, managed-services, supply-chain, entrusted-data, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

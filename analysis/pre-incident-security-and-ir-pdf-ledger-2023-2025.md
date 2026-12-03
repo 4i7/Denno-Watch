@@ -3,7 +3,7 @@ type: Evidence Ledger
 title: 事故前セキュリティ・株主／規制向け資料台帳 — 2023〜2025年
 resource: https://github.com/4i7/Denno-Watch
 description: 重大インシデントについて、事故前に公開されていたセキュリティ・統合報告資料と、事故後の調査・株主・財務・規制・第三者認証資料を同じ台帳で対応付ける。
-tags: [evidence-ledger, pdf, pre-incident-controls, ir, shareholder, regulatory, certification, cybersecurity, 2023, 2024, 2025]
+tags: [evidence-ledger, pdf, pre-incident-controls, ir, shareholder, regulatory, certification, cybersecurity, "2023", "2024", "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T14:22:00+09:00 }
 ---

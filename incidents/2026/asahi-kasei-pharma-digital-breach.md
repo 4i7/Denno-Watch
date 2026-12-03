@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 旭化成セラピューティクス / Pharma DIGITAL — 委託先運用DB侵害／医療従事者最大約51.4万人
 description: 医療従事者向けPharma DIGITALの運営・情報管理委託先から会員DBへの不正アクセスが報告され、医療従事者最大約51.4万人と従業員約700人の個人情報が閲覧・取得された可能性がある事案。
 resource: https://www.asahi-kasei.co.jp/pharma/oshirase_20261006.html
-tags: [japan, healthcare, pharmaceutical, third-party, web-service, personal-data, 2026]
+tags: [japan, healthcare, pharmaceutical, third-party, web-service, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

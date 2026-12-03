@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 扶桑電通 — クラウド共有フォルダ認証情報悪用と26,489件の個人情報漏えい可能性
 description: 2026年7月のクラウドストレージ共有フォルダ侵害について、認証情報不正利用、26,489件の潜在影響、外部利用者MFA義務化等の再発防止を記録する。
 resource: https://www.fusodentsu.co.jp/news/news_cp_20260910/
-tags: [japan, cloud-storage, credential-abuse, personal-data, mfa, 2026]
+tags: [japan, cloud-storage, credential-abuse, personal-data, mfa, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }
 incident:

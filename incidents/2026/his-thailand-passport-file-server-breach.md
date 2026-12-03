@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: "HISタイ法人 — 2025年12月検知、最大627人の旅券情報に流出可能性"
 resource: https://www.his.co.jp/assets/20261007.pdf
-tags: [japan, 2026, travel, passport, cross-border, long-tail]
+tags: [japan, "2026", travel, passport, cross-border, long-tail]
 status: draft
 stale_after: 2026-10-12T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }

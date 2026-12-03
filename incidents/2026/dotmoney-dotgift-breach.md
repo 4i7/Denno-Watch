@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ドットマネー / ドットギフト — 不正アクセスによる長期全面停止・段階復旧とドットギフト終了
 description: 2026年6月8日の不正アクセスを契機にポイント交換基盤を全面停止し、安全環境再構築後にドットマネーを段階再開する一方、ドットギフトは9月30日で終了した事案を追跡する。
 resource: https://support.d-money.jp/hc/ja/articles/61069824277657-
-tags: [japan, fintech, points, digital-gift, unauthorized-access, availability, service-termination, 2026]
+tags: [japan, fintech, points, digital-gift, unauthorized-access, availability, service-termination, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }
 incident:

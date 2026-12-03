@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: デジタル庁 / GSS — 既知VPN脆弱性悪用・保守運用アカウント経由／約24.6万件の個人情報に漏えい可能性
 description: ガバメントソリューションサービスで既知のVPN脆弱性が修正前に悪用され、保守運用担当者アカウントを利用した大量ファイルアクセスを経て約24.6万件の個人情報に漏えい可能性が生じた事案。
 resource: https://www.digital.go.jp/news/2026-0911-01
-tags: [japan, government, vpn, known-vulnerability, privileged-account, personal-data, 2026]
+tags: [japan, government, vpn, known-vulnerability, privileged-account, personal-data, "2026"]
 status: draft
 stale_after: 2026-11-07T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

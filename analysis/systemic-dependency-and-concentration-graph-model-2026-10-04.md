@@ -2,7 +2,7 @@
 type: Analysis Log
 title: システム依存・集中リスクのグラフモデル — 単一障害点と下流波及を関係として記録する
 description: 組織、SaaS、共有基盤、認証、管理面、データ保管、バックアップ、重要業務の依存関係をグラフとして記録し、単一点障害、制御集中、データ集中、復旧依存を比較するためのモデル。
-tags: [analysis, dependency-graph, concentration-risk, third-party, supply-chain, resilience, 2026]
+tags: [analysis, dependency-graph, concentration-risk, third-party, supply-chain, resilience, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T21:20:00+09:00 }
 sources:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: タイムズカー — Webシステム不正アクセスによる約660万アカウント情報流出
 description: 2026年9月に発生したタイムズカーWebシステムへの不正アクセスと、本人確認書類約160万件を含む大規模な会員情報流出を追跡する記録。
 resource: https://www.park24.co.jp/news/2026/09/20260929-1.html
-tags: [japan, mobility, unauthorized-access, identity-documents, personal-data, credentials, 2026]
+tags: [japan, mobility, unauthorized-access, identity-documents, personal-data, credentials, "2026"]
 status: draft
 stale_after: 2026-10-13T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:46:31Z }

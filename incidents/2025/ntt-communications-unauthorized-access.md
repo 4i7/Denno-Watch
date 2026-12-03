@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: NTTコミュニケーションズ — 2025年社内システム不正アクセスと検知後の影響範囲拡大
 description: 2025年2月5日に不審ログを検知し初動措置を行った後、10日後に別装置への不正アクセスを特定。事故前にEDR/NDR/UEBA等を公表していた環境での検知・スコープ確定を比較する。
 resource: https://www.ntt.com/about-us/press-releases/news/article/2025/0305_2.html
-tags: [japan, telecommunications, unauthorized-access, monitoring, edr, ndr, ueba, corporate-data, 2025]
+tags: [japan, telecommunications, unauthorized-access, monitoring, edr, ndr, ueba, corporate-data, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

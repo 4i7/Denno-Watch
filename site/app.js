@@ -200,9 +200,9 @@
 
     if (doc.staleAfter) {
       const staleDate = new Date(doc.staleAfter);
-      if (!Number.isNaN(staleDate.getTime()) && staleDate.getTime() < Date.now()) {
+      if (doc.malformedStaleAfter || !Number.isFinite(staleDate.getTime()) || staleDate.getTime() <= Date.now()) {
         freshness.hidden = false;
-        freshness.textContent = "RECHECK DUE";
+        freshness.textContent = doc.malformedStaleAfter || !Number.isFinite(staleDate.getTime()) ? "OKF期限不明" : "OKF再確認期限到来";
         freshness.title = `再確認期限: ${dateLabel(doc.staleAfter)}`;
       }
     }
@@ -223,6 +223,13 @@
       appendFact(facts, "一次資料の最終確認", doc.incident.publicRecordCheckedAt ? dateLabel(doc.incident.publicRecordCheckedAt) : "記録なし");
     }
 
+    const okfTrust = {"unverified": "未検証", "machine-confirmed": "機械確認", "human-reviewed": "人間による確認"};
+    if (doc.trustTier) {
+      const line = document.createElement("p");
+      line.className = "card-review";
+      line.textContent = "OKF信頼区分: " + (okfTrust[doc.trustTier] || "不明") + " ／ 出典 " + (doc.sourceCount || 0) + "件";
+      card.querySelector(".card-summary").after(line);
+    }
     if (doc.knowledgeReview) {
       const review = doc.knowledgeReview;
       const line = document.createElement("p");

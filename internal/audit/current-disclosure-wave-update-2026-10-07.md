@@ -3,7 +3,7 @@ type: Corpus Audit
 title: Denno Watch 直近情報漏えい・侵害公表差分監査 — 2026-10-07
 resource: https://github.com/4i7/Denno-Watch
 status: draft
-tags: [audit, japan, cybersecurity, incidents, data-breach, 2026, current-wave]
+tags: [audit, japan, cybersecurity, incidents, data-breach, "2026", current-wave]
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }
 ---
 

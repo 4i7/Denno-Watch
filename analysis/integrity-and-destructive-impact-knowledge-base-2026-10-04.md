@@ -2,7 +2,7 @@
 type: Analysis Log
 title: 完全性・破壊・不正操作の被害 — 「漏えい件数」では測れないインシデントを分類する
 description: データ削除、改変、不正送信、権限・設定変更、バックアップ破壊など、機密性中心の漏えい指標では捉えにくい完全性被害を独立して評価する。
-tags: [analysis, integrity, destructive-impact, abuse, data-destruction, recovery, 2026]
+tags: [analysis, integrity, destructive-impact, abuse, data-destruction, recovery, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "大阪大学・NEC — 契約外のクラウド共有・未削除の委託データ77,851人を第三者取得"
 description: "大学の教育計算機システム委託先NECが、大学に未報告の協力会社と契約外でクラウド共有し、業務終了後も削除されなかったファイルが第三者にダウンロードされた。"
 resource: https://www.osaka-u.ac.jp/ja/news/topics/2026/10/21004
-tags: [japan, 2026, education, outsourcing, supply-chain, unauthorized-download, retention, cloud-storage]
+tags: [japan, "2026", education, outsourcing, supply-chain, unauthorized-download, retention, cloud-storage]
 status: draft
 stale_after: 2026-10-26T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:43:16.292+00:00 }

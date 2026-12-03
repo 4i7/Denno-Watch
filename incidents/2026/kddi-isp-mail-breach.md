@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: KDDI — ISP向け共通メール基盤へのゼロデイ悪用と大規模認証情報漏えい
 description: 2026年5月から発生したISP向けメールシステムへの不正アクセスと、約1,223万人のメールアドレス・約762万人のパスワード漏えい、6事業者への波及を追跡する記録。
 resource: https://newsroom.kddi.com/news/assets/2026/kddi_nr_s-73_4619/kddi_nr_s-73_4619_pdf_01.pdf
-tags: [japan, telecom, supply-chain, zero-day, email, credentials, data-breach, 2026]
+tags: [japan, telecom, supply-chain, zero-day, email, credentials, data-breach, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }
 incident:

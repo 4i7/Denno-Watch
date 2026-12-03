@@ -2,7 +2,7 @@
 type: Methodology
 title: ローカルLLM時代のインシデント補助コーパス — 対象期間と評価基準
 description: 2026年中心の事例集を、一般利用者がローカル環境で実用的なLLMを運用できるようになった時期まで遡って補完するための対象期間、AI関与の証拠基準、事故前統制・初動・予後の追加観測項目を定義する。
-tags: [methodology, historical-corpus, local-llm, incident-response, governance, provenance, 2023, 2024, 2025]
+tags: [methodology, historical-corpus, local-llm, incident-response, governance, provenance, "2023", "2024", "2025"]
 status: draft
 stale_after: 2027-01-05T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }

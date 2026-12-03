@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "Studio — クラウドの脆弱性悪用・暗号鍵/フォーム/API認証情報とデジタル庁への波及"
 description: "Studioのクラウドへ不正アクセス。フォーム内容、APIキー、暗号鍵にアクセス可能な状態となり、多数の顧客の追加対応が必要となったSaaS供給者事故。"
 resource: https://studio.design/ja/whats-new/unauthorized-access-2026-10
-tags: [japan, 2026, saas, supply-chain, encryption-keys, api-credentials, forms, cloud]
+tags: [japan, "2026", saas, supply-chain, encryption-keys, api-credentials, forms, cloud]
 status: draft
 stale_after: 2026-10-26T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:42:15.916+00:00 }

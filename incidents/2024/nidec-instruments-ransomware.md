@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: ニデックインスツルメンツ — 2024年ランサムウェア、管理者認証情報窃取とグループ内波及
 resource: https://www.nidec.com/jp/corporate/news/2024/news0725-02/
-tags: [japan, manufacturing, ransomware, credential-theft, group-network, edr, backup, incident-response, 2024]
+tags: [japan, manufacturing, ransomware, credential-theft, group-network, edr, backup, incident-response, "2024"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: フェースグループ — VPN経由のランサムウェア侵害とデータ暗号化・消去
 description: 2026年6月に発生したVPN機器経由の侵入、サーバー・PCへのランサムウェア攻撃、顧客認証情報への影響可能性と復旧を追跡する記録。
 resource: https://www.faith-gr.co.jp/news/2026/system-failure_20260821.html
-tags: [japan, ransomware, vpn, credentials, availability, destructive-impact, 2026]
+tags: [japan, ransomware, vpn, credentials, availability, destructive-impact, "2026"]
 status: draft
 stale_after: 2026-11-05T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }

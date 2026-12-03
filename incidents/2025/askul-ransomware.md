@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: アスクル — 2025年ランサムウェア攻撃、長期潜伏と統制カバレッジの欠落
 description: 2025年6月5日の初期侵入から10月19日のランサムウェア検知までの長期潜伏、MFA例外、サーバーEDR・24時間監視・バックアップ設計の不足、サービス停止とIR影響を追跡する。
 resource: https://pdf.irpocket.com/C0032/PDLX/O3bg/N4O3.pdf
-tags: [japan, ecommerce, logistics, ransomware, identity, mfa, edr, backup, business-continuity, 2025]
+tags: [japan, ecommerce, logistics, ransomware, identity, mfa, edr, backup, business-continuity, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

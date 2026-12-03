@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: アサヒグループホールディングス — 2025年ランサムウェア攻撃と統制実装ギャップ
 description: 2025年9月29日のランサムウェア攻撃を、約10日前の侵入、約4時間の可視障害から隔離、長期物流影響、事故前の統合報告書、2026年の重要な不備まで追跡する。
 resource: https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html
-tags: [japan, food-beverage, ransomware, identity, zero-trust, business-continuity, financial-reporting, 2025]
+tags: [japan, food-beverage, ransomware, identity, zero-trust, business-continuity, financial-reporting, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

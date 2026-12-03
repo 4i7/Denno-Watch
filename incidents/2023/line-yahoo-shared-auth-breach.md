@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: LINEヤフー — 委託先PCマルウェア感染から共通認証・ネットワークを介した情報漏えい
 description: NAVER Cloudと旧LINE環境の共有・接続関係を経路として2023年に発生した侵害。2026年7月の規制当局向け再発防止最終報告まで追跡する。
 resource: https://www.lycorp.co.jp/ja/news/announcements/007712/
-tags: [japan, internet-platform, supply-chain, identity, shared-authentication, malware, personal-data, regulation, 2023]
+tags: [japan, internet-platform, supply-chain, identity, shared-authentication, malware, personal-data, regulation, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

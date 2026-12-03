@@ -4,21 +4,25 @@ title: Denno Watch インシデント記録基準
 description: 公開インシデント記録の証拠評価、出典管理、ライフサイクル、各フィールドの意味を定義する。
 tags: [methodology, incident-response, provenance, okf]
 status: draft
-generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }
+generated: { by: openai/gpt-6.2, at: "2026-12-03T09:10:39+09:00" }
 sources:
-  - id: okf-v02
-    resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md
-    title: Open Knowledge Format v0.2 specification, pinned revision ad30107c
-    author: team:GoogleCloudPlatform
+  - id: okf-v03
+    resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+    title: Open Knowledge Format v0.3 specification, pinned revision 527e81a
+    author: project:open-knowledge-format
 ---
 
 # 目的
 
 Denno Watch は、日本の組織に影響する重大なサイバーインシデントについて、公開根拠から確認できる事実を記録する。後の防御に利用できるよう、何が起きたか、何が影響を受けたか、対応と復旧がどう進んだか、何が不明のまま残ったか、公開事実からどのような防御上の教訓を得られるかを整理する。
 
-ナレッジベースは OKF v0.2 に従う。各概念文書は YAML フロントマター付き Markdown とし、出典情報を `sources` に保持する。個別の主張は対応する脚注 ID で根拠へ結び付ける。機械生成と独立検証は別の状態として扱う。[^okf-v02]
+ナレッジベースは OKF v0.3 に従う。各概念文書は YAML フロントマター付き Markdown とし、出典情報を `sources` に保持する。個別の主張は対応する脚注 ID で根拠へ結び付ける。機械生成と独立検証は別の状態として扱う。[^okf-v03]
 
-上流の OKF v0.2 は同じ版番号を維持したまま本文が更新されているため、ルートの `index.md` には `okf_version` に加え、Denno Watch が参照した正確な `okf_spec_revision` と `okf_spec_resource` を記録する。これらは生成側が追加するメタデータであり、標準の `okf_version` を置き換えるものではない。
+ルートの `index.md` に標準の `okf_version`、`title`、`description` と、既存の拡張 `okf_spec_revision`、`okf_spec_resource` を保持する。ライセンスは実際に定められた場合にのみ記載する。索引の更新時にもこのフロントマターを保持する。過去の監査資料にある旧版の仕様参照は当時の根拠として残す。
+
+フロントマターは YAML 1.2 のマッピングとし、区切り行は正確に `---`、重複キーを禁止する。数値・真偽値に見える文字列（年タグ等）は引用符で囲む。未知のキーは入れ子も含めて保持し、変更しない値を再直列化しない。既存の `incident` 等の独自拡張は維持し、新設する独自トップレベルキーには原則 `x-denno-watch-` を使う。索引 `index.md` とログ `log.md` は概念ではなく、型のないREADME・運用資料も概念として数えない。
+
+本文リンク・標準パスフィールド（`resource`、`sources[].resource`、`superseded_by` 等）は、先頭 / ならバンドルルート、それ以外の相対パスは文書所在ディレクトリから解決する。バンドル外のローカルファイルを読み込まない。出典の識別子は維持し、本文の脚注IDと対応させる。廃止・移転する概念は必要に応じて旧パスを残し、`status: deprecated` と実在する後継への `superseded_by` で示す。リンク切れや未検証を真偽の判定と混同しない。
 
 # 対策と知見の判断原則
 
@@ -101,7 +105,7 @@ Denno Watch は、日本の組織に影響する重大なサイバーインシ�
 
 末尾6項目は、公開記録に根拠がある場合に使う Denno Watch 独自の追加メタデータである。主な影響フィールドとは分離し、「サービス提供事業者の侵害」と「顧客側のデータ影響」、「サービス復旧」と「代替経路による業務継続」などを区別する。
 
-`incident` 内の日付は公表された精度をそのまま使い、時刻が公表されていない場合は作らない。`public_record_checked_at`、`generated.at`、`verified[].at`、`stale_after` などの時刻値は、UTC オフセット付き ISO 8601 を使う。[^okf-v02]
+`incident` 内の日付は公表された精度をそのまま使い、時刻が公表されていない場合は作らない。OKFの日時フィールドはRFC 3339のオフセット付き日時または日付のみ（UTCの当日開始）を受け付ける。Denno Watchでは `public_record_checked_at` と実際の生成・検証イベントは引き続きオフセット付き日時を使う。[^okf-v03]
 
 後日の確認で新しい公表がなかっただけなら、`latest_public_update` を更新してはならない。その確認日時は `public_record_checked_at` に記録する。
 
@@ -408,9 +412,9 @@ ot_impact:
 
 # 鮮度とレビュー
 
-機械生成レポートには `generated` を付け、独立確認されるまで `status: draft` を維持する。同じ生成主体が情報源を再読しただけで `verified` を追加してはならない。OKF の `verified` は生成とは別の実際の確認事象を表す。[^okf-v02]
+機械生成レポートには `generated` を付け、独立確認されるまで `status: draft` を維持する。実質的な内容変更時に `generated.by` と `generated.at` を実際の編集主体・時刻へ更新する。形式移行・リンク修復だけでは更新しない。過去の `verified` は残すが、信頼区分は最終実質変更以降の実際の検証イベントだけで判定する。同じ生成主体が情報源を再読しただけで `verified` を追加してはならない。AI再検証台帳の記録はOKFの独立検証に自動昇格させない。[^okf-v03]
 
-進行中の事例は `stale_after` を使い、再確認が必要な時期を機械的に判定できるようにする。終結・成熟したレポートでは省略してよいが、`latest_public_update` は保持し、能動的な後続確認を行った場合は `public_record_checked_at` も記録することが望ましい。
+進行中の事例は根拠のある再確認予定があれば `stale_after` を使う。期限到達は再確認の必要性であって内容が偽であることではない。欠落は期限未設定、不正値は鮮度不明として扱い、日次監視・知見レビューの期限とは区別する。終結・成熟したレポートでは省略してよいが、`latest_public_update` は保持し、能動的な後続確認を行った場合は `public_record_checked_at` も記録することが望ましい。
 
 後続確認で新しい一次公表がなかった場合は次のように扱う。
 
@@ -453,4 +457,4 @@ ot_impact:
 - [再発防止策の実効性と再発追跡](../analysis/remediation-effectiveness-and-recurrence-tracking-2026-10-04.md)
 - [OT・重要インフラの安全・復旧リスク](../analysis/ot-critical-infrastructure-safety-and-recovery-2026-10-04.md)
 
-[^okf-v02]: Open Knowledge Format v0.2 specification. Denno Watch では本ナレッジベースの参照版を `ad30107c31c06aec8a7d5636e0d1058118604e6f` に固定している。
+[^okf-v03]: Open Knowledge Format v0.2 specification. Denno Watch では本ナレッジベースの参照版を `ad30107c31c06aec8a7d5636e0d1058118604e6f` に固定している。

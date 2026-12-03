@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: スカラコミュニケーションズ / i-ask — 管理サイト不正ログイン・不正プログラム設置／最大5社・713,126件の問い合わせ情報
 description: FAQシステムi-askの管理サイトへ不正ログインされ、同一サーバー上の最大5社の環境へ波及し、最大713,126件の問い合わせ情報が取得された可能性がある供給者側インシデント。
 resource: https://scala-com.jp/news/2026/10-1/
-tags: [japan, saas, faq, supply-chain, credential-abuse, malware, personal-data, shared-hosting, 2026]
+tags: [japan, saas, faq, supply-chain, credential-abuse, malware, personal-data, shared-hosting, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

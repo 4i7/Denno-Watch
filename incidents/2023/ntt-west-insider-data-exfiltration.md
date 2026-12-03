@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: NTT西日本グループ — 約10年に及ぶ内部者による顧客情報不正持ち出し
 description: NTTビジネスソリューションズの元派遣社員が管理者アカウントを悪用し、約928万件・69クライアントの情報を長期間持ち出した事案。2023年の初動調査失敗と2026年まで続く再発防止追跡を含む。
 resource: https://www.ntt-west.co.jp/news/2402/pdf/240229a_1.pdf
-tags: [japan, telecom, insider-threat, privileged-access, investigation-failure, governance, 2023]
+tags: [japan, telecom, insider-threat, privileged-access, investigation-failure, governance, "2023"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

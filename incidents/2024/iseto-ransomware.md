@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: イセトー — 2024年ランサムウェア、VPN侵入と受託データ管理不備、認証・経営体制への長期影響
 resource: https://www.iseto.co.jp/news/news_202410.html
-tags: [japan, bpo, ransomware, vpn, data-retention, iso27001, iso27017, privacy-mark, governance, supply-chain, 2024]
+tags: [japan, bpo, ransomware, vpn, data-retention, iso27001, iso27017, privacy-mark, governance, supply-chain, "2024"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

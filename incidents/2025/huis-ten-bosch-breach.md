@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: ハウステンボス — 2025年リモートアクセス経由の侵害、暗号化と約154万人規模の個人情報影響可能性
 resource: https://www.huistenbosch.co.jp/htb-news/490
-tags: [japan, tourism, remote-access, encryption, personal-data, bcp, 2025]
+tags: [japan, tourism, remote-access, encryption, personal-data, bcp, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

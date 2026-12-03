@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "JERA — 428件の情報流出・電力供給影響なし"
 description: "428件外部流出確認、発電所運転・電力供給影響なし"
 resource: https://www.jera.co.jp/news/notice/20261129_2615
-tags: [japan, 2026, unauthorized-access]
+tags: [japan, "2026", unauthorized-access]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

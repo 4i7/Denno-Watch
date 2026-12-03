@@ -2,7 +2,7 @@
 type: Analysis Log
 title: OT・重要インフラの安全・復旧リスク — IT事故とは異なる評価軸を追加する
 description: 物理プロセスへ影響するOT・重要インフラについて、安全、操業、遠隔アクセス、構成バックアップ、縮退運転、相互依存、復旧検証の観点を整理する。
-tags: [analysis, ot, critical-infrastructure, safety, recovery, resilience, 2026]
+tags: [analysis, ot, critical-infrastructure, safety, recovery, resilience, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

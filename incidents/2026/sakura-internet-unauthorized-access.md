@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: さくらインターネット — レンタルサーバー・販売管理システムへの不正アクセス
 description: 2026年8月に検知され、過去の販売管理システム侵害も判明した不正アクセスとマルウェア事案の調査記録。
 resource: https://www.sakura.ad.jp/corporate/information/newsreleases/2026/09/10/1968225692/
-tags: [japan, cloud, hosting, unauthorized-access, malware, credentials, personal-data, 2026]
+tags: [japan, cloud, hosting, unauthorized-access, malware, credentials, personal-data, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }
 incident:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 株式会社イノベーション — GitHub認証情報悪用とリポジトリ内個人情報流出
 description: GitHubアクセストークン管理不備とリポジトリへの個人情報保存が組み合わさり、62,689名分の情報漏えいにつながった事案。
 resource: https://www.innovation.co.jp/2026/08/github%E3%81%B8%E3%81%AE%E4%B8%8D%E6%AD%A3%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E8%A9%B3%E7%B4%B0%E8%AA%BF%E6%9F%BB%E3%81%AE%E5%AE%8C%E4%BA%86%E3%81%8A%E3%82%88/
-tags: [japan, github, source-code, credentials, personal-data, secret-management, 2026]
+tags: [japan, github, source-code, credentials, personal-data, secret-management, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T13:11:00Z }
 incident:

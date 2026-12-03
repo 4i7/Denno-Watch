@@ -3,7 +3,7 @@ type: Analysis
 title: 2026年10月8日 国内侵害多発の公的注意喚起と攻撃面の証拠境界
 description: 国内の不正アクセス増加に関する公的注意喚起と、実際の事故事実を紐付ける際の証拠境界。
 resource: https://www.jpcert.or.jp/at/2026/at260030.html
-tags: [japan, jpcert, ppc, api-security, metabase, vulnerability, 2026]
+tags: [japan, jpcert, ppc, api-security, metabase, vulnerability, "2026"]
 status: draft
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }
 sources:

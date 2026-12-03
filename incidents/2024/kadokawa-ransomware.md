@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: KADOKAWA / ドワンゴ — 2024年ランサムウェア攻撃と大規模事業停止
 description: 2024年6月8日にグループデータセンターがランサムウェアを含む攻撃を受け、ニコニコ、社内業務、出版等へ波及。情報漏えいと財務影響まで追跡する。
 resource: https://group.kadokawa.co.jp/system_failure/
-tags: [japan, media, ransomware, private-cloud, outage, data-leak, financial-impact, 2024]
+tags: [japan, media, ransomware, private-cloud, outage, data-leak, financial-impact, "2024"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

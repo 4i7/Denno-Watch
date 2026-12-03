@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 日本経済新聞社 Workspace — Google Workspace不正ログイン／1646人に漏えい疑い
 description: Google Workspace不正ログイン／1646人に漏えい疑い
 resource: https://www.nikkei.co.jp/nikkeiinfo/news/information/1547.html
-tags: [japan, 2026, google-workspace, cloud-identity, personal-data]
+tags: [japan, "2026", google-workspace, cloud-identity, personal-data]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }

@@ -2,7 +2,7 @@
 type: Analysis Log
 title: デジタル証拠の保全と因果関係の確度 — 「確認済み」の根拠を事故調査の証拠へ戻す
 description: ログ、端末、クラウド、SaaS、ネットワーク、バックアップ等の証拠源、保全、時刻、原本性、管理履歴と、侵入経路・原因・影響範囲の確度を分けて記録するための枠組み。
-tags: [analysis, forensics, evidence, provenance, causal-confidence, incident-response, 2026]
+tags: [analysis, forensics, evidence, provenance, causal-confidence, incident-response, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T21:55:00+09:00 }
 sources:

@@ -2,7 +2,7 @@
 type: Analysis Log
 title: 第三者・認証・集中リスク — 委託先、SaaS、共有基盤から被害が拡大する条件
 description: 国内事例と海外比較ケースから、委託先、SaaS、認証情報、共有基盤、データ集中、復旧依存がどのように単一事故を複数組織へ波及させるかを整理する。
-tags: [analysis, third-party, identity, concentration-risk, supply-chain, saas, 2026]
+tags: [analysis, third-party, identity, concentration-risk, supply-chain, saas, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }
 sources:

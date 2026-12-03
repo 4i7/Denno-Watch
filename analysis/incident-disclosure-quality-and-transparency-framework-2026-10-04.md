@@ -2,7 +2,7 @@
 type: Analysis Log
 title: インシデント公表の品質・透明性 — 速さだけでなく訂正可能性と行動可能性を評価する
 description: サイバー事故の公表を、初報速度、未確定事項、件数単位、訂正履歴、復旧状態、本人行動、規制・市場開示、長期追補などの観点から評価するための枠組み。
-tags: [analysis, disclosure, transparency, communication, incident-response, 2026]
+tags: [analysis, disclosure, transparency, communication, incident-response, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

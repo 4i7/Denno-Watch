@@ -2,7 +2,7 @@
 type: Analysis Log
 title: 再発防止策の実効性と再発追跡 — 「対策予定」を長期的な証拠へ変える
 description: 事故後に公表された再発防止策を、予定、実装、検証、定着、再発の状態へ分解し、同一組織・同一共有基盤を数年単位で追跡するための枠組み。
-tags: [analysis, remediation, recurrence, longitudinal, controls, lessons-learned, 2026]
+tags: [analysis, remediation, recurrence, longitudinal, controls, lessons-learned, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T21:45:00+09:00 }
 sources:

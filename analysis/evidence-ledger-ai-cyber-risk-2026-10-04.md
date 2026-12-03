@@ -2,7 +2,7 @@
 type: Evidence Ledger
 title: AI時代の企業サイバーリスク — 根拠資料台帳
 summary: エグゼクティブレポートと業種別最大被害マトリクスで用いる主要主張を、一次情報を優先して根拠、限界、観測状態とともに追跡する。
-tags: [evidence, provenance, ai, cyber-risk, japan, identity, resilience, 2026]
+tags: [evidence, provenance, ai, cyber-risk, japan, identity, resilience, "2026"]
 status: draft
 stale_after: 2027-01-01T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T10:10:00+09:00 }

@@ -2,7 +2,7 @@
 type: Analysis Log
 title: 2026年 日本の重大サイバーインシデント — 攻撃パターン、現実的対抗策、防衛予算モデル
 description: Denno Watchの42件の事例集を横断し、観測された攻撃パターンを現実的な予防・検知・復旧統制、最大想定損失帯、リスク調整後のセキュリティ予算帯へ対応付ける分析。
-tags: [analysis, japan, cybersecurity, controls, risk, budget, resilience, 2026]
+tags: [analysis, japan, cybersecurity, controls, risk, budget, resilience, "2026"]
 status: draft
 stale_after: 2027-01-01T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T08:43:00+09:00 }
@@ -12,7 +12,7 @@ sources:
     title: Denno Watch 2026 インシデント事例集
     author: project:Denno-Watch
   - id: denno-audit
-    resource: ../methodology/corpus-audit-2026-10-04.md
+    resource: /internal/audit/corpus-audit-2026-10-04.md
     title: 2026年重大インシデント事例集監査 — 2026-10-04
     author: project:Denno-Watch
   - id: verizon-dbir-2026

@@ -35,6 +35,8 @@ class ReaderTests(unittest.TestCase):
 ## 日本語 の目次
 
 [隣の事例](../incidents/2026/b.md#事例)
+[ルート指定](/incidents/2026/b.md)
+[ディレクトリ](/incidents/2026/)
 [同じリポジトリ](https://github.com/4i7/Denno-Watch/blob/main/incidents/2026/b.md)
 [一次資料](https://example.org/report)
 <script>alert(1)</script>
@@ -51,10 +53,11 @@ example: value
 
 [^source]: https://example.org/source
 """
-        parsed = Page(render_page(path, raw, {path, "incidents/2026/b.md", "index.md"}))
+        parsed = Page(render_page(path, raw, {path, "incidents/2026/b.md", "incidents/2026/index.md", "index.md"}))
         self.assertIn("../incidents/2026/b.html#%E4%BA%8B%E4%BE%8B", parsed.links)
         self.assertIn("../incidents/2026/b.html", parsed.links)
         self.assertIn("https://example.org/report", parsed.links)
+        self.assertIn("../incidents/2026/index.html", parsed.links)
         self.assertIn("https://example.org/source", parsed.links)
         self.assertIn("日本語-の目次", parsed.ids)
         self.assertIn("table", parsed.tags)

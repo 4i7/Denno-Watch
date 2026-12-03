@@ -13,6 +13,7 @@ from urllib.parse import quote, unquote, urlsplit
 import mistune
 
 from build_site_catalog import ROOT, SCAN_DIRS, parse_front_matter, reader_path
+from okf import is_concept, lifecycle, trust_tier, stale_value, local_target, source_entries
 from build_monitoring import MONITOR, derive, markdown as monitoring_markdown, JST
 from knowledge_review import REVIEW, public_paths, derive as derive_reviews, markdown as review_markdown
 from datetime import datetime
@@ -65,7 +66,9 @@ class ReaderRenderer(mistune.HTMLRenderer):
                     target = raw_path[len(prefix):]
                     break
         elif not parts.scheme and not parts.netloc and raw_path:
-            target = posixpath.normpath(posixpath.join(posixpath.dirname(self.path), raw_path))
+            target = local_target(self.path, url)
+        if target is not None and target not in self.paths and target.rstrip("/") + "/index.md" in self.paths:
+            target = target.rstrip("/") + "/index.md"
         if target in self.paths:
             result = relative_url(self.path, page_url(target))
             if parts.fragment:
@@ -73,9 +76,11 @@ class ReaderRenderer(mistune.HTMLRenderer):
             return result
         if target is not None and not target.startswith(("../", "/")):
             if target.lower().endswith(".md"):
-                raise ValueError(f"{self.path}: missing Markdown target {target}")
+                return f"{REPO}/blob/main/{quote(target, safe='/')}"
             if not parts.scheme and not parts.netloc:
                 return f"{REPO}/blob/main/{quote(target, safe='/')}" + (f"#{parts.fragment}" if parts.fragment else "")
+        if not parts.scheme and not parts.netloc and raw_path and target is None:
+            return "#article-body"  # external local path is not a readable bundle resource
         return url
 
     def link(self, text: str, url: str, title: str | None = None) -> str:
@@ -155,8 +160,31 @@ def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False
     for key, name in (("latest_public_update", "最新公表日"), ("public_record_checked_at", "一次資料の最終確認")):
         if key in incident:
             facts.append(f"<span>{name}: {esc(incident[key])}</span>")
-    if meta.get("status"):
-        facts.append(f'<span>文書状態: {esc(meta["status"])}</span>')
+    provenance = ""
+    if is_concept(path, meta):
+        facts.append(f'<span>文書状態: {esc(lifecycle(meta))}</span>')
+        trust = {"unverified": "未検証", "machine-confirmed": "機械確認", "human-reviewed": "人間による確認"}[trust_tier(meta)]
+        facts.append(f'<span>OKF信頼区分: {esc(trust)}</span>')
+        stale, malformed = stale_value(meta)
+        if stale is not None:
+            facts.append(f'<span data-okf-stale="{esc(stale)}" data-okf-malformed="{str(malformed).lower()}">OKF再確認期限: {esc(stale)}' + ("（不正な日時）" if malformed else "") + "</span>")
+        else:
+            facts.append("<span>OKF再確認期限: 未設定</span>")
+        if lifecycle(meta) == "deprecated" and isinstance(meta.get("superseded_by"), str):
+            target = local_target(path, meta["superseded_by"])
+            if target in paths:
+                facts.append(f'<span><a href="{esc(renderer.resolve(meta["superseded_by"]))}">後継文書</a></span>')
+        sources = []
+        for entry in source_entries(meta):
+            resource = entry["resource"]
+            href = renderer.resolve(resource) if local_target(path, resource) in paths else resource if urlsplit(resource).scheme in {"http", "https"} else None
+            label = esc(entry.get("title") or resource)
+            link = f'<a href="{esc(href)}">{label}</a>' if href else label + " — " + esc(resource)
+            author = f' / {esc(entry["author"])}' if entry.get("author") else ""
+            sid = f'[{esc(entry["id"])}] ' if entry.get("id") else ""
+            sources.append(f"<li>{sid}{link}{author}</li>")
+        if sources:
+            provenance = '<details><summary>OKF出典・来歴</summary><ul>' + "".join(sources) + "</ul></details>"
     review_html = ""
     review_script = relative_url(path, "review.js")
     if review is not None:
@@ -197,7 +225,7 @@ def render_page(path: str, raw: str, paths: set[str], *, generated: bool = False
 <header class="read-header"><p class="eyebrow">{esc(label)}</p><h1>{esc(title)}</h1>
 <p>{esc(description)}</p><div class="read-meta">{''.join(facts)}</div></header>
 {review_html}
-<div class="read-layout"><article class="read-content" id="article-body">{content}{raw_details}</article>
+<div class="read-layout"><article class="read-content" id="article-body">{content}{provenance}{raw_details}</article>
 <aside class="read-toc" aria-label="文書内の目次"><h2>このページの目次</h2><ul>{toc}</ul></aside></div>
 <nav class="read-footer" aria-label="文書の移動"><a href="{esc(root)}#browser-title">ナレッジ検索へ</a><a href="{esc(index)}">全体索引</a><a href="{esc(library)}">全資料一覧</a>{source_link}</nav>
 </main><script src="{esc(theme)}" defer></script><script src="{esc(review_script)}" defer></script></body></html>

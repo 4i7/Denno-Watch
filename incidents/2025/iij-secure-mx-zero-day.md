@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: IIJセキュアMXサービス — 2024〜2025年未公知脆弱性悪用と通信の秘密の漏えい
 description: 2024年8月3日以降の不正アクセスが2025年4月に発覚。未公知脆弱性の悪用、長期潜伏、認証情報・メール情報の漏えい、総務省行政指導まで追跡する。
 resource: https://www.iij.ad.jp/news/pressrelease/2025/0422-2.html
-tags: [japan, cloud, email-security, zero-day, vulnerability, credential-exposure, regulatory, 2025]
+tags: [japan, cloud, email-security, zero-day, vulnerability, credential-exposure, regulatory, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "ZOZO — 開発・本番・検証環境の横断侵害"
 description: "本番1人確認、開発最大約594万人・画像最大約45.6万人・WEAR最大2,020人可能性"
 resource: https://corp.zozo.com/information/20261127-029115/
-tags: [japan, 2026, unauthorized-access]
+tags: [japan, "2026", unauthorized-access]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

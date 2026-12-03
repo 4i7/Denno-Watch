@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ２りんかんイエローハット — API悪用による317万9454名分の会員情報漏えい
 description: 2026年4月に検知された２りんかん会員専用サーバーへの不正アクセスと、最終調査で3,179,454名分の会員データ取得が確認された事案を追跡する記録。
 resource: https://www.yellowhat.jp/information/2rinnkan/202606.html
-tags: [japan, retail, automotive, unauthorized-access, api, personal-data, credentials, 2026]
+tags: [japan, retail, automotive, unauthorized-access, api, personal-data, credentials, "2026"]
 status: stable
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:30:00Z }
 incident:

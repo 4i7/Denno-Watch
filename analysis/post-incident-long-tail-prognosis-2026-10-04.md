@@ -2,7 +2,7 @@
 type: Analysis Log
 title: インシデント後の長期予後 — 技術復旧後に残る本人保護、規制、訴訟、保険、信用、技術負債
 description: サービス再開後も継続するサイバーインシデントの長期影響を、本人保護、規制、契約、訴訟、保険、下流影響、信用、技術是正の観点から追跡する知識基盤。
-tags: [analysis, prognosis, regulation, litigation, identity, recovery, 2026]
+tags: [analysis, prognosis, regulation, litigation, identity, recovery, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }
 sources:

@@ -2,7 +2,7 @@
 type: Analysis Log
 title: サイバーインシデントのライフサイクルと復旧判定 — 発生前条件から長期予後まで
 description: Denno Watchの個別事例を、侵入前条件、初期侵入、拡大、目的達成、検知、封じ込め、根絶、技術復旧、業務復旧、影響確定、通知、長期予後まで一貫して比較するための横断知識基盤。
-tags: [analysis, incident-response, recovery, prognosis, resilience, 2026]
+tags: [analysis, incident-response, recovery, prognosis, resilience, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }
 sources:

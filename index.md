@@ -1,7 +1,9 @@
 ---
-okf_version: "0.2"
-okf_spec_revision: "ad30107c31c06aec8a7d5636e0d1058118604e6f"
-okf_spec_resource: "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md"
+okf_version: "0.3"
+title: Denno Watch
+description: 日本の重大サイバーインシデントと公開根拠に基づく防御知見・生活者の判断支援を収録するナレッジベース。
+okf_spec_revision: "527e81aff55992be21507e97004286789126f88c"
+okf_spec_resource: "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md"
 ---
 
 # Denno Watch

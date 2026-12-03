@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: Change Healthcare — 認証情報悪用から全米医療決済へ波及した2024年ランサムウェア
 summary: 2024年2月、窃取済み認証情報とMFA未適用のリモートアクセスを起点としてChange Healthcareが侵害され、医療請求・決済基盤が大規模停止した。影響人数、事業影響、財務負担がその後1年以上にわたり更新された長期予後の比較ケース。
 resource: https://www.sec.gov/Archives/edgar/data/731766/000073176625000063/unh-20241231.htm
-tags: [international, united-states, healthcare, ransomware, identity, concentration-risk, long-tail, 2024]
+tags: [international, united-states, healthcare, ransomware, identity, concentration-risk, long-tail, "2024"]
 status: draft
 stale_after: 2027-01-04T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }

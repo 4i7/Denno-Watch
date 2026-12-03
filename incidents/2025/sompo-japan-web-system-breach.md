@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: 損保ジャパン — 2025年Webサブシステム侵害、大規模保険データ影響と金融庁報告徴求
 resource: https://www.sompo-japan.co.jp/announce/2025/202504_01/
-tags: [japan, insurance, unauthorized-access, web-system, financial-regulation, zero-trust, soc, 2025]
+tags: [japan, insurance, unauthorized-access, web-system, financial-regulation, zero-trust, soc, "2025"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 incident:

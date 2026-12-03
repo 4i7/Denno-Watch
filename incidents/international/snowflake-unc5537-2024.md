@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: Snowflake顧客アカウント侵害 — 窃取認証情報とMFA未適用が多数組織へ波及した2024年キャンペーン
 summary: 2024年、UNC5537が過去に窃取された顧客側認証情報を使って複数のSnowflake顧客インスタンスへ侵入し、データ窃取と恐喝を行った。提供基盤自体の侵害が確認されないまま、共有責任、委託先端末、長寿命資格情報、集中SaaSの法的・評判リスクが顕在化した比較ケース。
 resource: https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
-tags: [international, global, saas, credential-theft, infostealer, identity, shared-responsibility, 2024]
+tags: [international, global, saas, credential-theft, infostealer, identity, shared-responsibility, "2024"]
 status: draft
 stale_after: 2027-01-04T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T13:08:00+09:00 }

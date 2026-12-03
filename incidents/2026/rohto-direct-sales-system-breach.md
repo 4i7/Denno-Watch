@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: ロート製薬 — 通信販売関連システムへの不正アクセスと顧客データ取得可能性
 description: 2026年9月に通信販売関連システムで確認された不正アクセス、コールセンター音声・顧客管理情報の取得可能性、封じ込めと継続調査を記録する。
 resource: https://www.rohto.co.jp/news/whatsnew/2026/0915_01
-tags: [japan, healthcare, ecommerce, unauthorized-access, customer-data, call-recordings, 2026]
+tags: [japan, healthcare, ecommerce, unauthorized-access, customer-data, call-recordings, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

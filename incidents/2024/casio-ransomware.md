@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: カシオ計算機 — 2024年ランサムウェア攻撃とグローバルネットワーク統制の不備
 description: 2024年10月5日に海外から侵入され、ランサムウェアでシステムが使用不能となり社内文書・個人情報が流出。事故前に公表していた標的型メール訓練、不審通信監視、ゼロトラスト、ISO 27001等と、事故後に判明した海外拠点を含む統制上の不足を比較する。
 resource: https://www.casio.co.jp/release/2025/0107-incident/
-tags: [japan, electronics, ransomware, phishing, global-network, zero-trust, iso27001, data-exfiltration, 2024]
+tags: [japan, electronics, ransomware, phishing, global-network, zero-trust, iso27001, data-exfiltration, "2024"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T08:17:31+09:00 }
 incident:

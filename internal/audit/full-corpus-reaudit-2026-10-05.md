@@ -3,7 +3,7 @@ type: Corpus Audit
 title: Denno Watch 全収録事例再調査 — 2026-10-05
 resource: https://github.com/4i7/Denno-Watch
 status: draft
-tags: [audit, japan, cybersecurity, incidents, historical-corpus, local-llm, 2023, 2024, 2025, 2026]
+tags: [audit, japan, cybersecurity, incidents, historical-corpus, local-llm, "2023", "2024", "2025", "2026"]
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T09:34:00+09:00 }
 ---
 

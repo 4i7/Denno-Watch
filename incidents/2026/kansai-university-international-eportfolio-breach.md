@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 関西国際大学 — eポートフォリオ外部取得／個人識別情報は調査中
 description: eポートフォリオ外部取得／個人識別情報は調査中
 resource: https://www.kuins.ac.jp/news/2026/10/post_1450.html
-tags: [japan, 2026, university, education, exfiltration, outage]
+tags: [japan, "2026", university, education, exfiltration, outage]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }

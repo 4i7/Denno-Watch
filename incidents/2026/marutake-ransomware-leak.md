@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: マルタケ — 医薬品卸システムのランサムウェア被害・情報持ち出しとリークサイト掲載
 description: 2026年4月27日の障害からランサムウェア確定、サーバー情報の暗号化・持ち出し・リークサイト掲載、仮サーバーによる医薬品安定供給継続までを追跡する記録。
 resource: https://www.kk-marutake.co.jp/2026/06/24/6737
-tags: [japan, pharmaceuticals, wholesale, ransomware, data-exfiltration, leak-site, business-continuity, 2026]
+tags: [japan, pharmaceuticals, wholesale, ransomware, data-exfiltration, leak-site, business-continuity, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T06:23:00+09:00 }
 incident:

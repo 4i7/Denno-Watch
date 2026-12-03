@@ -2,7 +2,7 @@
 type: Corpus Audit
 title: Denno-Watch 2026-10-08 即時更新・既存状態差分の監査
 resource: https://github.com/4i7/Denno-Watch
-tags: [japan, status-delta, audit, 2026]
+tags: [japan, status-delta, audit, "2026"]
 status: draft
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }
 ---

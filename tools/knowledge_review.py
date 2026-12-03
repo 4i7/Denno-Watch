@@ -35,13 +35,14 @@ def public_paths(root: Path) -> set[str]:
     paths = {p.relative_to(root).as_posix() for p in root.glob("*.md") if p.is_file()}
     for name in PUBLIC_DIRS:
         paths.update(p.relative_to(root).as_posix() for p in (root / name).rglob("*.md") if p.is_file())
-    return paths
+    return {p for p in paths if not any(part.startswith(".") for part in p.split("/"))
+            and (root / p).resolve().is_relative_to(root.resolve())}
 
 
 def scope_for(path: str) -> str:
     if path.startswith("internal/audit/"):
         return "historical_record"
-    if (Path(path).name == "index.md" or path in {"README.md", "AGENTS.md", "methodology/knowledge-review-standard.md"}
+    if (Path(path).name in {"index.md", "log.md"} or path in {"README.md", "AGENTS.md", "methodology/knowledge-review-standard.md"}
             or path.startswith("internal/design/")):
         return "navigation"
     return "current_knowledge"

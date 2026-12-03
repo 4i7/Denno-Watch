@@ -2,7 +2,7 @@
 type: Analysis
 title: Denno Watch 知識基盤マップ — 事故発生から長期予後まで何をどこで調べるか
 description: 個別インシデント、横断分析、方法論、海外比較ケースを、事故の時間軸と調査目的から辿るための案内。
-tags: [analysis, knowledge-map, incident-response, resilience, evidence, 2026]
+tags: [analysis, knowledge-map, incident-response, resilience, evidence, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T14:22:00+09:00 }
 ---

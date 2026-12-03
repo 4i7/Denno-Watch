@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 大阪公立大学 — ランサムウェア攻撃疑い／約500台停止・13万人超の個人情報に漏えい可能性
 description: 大阪公立大学の基盤システムで大規模障害が発生し、約500台のサーバー停止と全学休講に発展。大学はランサムウェア攻撃の可能性が高いと説明し、13万人超の個人情報流出可能性を調査している事案。
 resource: https://e.omu.ac.jp/announce/?p=6
-tags: [japan, education, university, ransomware, outage, personal-data, integrity, 2026]
+tags: [japan, education, university, ransomware, outage, personal-data, integrity, "2026"]
 status: draft
 stale_after: 2026-10-09T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

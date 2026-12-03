@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: HOYA — 2024年サイバー攻撃・システム障害と個人データ流出
 description: 2024年3月30日に発生したサイバー攻撃で複数事業のシステムが停止し、後日医療・採用・取引先・従業員等の個人データ外部流出を確認した事案。
 resource: https://www.hoya.com/news/%E3%82%B5%E3%82%A4%E3%83%90%E3%83%BC%E6%94%BB%E6%92%83%E3%81%AB%E3%82%88%E3%82%8B%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%81%AE%E5%A4%96%E9%83%A8%E6%B5%81%E5%87%BA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/
-tags: [japan, manufacturing, healthcare, cyberattack, outage, personal-data, 2024]
+tags: [japan, manufacturing, healthcare, cyberattack, outage, personal-data, "2024"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-05T07:08:00+09:00 }
 incident:

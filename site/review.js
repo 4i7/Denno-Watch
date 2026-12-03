@@ -20,6 +20,11 @@
     element.textContent = "全 " + data.total + " 文書 ／ " + Object.keys(labels).filter(k => counts[k]).map(k => labels[k] + " " + counts[k] + "件").join(" ／ ");
   }
   function refresh() {
+    document.querySelectorAll("[data-okf-stale]").forEach(el => {
+      const value = el.dataset.okfStale;
+      const invalid = el.dataset.okfMalformed === "true" || !Number.isFinite(Date.parse(value));
+      el.textContent = "OKF再確認期限: " + value + (invalid ? "（不正な日時・鮮度不明）" : Date.now() >= Date.parse(value) ? "（期限到来）" : "");
+    });
     document.querySelectorAll(".review-panel [data-review-state]").forEach(el => {
       el.textContent = label(el.dataset.reviewState, el.dataset.reviewExpires);
     });

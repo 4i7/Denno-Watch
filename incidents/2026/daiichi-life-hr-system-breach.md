@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 第一生命グループ — 共通人事システムへの不正アクセスと現・元従業員約12万人の情報流出可能性
 description: 2026年9月24日に検知された共通人事システムへの第三者不正アクセスと、1967年以降の元従業員を含む長期保有人事データの潜在影響を追跡する記録。
 resource: https://www.dai-ichi-life.co.jp/information/pdf/index_192.pdf
-tags: [japan, insurance, hr, unauthorized-access, employee-data, data-retention, 2026]
+tags: [japan, insurance, hr, unauthorized-access, employee-data, data-retention, "2026"]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T05:25:00+09:00 }

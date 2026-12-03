@@ -2,7 +2,7 @@
 type: Cybersecurity Incident
 title: "くふう まちトークβ版 — メールアドレス流出確認・サービス停止"
 resource: https://kufu.co.jp/2026/10/05/kufu-announce/
-tags: [japan, 2026, community, data-breach, service-suspension]
+tags: [japan, "2026", community, data-breach, service-suspension]
 status: draft
 stale_after: 2026-10-12T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T06:48:28.488+00:00 }

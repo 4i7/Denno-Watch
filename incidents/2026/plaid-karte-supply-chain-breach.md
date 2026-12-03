@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "プレイド／KARTE — 連携資格情報・顧客データの波及"
 description: "連携認証情報754社、顧客データ570社等、キャッシュ最大409社"
 resource: https://plaid.co.jp/news/20261120/
-tags: [japan, 2026, unauthorized-access]
+tags: [japan, "2026", unauthorized-access]
 status: draft
 generated: { by: openai/gpt-6.2, at: 2026-12-01T15:06:00+09:00 }
 incident:

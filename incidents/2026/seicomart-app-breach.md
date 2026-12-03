@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: セイコーマート — アプリ経由の不正アクセスと57万2022人分の会員情報閲覧
 description: 2026年9月にセイコーマートアプリを経由して発生した不正アクセス、572,022人分の会員情報閲覧、会員系Web機能の停止と段階復旧を追跡する記録。
 resource: https://online.seicomart.co.jp/delivery/cms/preview.php?disp_flg=pc&pre_no=121
-tags: [japan, retail, mobile-app, unauthorized-access, personal-data, availability, 2026]
+tags: [japan, retail, mobile-app, unauthorized-access, personal-data, availability, "2026"]
 status: draft
 stale_after: 2026-10-14T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:49:29Z }

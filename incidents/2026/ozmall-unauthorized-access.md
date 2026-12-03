@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: OZmall / スターツ出版 — 不正アクセスと最大44万2779名分の個人情報閲覧可能性
 description: 2026年9月のOZmall不正アクセスについて、初報最大447,610名から第2報442,779名への訂正、退会者を含む影響範囲、封じ込め・サービス再開・再発防止を追跡する記録。
 resource: https://starts-pub.jp/info20261001
-tags: [japan, media, reservation-service, unauthorized-access, personal-data, data-minimization, 2026]
+tags: [japan, media, reservation-service, unauthorized-access, personal-data, data-minimization, "2026"]
 status: draft
 stale_after: 2026-10-15T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:54:53Z }

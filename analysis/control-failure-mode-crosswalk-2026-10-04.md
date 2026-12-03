@@ -2,7 +2,7 @@
 type: Analysis Log
 title: 失敗モードと防御統制の対応表 — 個別事故を再発防止策へ接続する
 description: 国内事例で観測される侵入・拡大・復旧失敗の型を、NIST CSF 2.0、NIST SP 800-61r3、CISA CPG、経済産業省・金融庁の公開指針へ対応付ける。
-tags: [analysis, controls, failure-modes, defense, nist-csf, incident-response, 2026]
+tags: [analysis, controls, failure-modes, defense, nist-csf, incident-response, "2026"]
 status: draft
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-04T20:57:00+09:00 }
 sources:

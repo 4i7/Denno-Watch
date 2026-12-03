@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: "Commune / Commune for Work — 約30.7万人の会員データ流出と144アカウントの仮パスワード変更"
 description: "コミュニティ運営SaaSを通じた複数顧客会員への流出。会員約30.7万人分の情報と144アカウントの非本人操作の仮パスワード変更を確認。"
 resource: https://communeinc.com/ja/news/2026oct09
-tags: [japan, 2026, community, SaaS, supply-chain, integrity, personal-data, multi-tenant]
+tags: [japan, "2026", community, SaaS, supply-chain, integrity, personal-data, multi-tenant]
 status: draft
 stale_after: 2026-10-27T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-23T09:44:16.131+00:00 }

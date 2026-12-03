@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: 日本原子力研究開発機構 — JRR-3研究支援サイト／175人の身分証・健診情報流出
 description: JRR-3研究支援サイト／175人の身分証・健診情報流出
 resource: https://www.jaea.go.jp/02/press2026/p26100105/
-tags: [japan, 2026, research, identity-documents, health-data, confirmed-exfiltration]
+tags: [japan, "2026", research, identity-documents, health-data, confirmed-exfiltration]
 status: draft
 stale_after: 2026-10-11T00:00:00+09:00
 generated: { by: openai/gpt-6, at: 2026-10-08T14:54:00+09:00 }

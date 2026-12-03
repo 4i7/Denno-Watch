@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: MrMax — アプリ・オンラインストア侵害／最大1,735,154人の会員情報流出
 description: MrMaxアプリとオンラインストアを構成するソフトウェアの機能が不正利用され、最大1,735,154人の会員情報の一部が外部へ流出した事案。
 resource: https://www.mrmax.co.jp/info/incident_20261006/
-tags: [japan, retail, mobile-app, ecommerce, unauthorized-access, personal-data, 2026]
+tags: [japan, retail, mobile-app, ecommerce, unauthorized-access, personal-data, "2026"]
 status: draft
 stale_after: 2026-10-10T00:00:00+09:00
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-07T08:39:00+09:00 }

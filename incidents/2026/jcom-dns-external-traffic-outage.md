@@ -3,7 +3,7 @@ type: Cybersecurity Incident
 title: JCOM — 外部からの大量アクセスによるDNS高負荷と最大約408万世帯への通信障害
 description: 2026年9月23日に約9時間発生したJ:COMの広域インターネット障害を、外部大量アクセス・DNS高負荷・最大約408万加入世帯への影響という観点から追跡する記録。
 resource: https://newsreleases.jcom.co.jp/news/20260924_22551.html
-tags: [japan, telecom, availability, dns, traffic-surge, outage, resilience, 2026]
+tags: [japan, telecom, availability, dns, traffic-surge, outage, resilience, "2026"]
 status: stable
 generated: { by: openai/gpt-5.6-sol, at: 2026-10-03T19:45:00Z }
 incident:
