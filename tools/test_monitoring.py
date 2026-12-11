@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 from build_site_catalog import ROOT
-from build_monitoring import derive, load_events, POLICY, EVENTS, JST
+from build_monitoring import derive, load_events, markdown, POLICY, EVENTS, JST
 from datetime import datetime
 
 
@@ -52,6 +52,14 @@ class MonitoringTests(unittest.TestCase):
             (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
             r = derive(root, date(2026, 12, 1))["incidents"][0]
             self.assertEqual((r["latest_result"], r["freshness"], r["action"]), ("partial", "not_due", "retry_evidence"))
+            self.assertIn("一次資料を再取得", markdown(derive(root, date(2026, 12, 1))))
+            # Even an incomplete attempt cannot appear before its recorded date (JST).
+            e["recorded_at"] = "2026-12-01T15:00:00Z"
+            (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "recorded after as-of date"):
+                derive(root, date(2026, 12, 1))
+            self.assertEqual(derive(root, date(2026, 12, 2))["incidents"][0]["action"], "retry_evidence")
+            e["recorded_at"] = "2026-12-01T12:00:00+09:00"
             e["checked_at"] = e["recorded_at"]
             (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
             with self.assertRaises(ValueError):
@@ -67,6 +75,18 @@ class MonitoringTests(unittest.TestCase):
             (root / EVENTS).write_text(json.dumps(e), encoding="utf-8")
             r = derive(root, date(2026, 12, 1))["incidents"][0]
             self.assertEqual((r["latest_result"], r["freshness"]), ("no_material_change", "not_due"))
+            # A newer recording must not silently rewind the previous confirmed instant,
+            # even when an incomplete attempt lies between them. Compare instants, not strings.
+            middle = dict(e, result="partial", checked_at=None, recorded_at="2026-12-01T13:00:00+09:00")
+            latest = dict(e, checked_at="2026-12-01T02:59:59Z", recorded_at="2026-12-01T14:00:00+09:00")
+            def ledger():
+                return "\n".join(map(json.dumps, (e, middle, latest)))
+            (root / EVENTS).write_text(ledger(), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "moves backwards"):
+                load_events(root, {p})
+            latest["checked_at"] = "2026-12-01T03:00:00Z"
+            (root / EVENTS).write_text(ledger(), encoding="utf-8")
+            self.assertEqual(len(load_events(root, {p})[p]), 3)
             policy["migration"]["legacy_paths"] = []
             (root / POLICY).write_text(json.dumps(policy), encoding="utf-8")
             (root / p).write_text(original, encoding="utf-8")
