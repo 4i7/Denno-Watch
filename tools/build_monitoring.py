@@ -25,6 +25,8 @@ RESULT_LABELS = {
     "candidate_pending": "続報候補・未検証", "legacy_check": "従来の確認日あり・結果内訳なし",
     "no_recorded_check": "確認日記録なし",
 }
+ACTION_LABELS = {"retry_evidence": "一次資料を再取得", "review": "一次資料を再確認",
+                 "triage": "優先度を分類", "scheduled": "次回期限を待つ"}
 FRESHNESS_LABELS = {"due": "確認期限到来", "not_due": "次回確認期限前",
                     "missing": "確認日未記録", "triage": "分類要確認"}
 
@@ -45,6 +47,7 @@ def check_date(value: str | None) -> date | None:
 def load_events(root: Path, paths: set[str]) -> dict[str, list[dict]]:
     events: dict[str, list[dict]] = {}
     seen = set()
+    last_confirmed = {}
     for line in (root / EVENTS).read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -62,6 +65,10 @@ def load_events(root: Path, paths: set[str]) -> dict[str, list[dict]]:
         if result in COMPLETE:
             if not sources or not event.get("checked_at") or timestamp(event["checked_at"]) > recorded:
                 raise ValueError(f"completed event lacks valid primary check: {path}")
+            confirmed = timestamp(event["checked_at"])
+            if path in last_confirmed and confirmed < last_confirmed[path]:
+                raise ValueError(f"confirmed check moves backwards: {path}")
+            last_confirmed[path] = confirmed
         elif event.get("checked_at") is not None:
             raise ValueError(f"incomplete event cannot advance confirmed check: {path}")
         key = (path, event["recorded_at"], result)
@@ -118,6 +125,8 @@ def derive(root: Path, as_of: date) -> dict:
         checked_day = check_date(checked)
         history = events.get(path, [])
         last = history[-1] if history else None
+        if last and check_date(last["recorded_at"]) > as_of:
+            raise ValueError(f"monitoring event recorded after as-of date: {path}")
         complete = [e for e in history if e["result"] in COMPLETE]
         if complete and (not checked or timestamp(complete[-1]["checked_at"]) != timestamp(checked)):
             raise ValueError(f"latest completed event must equal canonical check timestamp: {path}")
@@ -171,14 +180,14 @@ def markdown(data: dict) -> str:
             if not group:
                 continue
             lines.extend([f"### {priority}（{len(group)}件）", "",
-                          "| 事案 | 公開状態 | 最終公表 | 最終確認 | 確認結果 | 期限状態・次回 | 次に追う事項 |",
-                          "| --- | --- | --- | --- | --- | --- | --- |"])
+                          "| 事案 | 公開状態 | 最終公表 | 最終確認 | 確認結果 | 期限状態・次回 | 次の作業 | 次に追う事項 |",
+                          "| --- | --- | --- | --- | --- | --- | --- | --- |"])
             for r in group:
                 title = cell(r["title"]).replace("[", "［").replace("]", "］").replace("\\", "／")
                 result = RESULT_LABELS[r["latest_result"]]
                 if r["last_event"]:
                     result += "・" + cell(r["last_event"]["recorded_at"]) + "・" + cell(r["last_event"]["detail"]) + f" [監査]({quote(r['last_event']['audit'], safe='/')})"
-                lines.append(f"| [{title}]({quote(r['path'], safe='/')}) | {cell(r['incident_status'])} | {cell(r['latest_public_update'])} | {cell(r['last_checked_at'])} | {result} | {FRESHNESS_LABELS[r['freshness']]} / {cell(r['next_check_on'])} | {cell(r['priority_reason'])}：{cell(r['watch_for'])} |")
+                lines.append(f"| [{title}]({quote(r['path'], safe='/')}) | {cell(r['incident_status'])} | {cell(r['latest_public_update'])} | {cell(r['last_checked_at'])} | {result} | {FRESHNESS_LABELS[r['freshness']]} / {cell(r['next_check_on'])} | {ACTION_LABELS[r['action']]} | {cell(r['priority_reason'])}：{cell(r['watch_for'])} |")
             lines.append("")
     return "\n".join(lines)
 

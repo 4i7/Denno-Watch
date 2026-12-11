@@ -1,5 +1,7 @@
 # 2026年
 
+* [ハンコヤドットコム — 過去の顧客情報とカード決済の対象範囲](hankoya-customer-and-card-exposure.md)
+* [アクル — 分析システムへの不正アクセスと利用企業への波及](akuru-analytics-downstream-exposure.md)
 * [JERA — 428件の情報流出・電力供給影響なし](jera-information-exfiltration.md)
 * [ZOZO — 開発・本番・検証環境の横断侵害](zozo-cross-environment-breach.md)
 * [楽天証券 — STG環境のSQLインジェクション・本番データ漏えい](rakuten-securities-test-environment-breach.md)
